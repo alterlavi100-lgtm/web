@@ -60,6 +60,8 @@ html.rn #h1 .mark,html.rn .agree .sw,html.rn .pr q span,html.rn .pr .a strong{ba
 </style>
 </head>
 <body>
+<div class="boot" id="intro" aria-hidden="true"><div class="in-logo"><span>מ</span><span>א</span><span>ז</span><span>ן</span></div><div class="in-line"><i></i></div><div class="in-sub">רואי חשבון</div></div>
+<div class="fol" id="fol" aria-hidden="true"><span id="folT">גררו</span></div>
 <a class="sr" href="#main" onfocus="this.classList.remove('sr')" onblur="this.classList.add('sr')" style="position:fixed;top:8px;right:8px;z-index:99;background:var(--hl);color:#111;padding:10px 16px">דלג לתוכן</a>
 <div id="prog" aria-hidden="true" style="position:fixed;top:0;right:0;left:0;height:2px;background:var(--hl);transform:scaleX(0);transform-origin:right;z-index:60"></div>
 
@@ -92,7 +94,17 @@ html.rn #h1 .mark,html.rn .agree .sw,html.rn .pr q span,html.rn .pr .a strong{ba
 <main id="main">
 <style>
 .hero{background:var(--g);color:var(--on);padding:clamp(40px,5vw,72px) 0 clamp(64px,8vw,120px);position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 30%,rgb(255 255 255/.06),transparent 70%);pointer-events:none}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 30%,rgb(255 255 255/.06),transparent 70%),radial-gradient(520px circle at var(--sx,-999px) var(--sy,-999px),rgb(242 222 75/.075),transparent 60%);pointer-events:none}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){body::after{mix-blend-mode:screen;opacity:.035}}
+.boot{position:fixed;inset:0;z-index:300;background:var(--g);color:var(--on);display:none;place-content:center;justify-items:center;gap:18px}
+html.intro-on .boot{display:grid}
+.in-logo{display:flex;font:700 clamp(96px,16vw,220px)/.9 var(--d);overflow:hidden;padding:.04em .12em .08em}.in-logo span{display:inline-block}
+.in-line{width:min(260px,50vw);height:2px;background:var(--onRule)}.in-line i{display:block;height:100%;background:var(--hl);transform:scaleX(0);transform-origin:right}
+.in-sub{font-size:15px;letter-spacing:.3em;color:var(--on2)}
+.fol{position:fixed;top:0;left:0;z-index:150;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--hl);color:#111A16;display:grid;place-items:center;font-weight:700;font-size:14px;pointer-events:none;transform:scale(0);opacity:0;box-shadow:0 18px 40px -14px rgb(0 0 0/.45)}
+#bq .wd{color:inherit}
+.btn .mg{display:inline-flex;align-items:center;gap:inherit;pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;position:relative}
 .kick{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--on2);margin-bottom:26px}
 .kick i{width:8px;height:8px;border-radius:50%;background:#7BE0A6;box-shadow:0 0 0 0 rgb(123 224 166/.6);animation:pulse 2.4s infinite}
@@ -194,6 +206,15 @@ html.rn #h1 .mark,html.rn .agree .sw,html.rn .pr q span,html.rn .pr .a strong{ba
 </section>
 
 <style>
+.band{background:var(--g);color:var(--on);overflow:hidden;padding:clamp(18px,2.4vw,30px) 0;border-block:1px solid var(--onRule);position:relative}
+.band .tr{display:flex;width:max-content;will-change:transform}
+.band .run{display:flex;align-items:center;gap:clamp(22px,3vw,44px);padding-inline-end:clamp(22px,3vw,44px);font:700 clamp(40px,5.4vw,84px)/1 var(--d);white-space:nowrap}
+.band .run span:nth-of-type(even){font-weight:300;color:var(--on2)}
+.band i{font-style:normal;color:var(--hl);font-size:.42em}
+</style>
+<div class="band" id="band" aria-label="אנחנו מייצגים אתכם מול: מס הכנסה · מע״מ · ביטוח לאומי · רשם החברות · דוחות שנתיים · החזרי מס · תלושי שכר · ייפוי כוח דיגיטלי" role="img"><div class="tr" id="bandTr"><div class="run"><span>מס הכנסה</span><i aria-hidden="true">✦</i><span>מע״מ</span><i aria-hidden="true">✦</i><span>ביטוח לאומי</span><i aria-hidden="true">✦</i><span>רשם החברות</span><i aria-hidden="true">✦</i><span>דוחות שנתיים</span><i aria-hidden="true">✦</i><span>החזרי מס</span><i aria-hidden="true">✦</i><span>תלושי שכר</span><i aria-hidden="true">✦</i><span>ייפוי כוח דיגיטלי</span><i aria-hidden="true">✦</i></div><div class="run" aria-hidden="true"><span>מס הכנסה</span><i aria-hidden="true">✦</i><span>מע״מ</span><i aria-hidden="true">✦</i><span>ביטוח לאומי</span><i aria-hidden="true">✦</i><span>רשם החברות</span><i aria-hidden="true">✦</i><span>דוחות שנתיים</span><i aria-hidden="true">✦</i><span>החזרי מס</span><i aria-hidden="true">✦</i><span>תלושי שכר</span><i aria-hidden="true">✦</i><span>ייפוי כוח דיגיטלי</span><i aria-hidden="true">✦</i></div></div></div>
+
+<style>
 .svc{padding:0 0 clamp(80px,10vw,150px)}
 .svc .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .svc .top p{color:var(--mute);max-width:38ch}
@@ -259,7 +280,7 @@ html.rn #h1 .mark,html.rn .agree .sw,html.rn .pr q span,html.rn .pr .a strong{ba
 </section>
 
 <style>
-.how{padding:clamp(80px,10vw,140px) 0;min-height:100vh;display:flex;align-items:center}
+.how{padding:clamp(80px,10vw,140px) 0;min-height:min(100vh,980px);display:flex;align-items:center}
 .how .wrap{width:100%}
 .how .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .how .top p{font-size:19px;color:var(--mute);max-width:38ch}
@@ -291,6 +312,39 @@ html.rn #h1 .mark,html.rn .agree .sw,html.rn .pr q span,html.rn .pr .a strong{ba
 <li class="stop"><div class="n">4</div><h3>מקבלים</h3><p>החזר שמגיע לכם חוזר לחשבון. מכתב מהרשויות? אנחנו עונים.</p><div class="ui"><span class="sample">החזר לחשבון הבנק</span><div class="amt num" dir="ltr" style="text-align:right">₪<span id="howAmt">4,860</span></div></div></li>
 </ol>
 </div>
+</section>
+<style>
+.cal{padding:clamp(80px,10vw,140px) 0;overflow:hidden;border-top:1px solid var(--rule)}
+.cal .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cal .top p{font-size:19px;color:var(--mute);max-width:40ch}
+.cal .ctl{display:flex;gap:10px;align-items:center;margin-top:18px}
+.cal .ctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font:500 20px/1 var(--b);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cal .ctl button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cal .ctl .bar{flex:1;height:2px;background:var(--rule);position:relative;min-width:80px}.cal .ctl .bar i{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--cp,.14));transform-origin:right}
+.ctrack{display:flex;gap:clamp(14px,1.6vw,22px);list-style:none;margin:48px 0 0;padding:6px max(5vw,18px) 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.ctrack::-webkit-scrollbar{display:none}.ctrack.pinned{scroll-snap-type:none;overflow:hidden;cursor:auto}.cal:has(.pinned) .ctl button{display:none}.ctrack.drag{cursor:grabbing;scroll-snap-type:none}.ctrack.drag *{pointer-events:none}
+.ctrack{scroll-padding-inline:max(5vw,18px)}@media(min-width:1240px){.ctrack{padding-inline:calc((100vw - 1240px)/2 + max(5vw,18px));scroll-padding-inline:calc((100vw - 1240px)/2 + max(5vw,18px))}}
+.ym{flex:0 0 clamp(260px,24vw,320px);scroll-snap-align:start;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.ym:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgb(17 26 22/.45)}
+.ym .mh{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:16px}
+.ym .mn{font-size:15px;font-weight:600;color:var(--mute)}
+.ym .mh b{font:700 64px/.8 var(--d)}
+.ym h3{font-size:22px}.ym p{margin-top:8px;font-size:15.5px;color:var(--mute);line-height:1.55}
+.ym .us{margin-top:auto;padding-top:18px;color:var(--ink);font-weight:500}.ym .us span{background:var(--hl);color:#111A16;padding:0 .3em;border-radius:3px;font-weight:700}
+.ym.rec{background:var(--g);color:var(--on);border-color:var(--g)}.ym.rec .mn,.ym.rec p{color:var(--on2)}.ym.rec .us{color:var(--on)}.ym.rec .mh{border-color:var(--onRule)}.ym.rec .mh b{color:var(--hl)}
+.ym.now::after{content:'אנחנו כאן';position:absolute;top:-12px;left:18px;background:var(--hl);color:#111A16;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 0 rgb(242 222 75/.7);animation:nowp 2.2s infinite}
+@keyframes nowp{70%{box-shadow:0 0 0 12px rgb(242 222 75/0)}100%{box-shadow:0 0 0 0 rgb(242 222 75/0)}}
+.cal .note{font-size:13.5px;color:var(--mute)}
+@media(max-width:760px){.ym{flex-basis:82%}.cal .ctl button{display:none}}
+@media(prefers-reduced-motion:reduce){.ym.now::after{animation:none}}
+</style>
+<section class="cal" id="year" aria-labelledby="yearH">
+<div class="wrap">
+<div class="top"><div><p class="kk">לוח השנה</p><h2 class="H h2 sp" id="yearH">השנה שלכם, <span class="lt">מועד אחרי מועד</span></h2></div><p>כל המועדים שעסק קטן צריך לזכור. אצלנו אתם לא צריכים לזכור אף אחד מהם.</p></div>
+<div class="ctl"><button type="button" id="calPrev" aria-label="המועד הקודם">→</button><button type="button" id="calNext" aria-label="המועד הבא">←</button><div class="bar" aria-hidden="true"><i></i></div></div>
+</div>
+<ol class="ctrack" id="ctrack" tabindex="0" aria-label="מועדי דיווח לאורך השנה"><li class="ym rec"><div class="mh"><span class="mn">כל חודש</span><b class="num">15</b></div><h3>מע״מ, מקדמות וניכויים</h3><p>דיווח ותשלום עד ה־15 (חודשי או דו־חודשי, לפי העסק).</p><p class="us"><span>אנחנו:</span> תזכורת 5 ימים לפני, וההגשה עלינו.</p></li><li class="ym"><div class="mh"><span class="mn">ינואר</span><b class="num">01</b></div><h3>פותחים שנה</h3><p>עדכון מקדמות מס הכנסה וביטוח לאומי לפי ההכנסה הצפויה.</p><p class="us"><span>אנחנו:</span> בודקים שהמקדמות לא גבוהות מדי.</p></li><li class="ym"><div class="mh"><span class="mn">מרץ</span><b class="num">31</b></div><h3>טופסי 106 לעובדים</h3><p>מעסיקים מוסרים לכל עובד טופס 106 על השנה שעברה עד 31 במרץ.</p><p class="us"><span>אנחנו:</span> מפיקים ושולחים לכל העובדים.</p></li><li class="ym"><div class="mh"><span class="mn">אפריל–מאי</span><b class="num">126</b></div><h3>דוח ניכויים שנתי</h3><p>דוח 126 על השכר והמס שנוכה, בדרך כלל עם ארכה שמתפרסמת מדי שנה.</p><p class="us"><span>אנחנו:</span> מגישים ושולחים לכם העתק.</p></li><li class="ym"><div class="mh"><span class="mn">מאי–יוני</span><b class="num">1301</b></div><h3>דוח שנתי ליחיד</h3><p>המועד והארכות למייצגים מתפרסמים בכל שנה ברשות המסים.</p><p class="us"><span>אנחנו:</span> אוספים מסמכים כבר מפברואר.</p></li><li class="ym"><div class="mh"><span class="mn">יולי</span><b class="num">18</b></div><h3>126 חציוני לביטוח לאומי</h3><p>דיווח על ינואר–יוני עד 18 ביולי.</p><p class="us"><span>אנחנו:</span> משדרים מתוך מערכת השכר.</p></li><li class="ym end"><div class="mh"><span class="mn">דצמבר</span><b class="num">31</b></div><h3>סגירת שנה</h3><p>הפקדות לפנסיה ולקרן השתלמות לפני 31.12, ובקשת החזר על השנה השישית אחורה.</p><p class="us"><span>אנחנו:</span> בודקים אתכם בנובמבר, לא בינואר.</p></li></ol>
+<div class="wrap"><p class="note">המועדים כלליים ולדוגמה. מועדים והארכות מתעדכנים מדי שנה ברשות המסים ובביטוח הלאומי.</p></div>
 </section>
 
 <style>
@@ -378,7 +432,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 <div class="wrap">
 <div class="photo">כאן תמונה אמיתית של רואת החשבון, במשרד.<br>לא תמונת סטוק.</div>
 <div>
-<span class="qm" aria-hidden="true">״</span><blockquote class="sp">רוב הלקוחות שלי לא צריכים עוד דוח. הם צריכים מישהו שעונה לטלפון ואומר להם מה לעשות, לפני שזה נהיה בעיה.</blockquote>
+<span class="qm" aria-hidden="true">״</span><blockquote id="bq">רוב הלקוחות שלי לא צריכים עוד דוח. הם צריכים מישהו שעונה לטלפון ואומר להם מה לעשות, לפני שזה נהיה בעיה.</blockquote>
 <p class="by">רו״ח נועה ברק, מייסדת המשרד · דמות ומשפט לדוגמה, יוחלפו בפרטים האמיתיים</p>
 <div class="creds"><a href="https://www.gov.il/he/departments/units/accountants_council" rel="noopener">אימות רישיון במועצת רואי החשבון ↖</a><span>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</span></div>
 </div>
@@ -559,7 +613,10 @@ h2,.h2{text-wrap:balance}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
 <script>
 {
@@ -570,6 +627,7 @@ try{if(localStorage.getItem('mz-motion')==='off')reduce=true}catch(e){}
 const G=window.gsap&&!reduce?window.gsap:null;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,small=matchMedia('(max-width:760px)').matches;
 const BL=small?'blur(0px)':'blur(10px)';
+if(G){['Flip','ScrambleTextPlugin'].forEach(n=>{if(window[n])G.registerPlugin(window[n])})}
 
 /* odometer: each digit is a column that rolls to its value */
 function odo(el,str,delay=0){
@@ -639,7 +697,9 @@ function render(){const t=T[st.t],ex=Math.max(0,st.inv-t.free),extra=ex*t.per,pa
  const rows=[['הנהלת חשבונות ודיווחים שוטפים','₪'+fmt(t.base)],[t.rep,'כלול']];
  if(extra)rows.push([`מסמכים מעבר ל־${t.free} בחודש (${ex} × ₪${t.per})`,'₪'+fmt(extra)]);
  if(pay)rows.push([`תלושי שכר (${st.emp} × ₪75)`,'₪'+fmt(pay)]);
- $('#qTo').textContent=t.to;lines.innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
+ $('#qTo').textContent=t.to;const fs=G&&window.Flip&&quoteSeen?Flip.getState(lines.children):null;
+ lines.innerHTML=rows.map(([a,b],i)=>`<div data-flip-id="${['base','rep','extra','pay'][i<2?i:(a.startsWith('תלושי')?3:2)]}"><span>${a}</span><span>${b}</span></div>`).join('');
+ if(fs)Flip.from(fs,{targets:lines.children,duration:.55,ease:'expo.out',onEnter:els=>G.fromTo(els,{autoAlpha:0,y:-12,backgroundColor:'rgba(242,222,75,.45)'},{autoAlpha:1,y:0,backgroundColor:'rgba(242,222,75,0)',duration:.9,ease:'expo.out'})});
  const total=fmt(t.base+extra+pay);tot.dataset.v=total;
  if(G&&quoteSeen)odo(tot,total);else if(!G)tot.textContent=total;
  pill.style.transform=`translateX(${-100*st.t}%)`}
@@ -662,7 +722,7 @@ nm.addEventListener('blur',vN);ph.addEventListener('blur',vP);
 $('#f').addEventListener('submit',e=>{e.preventDefault();const a=vN(),b=vP();if(!a){nm.focus();return}if(!b){ph.focus();return}
  const go=$('#go');go.textContent='שולח…';go.disabled=true;
  setTimeout(()=>{$('#fcard').classList.add('sent');$('#done').focus();
-  if(G){G.from('.tick',{scale:.4,autoAlpha:0,duration:.5,ease:'back.out(2)'});G.fromTo('.tick .draw',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.5,delay:.25,ease:'power2.out'})}},600)});
+  if(G){G.from('.tick',{scale:2.4,rotate:-14,autoAlpha:0,duration:.45,ease:'power4.in'});G.to('#fcard',{x:3,duration:.05,yoyo:true,repeat:3,delay:.45,clearProps:'x'});G.from('#done p',{y:16,autoAlpha:0,duration:.8,stagger:.1,delay:.5,ease:'expo.out'});G.fromTo('.tick .draw',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.5,delay:.25,ease:'power2.out'})}},600)});
 
 /* nav + progress */
 const nav=$('#nav'),prog=$('#prog');let lastY=scrollY;
@@ -698,6 +758,22 @@ if('IntersectionObserver' in window){let heroOut=false,atForm=false;const upd=()
 const tick=()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.vibrate)try{navigator.vibrate(6)}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('.seg button,.stepper button,.chips label,summary'))tick()});
 
+/* tax-year calendar: arrows, mouse drag with a throw, progress bar, the current month */
+const ct=$('#ctrack'),yms=$$('#ctrack .ym');
+{const m=new Date().getMonth(),rg=[[0,0],[2,2],[3,4],[4,5],[6,6],[11,11]];let k=rg.findIndex(r=>m>=r[0]&&m<=r[1]);if(k<0)k=rg.findIndex(r=>r[0]>m);if(k<0)k=0;yms[k+1].classList.add('now')}
+const cbar=$('.cal .ctl .bar');
+const cprog=()=>{const mx=ct.scrollWidth-ct.clientWidth;cbar.style.setProperty('--cp',Math.max(.14,mx>0?Math.abs(ct.scrollLeft)/mx:1).toFixed(3))};
+ct.addEventListener('scroll',cprog,{passive:true});cprog();
+const cstep=()=>yms[0].getBoundingClientRect().width+parseFloat(getComputedStyle(ct).columnGap||20);
+$('#calNext').addEventListener('click',()=>ct.scrollBy({left:-cstep(),behavior:'smooth'}));
+$('#calPrev').addEventListener('click',()=>ct.scrollBy({left:cstep(),behavior:'smooth'}));
+if(fine){let down=false,x0=0,s0=0,lx=0,lt=0,v=0,moved=false;
+ ct.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;down=true;moved=false;x0=lx=e.clientX;s0=ct.scrollLeft;lt=performance.now();v=0});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;ct.classList.add('drag')}
+  if(moved){ct.scrollLeft=s0-dx;const t=performance.now();v=(e.clientX-lx)/Math.max(1,t-lt);lx=e.clientX;lt=t}});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;if(!moved)return;ct.classList.remove('drag');ct.scrollBy({left:-v*260,behavior:'smooth'})});
+ ct.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
+
 /* accessibility panel */
 const axBtn=$('#axBtn'),axp=$('#axp');
 const setAx=o=>{axBtn.setAttribute('aria-expanded',o);axp.classList.toggle('open',o)};
@@ -730,14 +806,23 @@ const noRN=()=>document.documentElement.classList.remove('rn');
 if(G){
  if(window.ScrollTrigger)G.registerPlugin(ScrollTrigger);if(window.SplitText)G.registerPlugin(SplitText);
  document.documentElement.classList.add('rn');
- const scrolls=document.documentElement.scrollHeight-innerHeight>200; /* false when the viewer frame shows the whole page */
+ const scrolls=document.documentElement.scrollHeight-innerHeight>200&&innerHeight<Math.max(screen.height||0,1200)*1.15; /* false when the viewer frame shows the whole page */
  const rise=(sel,from)=>$$(sel).forEach(el=>{G.set(el,{autoAlpha:0,...from});onSeen(el,()=>queue(d=>G.to(el,{autoAlpha:1,x:0,y:0,duration:1,delay:d,ease:'expo.out'})))});
  if(window.Lenis&&fine&&scrolls&&window.ScrollTrigger){const l=new Lenis({lerp:.1});l.on('scroll',ScrollTrigger.update);G.ticker.add(t=>l.raf(t*1000));G.ticker.lagSmoothing(0);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(t){e.preventDefault();l.scrollTo(t,{offset:-76})}}))}
 
+ /* intro, once per visit: the name sets in, a yellow line fills, the curtain lifts */
+ let introT=0;try{if(!sessionStorage.getItem('mz-intro')&&!location.hash){sessionStorage.setItem('mz-intro',1);introT=1.15}}catch(e){}
+ if(introT){const de=document.documentElement;de.classList.add('intro-on');
+  G.timeline({onComplete:()=>de.classList.remove('intro-on')})
+   .from('.in-logo span',{yPercent:110,duration:.55,stagger:.06,ease:'expo.out'})
+   .to('.in-line i',{scaleX:1,duration:.55,ease:'power2.inOut'},.15)
+   .from('.in-sub',{autoAlpha:0,duration:.4},.2)
+   .to('#intro',{clipPath:'inset(0 0 100% 0)',duration:.6,ease:'expo.inOut'},.78)}
+
  /* hero (on load) */
  odo($('#refund'),'0,000');
- const tl=G.timeline({defaults:{ease:'expo.out'}});
+ const tl=G.timeline({defaults:{ease:'expo.out'},delay:introT?introT-.25:0});
  tl.from('#h1 .w>span',{yPercent:115,rotate:5,duration:1.1,stagger:.09})
   .add(()=>whenRN(()=>mark($('#h1 .mark'),{type:'underline',color:'#F2DE4B',strokeWidth:small?4:7,padding:[0,2],animationDuration:900}).show(),noRN),.85)
   .from('.kick,.cta>*,.trust>*',{y:18,autoAlpha:0,duration:.8,stagger:.06},.35)
@@ -757,7 +842,7 @@ if(G){
  $$('.sp').forEach(h=>{
   const k=h.previousElementSibling&&h.previousElementSibling.classList.contains('kk')?h.previousElementSibling:null;
   if(k)G.set(k,{autoAlpha:0,x:-24});
-  const play=()=>{h.dataset.seen=1;if(k)G.to(k,{autoAlpha:1,x:0,duration:.9,ease:'expo.out'});if(h._tl)h._tl.play()};
+  const play=()=>{h.dataset.seen=1;if(k){G.to(k,{autoAlpha:1,x:0,duration:.9,ease:'expo.out'});if(window.ScrambleTextPlugin)G.to(k,{duration:1.1,scrambleText:{text:k.textContent,chars:'אבגדהוזחטיכלמנסעפצקרשת',speed:.5,revealDelay:.2}})}if(h._tl)h._tl.play()};
   if(window.SplitText)SplitText.create(h,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>{if(h.dataset.seen)return;h._tl=G.from(s.lines,{yPercent:105,filter:BL,duration:1.2,stagger:.09,ease:'expo.out',clearProps:'filter',paused:true});return h._tl}});
   onSeen(h,play);
  });
@@ -789,6 +874,75 @@ if(G){
   $('#rail')&&$('#rail').style.setProperty('--p','1');
   stops.forEach(x=>{G.set(x,{autoAlpha:0,y:24});onSeen(x,()=>queue(d=>{x.classList.add('on');G.to(x,{autoAlpha:1,y:0,duration:.9,delay:d,ease:'expo.out'});rollIn(x,d+.2);if(x.querySelector('#howAmt'))odo($('#howAmt'),'4,860',d+.3)}))});
  }
+
+ /* tax-year calendar: cards deal in; on a scrolling desktop the section holds while the year slides past */
+ G.set(yms,{autoAlpha:0,y:50,rotate:-2.5});
+ onSeen(ct,()=>G.to(yms,{autoAlpha:1,y:0,rotate:0,duration:1.1,stagger:.08,ease:'expo.out',clearProps:'transform'}));
+ if(!small&&scrolls&&window.ScrollTrigger&&innerWidth>900){
+  const mx=()=>ct.scrollWidth-ct.clientWidth;
+  if(mx()>40){ct.classList.add('pinned');
+   G.to(ct,{scrollLeft:()=>-mx(),ease:'none',scrollTrigger:{trigger:'.cal',start:'center center',end:()=>'+='+mx()*1.1,pin:true,scrub:.6,invalidateOnRefresh:true}})}
+ }
+
+ /* marquee of the authorities: runs on its own, speeds up and leans with the scroll, turns back when scrolling up */
+ {const tr=$('#bandTr'),run=tr.firstElementChild;let w=run.offsetWidth,x=0,vel=0,dir=1,ly=scrollY,vis=false;
+  addEventListener('resize',()=>{w=run.offsetWidth});
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe($('#band'));
+  addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;vel=Math.max(-60,Math.min(60,vel+d*.35));if(d)dir=d>0?1:-1},{passive:true});
+  const skew=G.quickTo(tr,'skewX',{duration:.5,ease:'power3'});
+  G.ticker.add((t,dt)=>{if(!vis)return;vel*=.9;x=(x+dir*(.045*dt)+vel*.25)%w;if(x<0)x+=w;tr.style.transform=`translate3d(${x}px,0,0)`;skew(Math.max(-8,Math.min(8,-vel*.12)))});}
+
+ /* dark sections open like a curtain while they come up the screen */
+ if(scrolls&&window.ScrollTrigger)$$('.prom,.sw2,.contact').forEach(sec=>G.fromTo(sec,{clipPath:`inset(0% ${small?3:4}% 0% round ${small?22:40}px)`},{clipPath:'inset(0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top 25%',scrub:true}}));
+
+ /* pointer: magnetic buttons and a soft light that follows the cursor in the hero */
+ if(fine){
+  $$('.cta .btn,#go,.nav .btn,.b-hl').forEach(b=>{const qx=G.quickTo(b,'x',{duration:.6,ease:'power3'}),qy=G.quickTo(b,'y',{duration:.6,ease:'power3'});
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.22);qy((e.clientY-r.top-r.height/2)*.32)});
+   b.addEventListener('pointerleave',()=>{G.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'})})});
+  const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--sx',(e.clientX-r.left)+'px');hero.style.setProperty('--sy',(e.clientY-r.top)+'px')});
+ }else if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){
+  /* phones: the client file leans a little with the phone */
+  let raf=0,b0=null;addEventListener('deviceorientation',e=>{if(e.beta==null||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(b0==null)b0=e.beta;
+   const rx=Math.max(-6,Math.min(6,(e.gamma||0)*.25)),ry=Math.max(-6,Math.min(6,(e.beta-b0)*-.25));file.style.setProperty('--rx',rx.toFixed(2)+'deg');file.style.setProperty('--ry',ry.toFixed(2)+'deg')})},{passive:true});
+ }
+
+ /* person quote: the words fill in as you read down the page */
+ {const bq=$('#bq');if(window.SplitText){const ws=SplitText.create(bq,{type:'words',wordsClass:'wd'}).words;G.set(ws,{opacity:.16});
+  if(scrolls&&window.ScrollTrigger)G.to(ws,{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:bq,start:'top 85%',end:'bottom 50%',scrub:.4}});
+  else onSeen(bq,()=>G.to(ws,{opacity:1,duration:.5,stagger:.07,ease:'power1.out'}))}}
+
+ /* Motion (motion.dev): springs for touch and the pointer */
+ const M=window.Motion;
+ if(M&&M.animate){
+  const spring=(el,prop,to,o)=>{const from=parseFloat(el.style[prop]||1);M.animate(isNaN(from)?1:from,to,{type:'spring',stiffness:520,damping:22,...o,onUpdate:v=>el.style[prop]=v})};
+  /* press: everything you can tap gives under the finger and springs back */
+  if(M.press)M.press('.btn,.ym,.sv a,summary,.chips label,.stepper button,.seg button,.cal .ctl button',el=>{spring(el,'scale',.955,{stiffness:700,damping:35});return()=>spring(el,'scale',1,{stiffness:420,damping:12})});
+  if(fine){
+   /* a yellow follower that says what the area does: drag the calendar, open a service */
+   const fol=$('#fol'),folT=$('#folT');let fx=0,fy=0;
+   addEventListener('pointermove',e=>{fx=e.clientX;fy=e.clientY;M.animate(fol,{x:fx,y:fy},{type:'spring',stiffness:300,damping:28,mass:.6})},{passive:true});
+   const zone=(el,txt)=>{el.addEventListener('pointerenter',()=>{folT.textContent=txt;M.animate(fol,{scale:1,opacity:1},{type:'spring',stiffness:400,damping:20})});
+    el.addEventListener('pointerleave',()=>M.animate(fol,{scale:0,opacity:0},{duration:.2}))};
+   if(!ct.classList.contains('pinned'))zone(ct,'גררו ↔');
+   $$('.sv a').forEach(a=>zone(a,'פרטים'));
+   /* the big logo letters lean away from the cursor and spring back */
+   const lg=$('#bigLogo');lg.addEventListener('pointermove',e=>{lg.querySelectorAll('div,span').forEach(c=>{const r=c.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX,dy=r.top+r.height/2-e.clientY,d=Math.hypot(dx,dy),f=Math.max(0,1-d/360);
+    M.animate(c,{rotate:dx/40*f*6,y:-f*26},{type:'spring',stiffness:260,damping:14})})});
+   lg.addEventListener('pointerleave',()=>lg.querySelectorAll('div,span').forEach(c=>M.animate(c,{rotate:0,y:0},{type:'spring',stiffness:200,damping:10})));
+  }
+ }
+
+ /* safety net: if the page stops scrolling by itself (a viewer frame grew to the full page height),
+    undo everything tied to scrolling so nothing stays stuck half way */
+ const stretched=()=>innerHeight>Math.max(screen.height||0,1200)*1.15||document.documentElement.scrollHeight-innerHeight<200;
+ const unscroll=()=>{if(!window.ScrollTrigger||!stretched()||!ScrollTrigger.getAll().length)return;
+  ScrollTrigger.getAll().forEach(t=>{const an=t.animation;t.kill(true);if(an)an.kill()});
+  G.set('.prom,.sw2,.contact,#stage,.hero .wrap>div:first-child',{clearProps:'clipPath,transform'});
+  ct.classList.remove('pinned');ct.scrollLeft=0;cprog();
+  $('#rail')&&$('#rail').style.setProperty('--p','1');stops.forEach(x=>x.classList.add('on'));odo($('#howAmt'),'4,860');
+  G.to('#bq .wd',{opacity:1,duration:.6,stagger:.03})};
+ {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(unscroll,250)});setTimeout(unscroll,1200);setTimeout(unscroll,3000)}
 
  /* switch steps, faq */
  rise('.steps li',{y:30});
