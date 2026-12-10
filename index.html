@@ -206,13 +206,20 @@ html.intro-on .boot{display:grid}
 </section>
 
 <style>
-.band{background:var(--g);color:var(--on);overflow:hidden;padding:clamp(18px,2.4vw,30px) 0;border-block:1px solid var(--onRule);position:relative}
-.band .tr{display:flex;width:max-content;will-change:transform}
-.band .run{display:flex;align-items:center;gap:clamp(22px,3vw,44px);padding-inline-end:clamp(22px,3vw,44px);font:700 clamp(40px,5.4vw,84px)/1 var(--d);white-space:nowrap}
-.band .run span:nth-of-type(even){font-weight:300;color:var(--on2)}
-.band i{font-style:normal;color:var(--hl);font-size:.42em}
+.band{background:var(--g);color:var(--on);overflow:hidden;padding:clamp(22px,3vw,40px) 0;border-block:1px solid var(--onRule);position:relative;perspective:900px;perspective-origin:50% 50%}
+.band::before,.band::after{content:'';position:absolute;top:0;bottom:0;width:18%;z-index:2;pointer-events:none}
+.band::before{right:0;background:linear-gradient(to left,var(--g),transparent)}.band::after{left:0;background:linear-gradient(to right,var(--g),transparent)}
+.band .bw{transform-style:preserve-3d;display:grid;gap:clamp(6px,1vw,14px)}
+.band .tr{display:flex;width:max-content;position:relative;transform-style:preserve-3d;will-change:transform}
+.band .run{display:flex;align-items:center;gap:clamp(22px,3vw,44px);padding-inline-end:clamp(22px,3vw,44px);white-space:nowrap;transform-style:preserve-3d}
+.band .run>*{display:inline-block;backface-visibility:hidden;will-change:transform,opacity}
+.band .r1 .run{font:700 clamp(44px,6vw,96px)/1 var(--d)}
+.band .r1 span:nth-of-type(even){font-weight:300;color:var(--on2)}
+.band .r2 .run{font:700 clamp(28px,3.4vw,52px)/1 var(--d);color:transparent;-webkit-text-stroke:1.2px var(--on2)}
+.band .r2 span:nth-of-type(3n){color:var(--hl);-webkit-text-stroke:0}
+.band i{font-style:normal;color:var(--hl);font-size:.42em;-webkit-text-stroke:0}
 </style>
-<div class="band" id="band" aria-label="אנחנו מייצגים אתכם מול: מס הכנסה · מע״מ · ביטוח לאומי · רשם החברות · דוחות שנתיים · החזרי מס · תלושי שכר · ייפוי כוח דיגיטלי" role="img"><div class="tr" id="bandTr"><div class="run"><span>מס הכנסה</span><i aria-hidden="true">✦</i><span>מע״מ</span><i aria-hidden="true">✦</i><span>ביטוח לאומי</span><i aria-hidden="true">✦</i><span>רשם החברות</span><i aria-hidden="true">✦</i><span>דוחות שנתיים</span><i aria-hidden="true">✦</i><span>החזרי מס</span><i aria-hidden="true">✦</i><span>תלושי שכר</span><i aria-hidden="true">✦</i><span>ייפוי כוח דיגיטלי</span><i aria-hidden="true">✦</i></div><div class="run" aria-hidden="true"><span>מס הכנסה</span><i aria-hidden="true">✦</i><span>מע״מ</span><i aria-hidden="true">✦</i><span>ביטוח לאומי</span><i aria-hidden="true">✦</i><span>רשם החברות</span><i aria-hidden="true">✦</i><span>דוחות שנתיים</span><i aria-hidden="true">✦</i><span>החזרי מס</span><i aria-hidden="true">✦</i><span>תלושי שכר</span><i aria-hidden="true">✦</i><span>ייפוי כוח דיגיטלי</span><i aria-hidden="true">✦</i></div></div></div>
+<div class="band" id="band" role="img" aria-label="אנחנו מייצגים אתכם מול: מס הכנסה · מע״מ · ביטוח לאומי · רשם החברות · דוחות שנתיים · החזרי מס · תלושי שכר · ייפוי כוח דיגיטלי. ומטפלים ב: הנהלת חשבונות · דוחות כספיים · החזר מס לשכירים · פתיחת עסק · תכנון מס · ייצוג בביקורת · מקדמות · סגירת שנה"><div class="bw" aria-hidden="true"><div class="tr r1" id="bandTr"><div class="run"><span>מס הכנסה</span><i>✦</i><span>מע״מ</span><i>✦</i><span>ביטוח לאומי</span><i>✦</i><span>רשם החברות</span><i>✦</i><span>דוחות שנתיים</span><i>✦</i><span>החזרי מס</span><i>✦</i><span>תלושי שכר</span><i>✦</i><span>ייפוי כוח דיגיטלי</span><i>✦</i></div><div class="run"><span>מס הכנסה</span><i>✦</i><span>מע״מ</span><i>✦</i><span>ביטוח לאומי</span><i>✦</i><span>רשם החברות</span><i>✦</i><span>דוחות שנתיים</span><i>✦</i><span>החזרי מס</span><i>✦</i><span>תלושי שכר</span><i>✦</i><span>ייפוי כוח דיגיטלי</span><i>✦</i></div></div><div class="tr r2" id="bandTr2"><div class="run"><span>הנהלת חשבונות</span><i>✦</i><span>דוחות כספיים</span><i>✦</i><span>החזר מס לשכירים</span><i>✦</i><span>פתיחת עסק</span><i>✦</i><span>תכנון מס</span><i>✦</i><span>ייצוג בביקורת</span><i>✦</i><span>מקדמות</span><i>✦</i><span>סגירת שנה</span><i>✦</i></div><div class="run"><span>הנהלת חשבונות</span><i>✦</i><span>דוחות כספיים</span><i>✦</i><span>החזר מס לשכירים</span><i>✦</i><span>פתיחת עסק</span><i>✦</i><span>תכנון מס</span><i>✦</i><span>ייצוג בביקורת</span><i>✦</i><span>מקדמות</span><i>✦</i><span>סגירת שנה</span><i>✦</i></div></div></div></div>
 
 <style>
 .svc{padding:0 0 clamp(80px,10vw,150px)}
@@ -280,37 +287,77 @@ html.intro-on .boot{display:grid}
 </section>
 
 <style>
-.how{padding:clamp(80px,10vw,140px) 0;min-height:min(100vh,980px);display:flex;align-items:center}
-.how .wrap{width:100%}
+.how{padding:clamp(80px,10vw,140px) 0}
 .how .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .how .top p{font-size:19px;color:var(--mute);max-width:38ch}
-.rail{position:relative;height:2px;background:var(--rule);margin:64px 0 0}
-.rail i{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:right}
-.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);list-style:none;margin:0;padding:0}
-.stop{position:relative;padding-top:34px;opacity:.38;transition:opacity .5s var(--ease)}
-.stop::before{content:'';position:absolute;top:-7px;right:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--rule);transition:.4s var(--ease)}
-.stop.on{opacity:1}.stop.on::before{background:var(--ink);border-color:var(--ink);transform:scale(1.25)}
-.stop .n{font:700 64px/.8 var(--d);color:var(--mute)}.stop.on .n{color:var(--ink)}
-.stop h3{font-size:24px;margin-top:10px}.stop p{margin-top:8px;font-size:16px;color:var(--mute)}
-.ui{margin-top:20px;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:14px;font-size:13px;min-height:96px;transform:translateY(10px);opacity:0;transition:.6s var(--ease)}
-.stop.on .ui{transform:none;opacity:1}
-.ui .bub{background:#E7F2EC;color:#17553A;border-radius:12px 12px 2px 12px;padding:8px 10px;display:inline-block}
-.ui .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule)}.ui .row:last-child{border:0}
-.ui .ok{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--ok,#17553A)}
-.ui .amt{font:700 40px/1 var(--d)}
-@media(max-width:900px){.how{min-height:0}.rail{display:none}.stops{grid-template-columns:repeat(2,minmax(0,1fr))}.stop{opacity:1}.stop .ui{opacity:1;transform:none}}
-@media(max-width:540px){.stops{grid-template-columns:minmax(0,1fr)}}
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);margin-top:clamp(30px,4vw,60px);position:relative}
+.hsteps{list-style:none;margin:0;padding:0 40px 0 0;position:relative}
+.hsteps::before{content:'';position:absolute;right:7px;top:0;bottom:0;width:2px;background:var(--rule)}
+.hsteps .fill{position:absolute;right:7px;top:0;width:2px;height:100%;background:var(--ink);transform:scaleY(var(--hp,0));transform-origin:top;transition:transform .9s var(--ease)}
+.hst{min-height:min(70vh,640px);display:flex;flex-direction:column;justify-content:center;position:relative;opacity:.25;transition:opacity .6s var(--ease)}
+.hst::before{content:'';position:absolute;right:-41px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--rule);transition:.5s var(--ease)}
+.hst.on{opacity:1}.hst.on::before{background:var(--hl);border-color:var(--ink);transform:scale(1.3)}
+.hst .hn{font:700 clamp(64px,7vw,110px)/.8 var(--d);color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s}
+.hst.on .hn{color:var(--ink)}
+.hst h3{font:700 clamp(40px,4.2vw,64px)/.9 var(--d);margin-top:14px}
+.hst p{margin-top:14px;font-size:18px;color:var(--mute);max-width:34ch}
+.hst .slot{display:none}
+.hvis{position:relative}
+.hvis .pin{position:sticky;top:calc(50vh - 310px);height:620px;display:grid;place-items:center}
+.ph{position:relative;width:300px;height:600px;border-radius:46px;background:#0E1512;padding:11px;box-shadow:0 60px 100px -50px rgb(15 43 34/.7),0 0 0 1.5px #2A3A33 inset}
+.hvis .ph{transform:rotate(-4deg)}
+.ph::before{content:'';position:absolute;top:21px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#000;z-index:5}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#ECE5DA}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;padding:58px 14px 16px;font-size:14px;line-height:1.45;color:#111A16;background:#ECE5DA;visibility:hidden}
+.sc.cur{visibility:visible}
+.sc .bar{display:flex;align-items:center;gap:10px;margin:-58px -14px 12px;padding:54px 16px 12px;background:#0F2B22;color:#F3F1EB}
+.sc .bar b{font-size:15px;display:block}.sc .bar small{display:block;font-size:11.5px;color:#9FE0B6}
+.sc .bar .av{width:34px;height:34px;border-radius:50%;background:#F2DE4B;color:#111A16;display:grid;place-items:center;font:700 18px var(--d);flex:none}
+.bub{max-width:84%;border-radius:14px;padding:8px 10px;margin-bottom:8px;box-shadow:0 1px 0 rgb(0 0 0/.08);background:#fff;align-self:flex-start}
+.bub.me{align-self:flex-end;background:#D7F5C9}
+.bub .t{display:flex;gap:4px;font-size:11px;color:#6B7C73;margin-top:4px;direction:ltr}
+.bub .ck{color:#9AA5A0;font-weight:700;letter-spacing:-3px;transition:color .3s}.bub .ck.read{color:#2D9CDB}
+.rc{width:160px;background:#FBFAF6;border:1px solid #E1DDD2;border-radius:6px;padding:10px;font-family:var(--doc);font-size:12px}
+.rc hr{border:0;border-top:1px dashed #C9C3B5;margin:6px 0}.rc .ln{height:6px;background:#E5E0D4;border-radius:3px;margin:5px 0}.rc .ln.s{width:60%}
+.rc .tt{display:flex;justify-content:space-between;font-weight:700;font-family:var(--b)}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:#9AA5A0;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.sc.paper{background:#FBFAF6}
+.sc h4{margin:0 0 4px;font:700 28px/1 var(--d)}.sc .sub{font-size:12px;color:#6B7C73;margin-bottom:10px}
+.lg{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid #E5E0D4}
+.lg small{display:block;font-size:11px;color:#6B7C73}
+.lg b{font:700 24px/1 var(--d);direction:ltr}
+.chip2{display:inline-flex;gap:6px;align-items:center;align-self:flex-start;margin-top:14px;background:#E7F2EC;color:#17553A;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:999px}
+.stmp{position:absolute;left:20px;bottom:40px;width:108px;height:108px;border:3px solid #A3271F;color:#A3271F;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 25px/.9 var(--d);transform:rotate(-14deg)}
+.stmp::before{content:'';position:absolute;inset:5px;border:1.5px solid currentColor;border-radius:50%}
+.fl{padding:13px 0;border-bottom:1px solid #E5E0D4}
+.fl .r{display:flex;justify-content:space-between;font-weight:600;gap:8px}
+.fl .pb{height:8px;border-radius:9px;background:#E5E0D4;margin-top:8px;overflow:hidden}.fl .pb i{display:block;height:100%;background:#0F2B22;transform-origin:right;border-radius:9px}
+.fl .st{font-size:12.5px;font-weight:700;color:#17553A;white-space:nowrap}
+.mail{margin-top:16px;display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:#fff;box-shadow:0 8px 20px -12px rgb(0 0 0/.3);font-size:13px}
+.mail .ic{width:30px;height:30px;border-radius:8px;background:#0F2B22;color:#F2DE4B;display:grid;place-items:center;font-weight:700;flex:none}
+.sc.bank{background:linear-gradient(170deg,#1C4537,#0B1F18);color:#F3F1EB}
+.sc.bank .time{font:300 72px/1 var(--d);text-align:center;margin-top:6px}.sc.bank .date{text-align:center;font-size:13px;color:#AFC3B9}
+.nt{margin-top:24px;background:rgb(255 255 255/.94);color:#111A16;border-radius:20px;padding:14px;box-shadow:0 20px 40px -20px rgb(0 0 0/.6)}
+.nt .h{display:flex;justify-content:space-between;font-size:12px;color:#6B7C73}.nt .h b{color:#111A16}
+.nt .amt{font:700 50px/1 var(--d);margin-top:8px;direction:ltr;text-align:right}
+.nt p{font-size:13px;margin-top:4px}
+.cf{position:absolute;width:8px;height:12px;border-radius:2px;top:45%;left:50%;opacity:0;pointer-events:none}
+.how.flat .hw{grid-template-columns:minmax(0,1fr)}
+.how.flat .hvis{display:none}
+.how.flat .hst{min-height:0;opacity:1;padding:10px 0 48px}
+.how.flat .hst::before{top:52px}
+.how.flat .hst.on::before{background:var(--hl)}
+.how.flat .hst .slot{display:block;margin-top:24px}.how.flat .slot .ph{margin-inline:auto}.how.flat .sc.bank .nt{margin-top:14px}.how.flat .sc.bank .time{font-size:58px}
+.how.flat .slot .ph{width:min(100%,300px);height:460px;border-radius:42px}
+.how.flat .slot .sc{visibility:visible}
+@media(max-width:760px){.hsteps{padding-right:30px}.hsteps::before,.hsteps .fill{right:5px}.hst::before{right:-31px}.how.flat .hst::before{top:44px}.hst .hn{font-size:64px}.hst h3{font-size:42px}.hst p{font-size:17px}}
+
 </style>
 <section class="how" id="how">
 <div class="wrap">
 <div class="top"><div><p class="kk">התהליך</p><h2 class="H h2 sp">מה קורה <span class="lt">לקבלה שלכם</span></h2></div><p>מהרגע שצילמתם אותה ועד שהכסף חוזר. ארבע תחנות, ואתם רואים כל אחת מהן.</p></div>
-<div class="rail" id="rail"><i></i></div>
-<ol class="stops" id="stops">
-<li class="stop"><div class="n">1</div><h3>שולחים</h3><p>מצלמים בווטסאפ או מעבירים במייל. לא צריך לשמור מקור.</p><div class="ui"><span class="bub">צילום קבלה · מסך 27״ · ₪<span data-odo="1,392">1,392</span></span><div class="sample" style="margin-top:8px">09:41</div></div></li>
-<li class="stop"><div class="n">2</div><h3>רושמים</h3><p>הקבלה נרשמת בספרים תוך שני ימי עבודה, ונבדק אם היא מוכרת.</p><div class="ui"><div class="row"><span>ציוד משרדי</span><span class="num" data-odo="1,180">1,180</span></div><div class="row"><span>מע״מ תשומות</span><span class="num" data-odo="212">212</span></div></div></li>
-<li class="stop"><div class="n">3</div><h3>מגישים</h3><p>מע״מ, מקדמות ודוח שנתי בזמן, ואתם מקבלים העתק של כל הגשה.</p><div class="ui"><div class="row"><span>דוח מע״מ · נובמבר</span><span class="ok">✓ הוגש</span></div><div class="row"><span>מקדמה · נובמבר</span><span class="ok">✓ שולמה</span></div></div></li>
-<li class="stop"><div class="n">4</div><h3>מקבלים</h3><p>החזר שמגיע לכם חוזר לחשבון. מכתב מהרשויות? אנחנו עונים.</p><div class="ui"><span class="sample">החזר לחשבון הבנק</span><div class="amt num" dir="ltr" style="text-align:right">₪<span id="howAmt">4,860</span></div></div></li>
-</ol>
+<div class="hw"><ol class="hsteps" id="hsteps"><i class="fill" aria-hidden="true"></i><li class="hst" data-i="0"><span class="hn" aria-hidden="true">01</span><h3>שולחים</h3><p>מצלמים את הקבלה ושולחים בווטסאפ. לא צריך לשמור מקור, ותוך דקות יש אישור שקיבלנו.</p><div class="slot" aria-hidden="true"></div></li><li class="hst" data-i="1"><span class="hn" aria-hidden="true">02</span><h3>רושמים</h3><p>הקבלה נרשמת בספרים תוך שני ימי עבודה, ובודקים אם היא מוכרת ומה המע״מ שמגיע לכם.</p><div class="slot" aria-hidden="true"></div></li><li class="hst" data-i="2"><span class="hn" aria-hidden="true">03</span><h3>מגישים</h3><p>מע״מ, מקדמות ודוח שנתי בזמן. על כל הגשה נשלח אליכם העתק.</p><div class="slot" aria-hidden="true"></div></li><li class="hst" data-i="3"><span class="hn" aria-hidden="true">04</span><h3>מקבלים</h3><p>החזר שמגיע לכם חוזר לחשבון הבנק. מכתב מהרשויות? אנחנו עונים.</p><div class="slot" aria-hidden="true"></div></li></ol><div class="hvis" aria-hidden="true"><div class="pin"><div class="ph" id="hph"><div class="scr" id="hscr"></div></div></div></div></div>
 </div>
 </section>
 <style>
@@ -595,10 +642,6 @@ h2,.h2{text-wrap:balance}
  .pl-list{margin-top:32px}.pr{padding:22px 0}.pr q{font-size:32px}.pr .a{font-size:16px}
  .sv a{padding:18px 0}.sv b{font-size:34px}.sv span{font-size:15px}.sv em{font-size:14px}.sv i{width:40px;height:40px}
  .agree{padding:24px 20px}.agree li{padding:14px 0;font-size:18px;gap:10px}.agree li small{font-size:14px}
- .stops{grid-template-columns:minmax(0,1fr)!important;gap:0;margin-top:28px;border-right:2px solid var(--rule)}
- .stop{padding:0 26px 30px 0}.stop:last-child{padding-bottom:0}
- .stop::before{top:6px;right:-8px}
- .stop .n{font-size:44px}.stop h3{font-size:21px;margin-top:4px}.ui{margin-top:12px;min-height:0}
  .steps li{padding:18px 0}.steps .when{font-size:26px}
  .ctl{margin-top:24px;gap:20px}.quote{padding:22px 18px}.lines div{font-size:15px;padding:10px 0}.total b{font-size:64px}
  .person .wrap{gap:28px}.photo{order:2;max-width:none;aspect-ratio:16/9;font-size:14px}
@@ -646,7 +689,6 @@ function odo(el,str,delay=0){
 const zero=t=>t.replace(/\d/g,'0');
 const rollIn=(root,base=0)=>root.querySelectorAll('[data-odo]').forEach((el,i)=>odo(el,el.dataset.odo,base+i*.12));
 if(G)$$('[data-odo]').forEach(el=>odo(el,zero(el.dataset.odo)));
-if(G)odo($('#howAmt'),'0,000');
 
 /* hero chart */
 const inc=[16.2,18.4,17.1,24.6,19.1,17.6,20.1,22.4,18.8,19.6,23.2,24.0],mos=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'],mosFull=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -803,6 +845,80 @@ const whenRN=(fn,fail)=>{let n=0;const t=()=>{if(RN())fn();else if(++n<40)setTim
 const mark=(el,o)=>RN().annotate(el,{animationDuration:800,iterations:1,padding:[2,4],multiline:true,rtl:true,...o});
 const noRN=()=>document.documentElement.classList.remove('rn');
 
+/* process: a phone that tells the story of one receipt. On a scrolling desktop the phone stays in the middle
+   of the screen and changes scene with the step you are reading; elsewhere each step carries its own phone. */
+{
+const SC=[
+`<div class="sc"><div class="bar"><span class="av">מ</span><div><b>מאזן · רואי חשבון</b><small>מחוברת</small></div></div>
+<div class="bub me s-a"><div class="rc"><div class="tt"><span>מסך 27״</span><span>₪1,392</span></div><hr><div class="ln"></div><div class="ln s"></div><div class="ln"></div><hr><div class="tt"><span>סה״כ</span><span>1,392.00</span></div></div><div class="t">09:41 <span class="ck">✓✓</span></div></div>
+<div class="bub me s-b">קבלה על המסך החדש<div class="t">09:41 <span class="ck">✓✓</span></div></div>
+<div class="bub s-ty" style="display:none"><span class="dots"><i></i><i></i><i></i></span></div>
+<div class="bub s-c">קיבלנו. נרשם עד מחר בערב, ונבדוק כמה מע״מ חוזר אלייך.<div class="t">09:44</div></div></div>`,
+`<div class="sc paper"><h4>ספר הוצאות</h4><div class="sub">דצמבר · מיכל אדרי, עוסקת מורשית</div>
+<div class="lg"><span>ציוד משרדי<small>מסך 27״ · נשלח 09:41</small></span><b>₪<span class="o" data-v="1,180">1,180</span></b></div>
+<div class="lg"><span>מע״מ תשומות<small>18% מהסכום</small></span><b>₪<span class="o" data-v="212">212</span></b></div>
+<div class="lg"><span>פחת שנתי<small>מחושב אוטומטית</small></span><b>₪<span class="o" data-v="393">393</span></b></div>
+<span class="chip2">✓ הוצאה מוכרת</span><div class="stmp">נרשם<br>ומוכר</div></div>`,
+`<div class="sc paper"><h4>הגשות</h4><div class="sub">נובמבר · כל מה שהוגש בשמך</div>
+<div class="fl"><div class="r"><span>דוח מע״מ דו־חודשי</span><span class="st">✓ הוגש</span></div><div class="pb"><i></i></div></div>
+<div class="fl"><div class="r"><span>מקדמת מס הכנסה</span><span class="st">✓ שולמה</span></div><div class="pb"><i></i></div></div>
+<div class="fl"><div class="r"><span>ביטוח לאומי</span><span class="st">✓ שולם</span></div><div class="pb"><i></i></div></div>
+<div class="mail"><span class="ic">@</span><span>העתק של כל ההגשות נשלח אלייך למייל</span></div></div>`,
+`<div class="sc bank"><div class="time num">10:24</div><div class="date">יום שלישי, 15 בדצמבר</div>
+<div class="nt n1"><div class="h"><b>הבנק</b><span>עכשיו</span></div><div class="amt num">₪<span class="o" data-v="4,860">4,860</span></div><p>החזר מס הכנסה הועבר לחשבונך</p></div>
+<div class="nt n2" style="padding:12px 14px"><div class="h"><b>מאזן · רואי חשבון</b><span>עכשיו</span></div><p>ההחזר על 2024 נכנס. אם יש שאלות, אנחנו כאן.</p></div></div>`];
+const how=$('#how'),hs=$$('.hst'),fill=$('#hsteps .fill');
+const mk=i=>{const t=document.createElement('template');t.innerHTML=SC[i].trim();return t.content.firstElementChild};
+const conf=root=>{if(!G)return;const cs=['#F2DE4B','#9FE0B6','#F3F1EB','#E2B93B'];for(let k=0;k<22;k++){const c=document.createElement('i');c.className='cf';c.style.background=cs[k%4];root.appendChild(c);
+ G.fromTo(c,{x:0,y:0,opacity:1,rotate:0},{x:(Math.random()-.5)*260,y:-120-Math.random()*160,rotate:(Math.random()-.5)*720,duration:.9,ease:'power3.out',onComplete:()=>G.to(c,{y:'+=260',opacity:0,duration:1.1,ease:'power1.in',onComplete:()=>c.remove()})})}};
+const play=(root,i)=>{if(!G)return;const q=s=>root.querySelectorAll(s);G.killTweensOf(root.querySelectorAll('*'));
+ const tl=G.timeline({defaults:{ease:'expo.out'}});
+ if(i===0){const ty=root.querySelector('.s-ty');ty.style.display='none';q('.ck').forEach(c=>c.classList.remove('read'));
+  tl.fromTo(q('.s-a'),{y:60,scale:.7,rotate:-6,autoAlpha:0},{y:0,scale:1,rotate:0,autoAlpha:1,duration:.8,ease:'back.out(1.6)'})
+   .fromTo(q('.s-b'),{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},'-=.35')
+   .fromTo(q('.s-c'),{autoAlpha:0},{autoAlpha:0,duration:0},0)
+   .call(()=>q('.ck').forEach(c=>c.classList.add('read')),null,'+=.5')
+   .call(()=>{ty.style.display=''},null,'+=.2').fromTo(ty,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.3})
+   .call(()=>{ty.style.display='none'},null,'+=1.1')
+   .fromTo(q('.s-c'),{y:16,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.5)'})}
+ if(i===1){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06})
+   .fromTo(q('.lg'),{x:-40,autoAlpha:0},{x:0,autoAlpha:1,duration:.7,stagger:.18},'-=.3')
+   .call(()=>q('.o').forEach((o,k)=>{odo(o,o.dataset.v.replace(/\d/g,'0'));odo(o,o.dataset.v,.05+k*.15)}),null,'<')
+   .fromTo(q('.chip2'),{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:'back.out(2)'},'+=.2')
+   .fromTo(q('.stmp'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.9,rotate:-14,duration:.32,ease:'power4.in'})
+   .to(root,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
+ if(i===2){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06});
+   q('.fl').forEach((f,k)=>{tl.fromTo(f,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},k?'-=.2':'-=.3')
+     .fromTo(f.querySelector('.pb i'),{scaleX:0},{scaleX:1,duration:.8,ease:'power2.inOut'})
+     .fromTo(f.querySelector('.st'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'},'-=.1')});
+   tl.fromTo(q('.mail'),{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'back.out(1.4)'})}
+ if(i===3){const o=root.querySelector('.o');odo(o,'0,000');
+  tl.fromTo(q('.time,.date'),{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.6,stagger:.08})
+   .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'back.out(1.5)'},'+=.1')
+   .call(()=>{odo(o,'4,860',.05);setTimeout(()=>conf(root),550)})
+   .fromTo(q('.n2'),{y:-40,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'+=1')}
+};
+let mode='',cur=-1,scenes=[];
+const sticky=()=>innerWidth>900&&document.documentElement.scrollHeight-innerHeight>200&&innerHeight<Math.max(screen.height||0,1200)*1.15;
+const toFlat=()=>{if(mode==='flat')return;mode='flat';how.classList.add('flat');
+ hs.forEach((h,i)=>{const slot=h.querySelector('.slot');if(!slot.firstChild){slot.innerHTML='<div class="ph"><div class="scr"></div></div>';const sc=mk(i);slot.querySelector('.scr').appendChild(sc);
+  if(G){G.set(sc.children,{autoAlpha:0});onSeen(slot,()=>{h.classList.add('on');G.set(sc.children,{autoAlpha:1});play(sc,i)})}else h.classList.add('on')}})};
+window.howFlat=toFlat;
+const show=i=>{if(i===cur)return;const prev=scenes[cur],next=scenes[i];cur=i;
+ hs.forEach((h,k)=>h.classList.toggle('on',k===i));fill.style.setProperty('--hp',(i/3).toFixed(3));
+ if(G){if(prev)G.to(prev,{autoAlpha:0,scale:.94,duration:.35,ease:'power2.in',onComplete:()=>prev.classList.remove('cur')});
+  next.classList.add('cur');G.fromTo(next,{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,duration:.55,delay:prev?.2:0,ease:'expo.out'});play(next,i);
+  G.to('#hph',{rotate:[-4,3,-3,4][i],y:[0,-10,0,-10][i],duration:1.2,ease:'expo.out'})}
+ else{if(prev)prev.classList.remove('cur');next.classList.add('cur')}};
+if(sticky()){mode='sticky';const scr=$('#hscr');scenes=SC.map((_,i)=>{const e=mk(i);scr.appendChild(e);return e});
+ const vis=new Map();const io2=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting?e.intersectionRect.height:0));
+  if(mode!=='sticky')return;let best=-1,bv=0;hs.forEach((h,k)=>{const v=vis.get(h)||0;if(v>bv+1){bv=v;best=k}});if(best>=0&&bv>80)show(best)},{threshold:Array.from({length:11},(_,i)=>i/10)});
+ hs.forEach(h=>io2.observe(h));
+ addEventListener('resize',()=>{if(mode==='sticky'&&!sticky())toFlat()});
+}else toFlat();
+}
+
+
 if(G){
  if(window.ScrollTrigger)G.registerPlugin(ScrollTrigger);if(window.SplitText)G.registerPlugin(SplitText);
  document.documentElement.classList.add('rn');
@@ -862,35 +978,31 @@ if(G){
  G.set('#agree .draw',{strokeDasharray:1,strokeDashoffset:1});G.set('#seal',{autoAlpha:0});
  onSeen($('#agree .ft'),()=>G.timeline({delay:.4}).to('#agree .draw',{strokeDashoffset:0,duration:1,ease:'power1.inOut'}).fromTo('#seal',{scale:1.8,autoAlpha:0},{scale:1,autoAlpha:.85,duration:.3,ease:'power4.in'},'-=.1').to('#agree',{y:2,duration:.06,yoyo:true,repeat:1}));
 
- /* how: pinned rail on a scrolling desktop; elsewhere each stop lights up when it reaches the screen */
- const stops=$$('.stop');
- if(!small&&scrolls&&window.ScrollTrigger&&innerWidth>900){
-  const rail=$('#rail');let lastK=-1;stops[0].classList.add('on');
-  ScrollTrigger.create({trigger:'.how',start:'top top',end:'+=160%',pin:true,scrub:.5,
-   onUpdate:s=>{rail.style.setProperty('--p',s.progress.toFixed(3));const k=Math.min(3,Math.floor(s.progress*4.0001));
-    if(k!==lastK){stops.forEach((x,i)=>{const was=x.classList.contains('on');x.classList.toggle('on',i<=k);if(i<=k&&!was)rollIn(x,.15)});if(k===3&&lastK<3)odo($('#howAmt'),'4,860');lastK=k}}});
-  onSeen(stops[0],()=>rollIn(stops[0],.3));
- }else{
-  $('#rail')&&$('#rail').style.setProperty('--p','1');
-  stops.forEach(x=>{G.set(x,{autoAlpha:0,y:24});onSeen(x,()=>queue(d=>{x.classList.add('on');G.to(x,{autoAlpha:1,y:0,duration:.9,delay:d,ease:'expo.out'});rollIn(x,d+.2);if(x.querySelector('#howAmt'))odo($('#howAmt'),'4,860',d+.3)}))});
- }
 
  /* tax-year calendar: cards deal in; on a scrolling desktop the section holds while the year slides past */
  G.set(yms,{autoAlpha:0,y:50,rotate:-2.5});
- onSeen(ct,()=>G.to(yms,{autoAlpha:1,y:0,rotate:0,duration:1.1,stagger:.08,ease:'expo.out',clearProps:'transform'}));
+ onSeen(ct,()=>{G.to(yms,{autoAlpha:1,y:0,rotate:0,duration:1.1,stagger:.08,ease:'expo.out',clearProps:'transform'});
+  /* phones: a small nudge shows the year can be swiped */
+  if(!fine&&!ct.classList.contains('pinned'))G.timeline({delay:1.2}).to(ct,{scrollLeft:-90,duration:.7,ease:'power2.inOut'}).to(ct,{scrollLeft:0,duration:.8,ease:'expo.out'})});
  if(!small&&scrolls&&window.ScrollTrigger&&innerWidth>900){
   const mx=()=>ct.scrollWidth-ct.clientWidth;
   if(mx()>40){ct.classList.add('pinned');
    G.to(ct,{scrollLeft:()=>-mx(),ease:'none',scrollTrigger:{trigger:'.cal',start:'center center',end:()=>'+='+mx()*1.1,pin:true,scrub:.6,invalidateOnRefresh:true}})}
  }
 
- /* marquee of the authorities: runs on its own, speeds up and leans with the scroll, turns back when scrolling up */
- {const tr=$('#bandTr'),run=tr.firstElementChild;let w=run.offsetWidth,x=0,vel=0,dir=1,ly=scrollY,vis=false;
-  addEventListener('resize',()=>{w=run.offsetWidth});
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe($('#band'));
-  addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;vel=Math.max(-60,Math.min(60,vel+d*.35));if(d)dir=d>0?1:-1},{passive:true});
-  const skew=G.quickTo(tr,'skewX',{duration:.5,ease:'power3'});
-  G.ticker.add((t,dt)=>{if(!vis)return;vel*=.9;x=(x+dir*(.045*dt)+vel*.25)%w;if(x<0)x+=w;tr.style.transform=`translate3d(${x}px,0,0)`;skew(Math.max(-8,Math.min(8,-vel*.12)))});}
+ /* carousel belts: two rows turn around a cylinder. Words come out from behind on one side, face you in the middle
+    and sink back on the other side. They run by themselves, speed up with the scroll and turn back when you scroll up. */
+ {const band=$('#band');let vel=0,dir=1,ly=scrollY,vis=false,bw=0,started=false;
+  const rows=[[$('#bandTr'),.05,1,48],[$('#bandTr2'),.035,-1,58]].map(([tr,sp,m,ang])=>({tr,sp,m,ang,x:0,w:0,x0:0,items:[...tr.querySelectorAll('.run>*')].map(el=>({el,c:0}))}));
+  const measure=()=>{bw=band.clientWidth;rows.forEach(r=>{r.tr.style.transform='none';r.w=r.tr.firstElementChild.offsetWidth;r.x0=r.tr.offsetLeft;r.items.forEach(it=>{it.c=it.el.offsetLeft+it.el.parentElement.offsetLeft+it.el.offsetWidth/2})})};
+  measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!started){started=true;G.from(band.querySelectorAll('.tr'),{rotateX:-85,yPercent:40,autoAlpha:0,duration:1.4,stagger:.15,ease:'expo.out'})}}).observe(band);
+  addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;vel=Math.max(-50,Math.min(50,vel+d*.3));if(d)dir=d>0?1:-1},{passive:true});
+  const tickRow=(r,dt)=>{r.x=(r.x+r.m*dir*(r.sp*dt)+r.m*vel*.22)%r.w;if(r.x<0)r.x+=r.w;
+   r.tr.style.translate=`${r.x}px 0`;const half=bw/2;
+   for(const it of r.items){const d=(r.x0+r.x+it.c-half)/half,a=Math.min(1.25,Math.abs(d));
+    it.el.style.transform=`rotateY(${(-d*r.ang).toFixed(2)}deg) translateZ(${(-a*a*160).toFixed(1)}px)`;it.el.style.opacity=(1-Math.min(1,a*a*.75)).toFixed(3)}};
+  G.ticker.add((t,dt)=>{if(!vis)return;vel*=.92;rows.forEach(r=>tickRow(r,dt))});}
 
  /* dark sections open like a curtain while they come up the screen */
  if(scrolls&&window.ScrollTrigger)$$('.prom,.sw2,.contact').forEach(sec=>G.fromTo(sec,{clipPath:`inset(0% ${small?3:4}% 0% round ${small?22:40}px)`},{clipPath:'inset(0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'top 25%',scrub:true}}));
@@ -940,7 +1052,7 @@ if(G){
   ScrollTrigger.getAll().forEach(t=>{const an=t.animation;t.kill(true);if(an)an.kill()});
   G.set('.prom,.sw2,.contact,#stage,.hero .wrap>div:first-child',{clearProps:'clipPath,transform'});
   ct.classList.remove('pinned');ct.scrollLeft=0;cprog();
-  $('#rail')&&$('#rail').style.setProperty('--p','1');stops.forEach(x=>x.classList.add('on'));odo($('#howAmt'),'4,860');
+  window.howFlat&&window.howFlat();
   G.to('#bq .wd',{opacity:1,duration:.6,stagger:.03})};
  {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(unscroll,250)});setTimeout(unscroll,1200);setTimeout(unscroll,3000)}
 
