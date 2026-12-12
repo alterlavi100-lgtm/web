@@ -687,3 +687,48 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
  .nchk li,.ntrap>p:last-child{font-size:16px}}
 .nrow .nm{justify-self:start}
 @media(max-width:900px){.npan h3{display:none}.npan .nlab:first-of-type{margin-top:0}}
+
+/* the sheet turns like a page in a binder, with more pages behind it; each field has its own live document */
+.nx{perspective:1800px}
+.npan{transform-origin:right center;box-shadow:-7px 7px 0 -1px #fff,-7px 7px 0 0 rgb(19 40 90/.10),-14px 14px 0 -1px #fff,-14px 14px 0 0 rgb(19 40 90/.08),0 50px 90px -50px rgb(19 40 90/.5)}
+.fg{position:relative;height:150px;margin:-4px 0 22px;border-radius:8px;background:#F5F7FC;padding:16px 18px;overflow:hidden;color:#13285A;font-size:14px}
+.fg .cap{position:absolute;bottom:10px;inset-inline-end:16px;font-size:12.5px;color:#5E6890}
+.inv .ih{display:flex;justify-content:space-between;direction:ltr;font-size:12.5px;color:#5E6890}.inv .ih b{letter-spacing:.14em;color:#13285A}
+.inv .ir{display:flex;justify-content:space-between;direction:ltr;margin-top:12px;font-size:14px}
+.inv .iconv{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px dashed #C9D0E6}
+.inv .iconv span{font-size:12.5px;color:#5E6890}.inv .iconv b{font:800 28px/1 var(--d)}
+.fstamp{position:absolute;top:44px;left:42%;border:2.5px solid #FF5A3C;color:#FF5A3C;border-radius:6px;padding:3px 10px;font:800 15px/1.3 var(--d);transform:rotate(-10deg);background:rgb(245 247 252/.85)}
+.plan{padding:10px 14px 26px}.plan svg{width:100%;height:100%}
+.plan .w{fill:none;stroke:#13285A;stroke-width:2}
+.plan .rm{fill:rgb(255 200 61/.6)}
+.plan text{font:600 12px var(--d);fill:#13285A}.plan .pc2{font:800 24px var(--d)}.plan .lb{fill:#8A93B8;font-weight:400}
+.post .pt{display:flex;gap:8px;align-items:center;font-size:13px}
+.post .pt i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFC83D,#FF5A3C)}
+.post .pimg{position:absolute;left:16px;top:16px;width:118px;height:118px;border-radius:6px;background:linear-gradient(150deg,#2A4BA0,#13285A);display:grid;place-items:center;color:#fff;font-size:34px}
+.post .pcap{margin-top:16px;font-size:15px;max-width:calc(100% - 150px)}
+.post .ring{position:absolute;right:4px;top:42px;width:calc(100% - 140px);height:62px;overflow:visible}
+.ring path,.hop path{fill:none;stroke:#FF5A3C;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1}
+.post .eq{position:absolute;right:20px;bottom:12px;font:800 22px/1 var(--d);color:#FF5A3C}
+.cert .ct{display:block;font-size:15px;font-weight:800}
+.cert .cr{display:flex;gap:12px;margin-top:8px;font-size:13px;color:#2B3566}.cert .cr span:first-child{color:#5E6890;min-width:68px}
+.cert .cl{height:6px;border-radius:3px;background:#E2E6F2;margin-top:12px;width:58%}.cert .cl.s{width:40%;margin-top:7px}
+.cst{position:absolute;left:24px;bottom:22px;width:88px;height:88px;border:3px solid #FF5A3C;color:#FF5A3C;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--d);transform:rotate(-12deg)}
+.cst::before{content:'';position:absolute;inset:5px;border:1.5px solid currentColor;border-radius:50%}
+.stock{display:flex;align-items:flex-end;gap:22px}
+.stock .bx{display:grid;grid-template-columns:repeat(3,40px);gap:4px;direction:ltr}
+.stock .bx i{height:36px;border-radius:3px;background:linear-gradient(90deg,transparent 44%,#C99A5B 44% 56%,transparent 56%),#E5C28A;box-shadow:inset 0 -3px 0 rgb(0 0 0/.07)}
+.stock .sc2 small{display:block;font-size:12.5px;color:#5E6890}.stock .sc2 b{display:block;font:800 32px/1.1 var(--d);margin:2px 0}.stock .sc2 span{font-size:12.5px;color:#5E6890}
+.rent{padding-top:10px}
+.rent .ro{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #E2E6F2;font-size:15px;font-weight:600}
+.rent .ro i{font-style:normal;color:#FF5A3C;font-weight:800;opacity:0;transition:opacity .3s}.rent .ro i::after{content:'✓'}.rent .ro.on i{opacity:1}
+.rent .hop{position:absolute;top:10px;right:4px;width:130px;height:44px;overflow:visible;visibility:hidden}
+@media(max-width:640px){.fg{height:144px;padding:14px}.post .pimg{width:96px;height:96px}.post .pcap{max-width:calc(100% - 120px);font-size:14px}.post .ring{width:calc(100% - 116px)}.fstamp{left:24px;top:auto;bottom:52px}}
+.fstamp{top:auto;bottom:22px;left:44%}
+.post .ring{top:36px;right:8px;width:calc(100% - 150px)}
+.rent .ro{padding:7px 6px}
+@media(max-width:640px){.fstamp{left:40%;bottom:56px}}
+@media(max-width:640px){.inv .iconv span{display:none}.fstamp{left:auto;right:16px;bottom:16px}.post .ring{top:40px;height:78px}}
+/* the pages behind the sheet fan out on arrival (--fan goes 0 to 1) */
+@property --fan{syntax:'<number>';inherits:false;initial-value:1}
+.npan{box-shadow:calc(-7px*var(--fan)) calc(7px*var(--fan)) 0 -1px #fff,calc(-7px*var(--fan)) calc(7px*var(--fan)) 0 0 rgb(19 40 90/.10),calc(-14px*var(--fan)) calc(14px*var(--fan)) 0 -1px #fff,calc(-14px*var(--fan)) calc(14px*var(--fan)) 0 0 rgb(19 40 90/.08),0 50px 90px -50px rgb(19 40 90/.5)}
+@media(max-width:640px){.inv .iconv{justify-content:flex-end}}

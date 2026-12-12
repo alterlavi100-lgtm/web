@@ -80,23 +80,44 @@ sparkDraw();
  ['משכירי דירות','דירה אחת או כמה, בארץ או בחו״ל',['מסלול 10%, פטור או מסלול רגיל','הכנסה משכירות בחו״ל','דיווח נכון בדוח השנתי'],'המסלול הכי משתלם תלוי בגובה שכר הדירה ובהוצאות, וכדאי לבדוק אותו מחדש כל שנה.']];
  const TK='<svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path pathLength="1" d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg>';
  const list=$('#nlist'),pan=$('#npan'),nx=$('#nx');
+ /* one small live document per field, at the top of the sheet */
+ const FIG=[
+ `<div class="fg inv"><div class="ih"><b>INVOICE</b><span class="num">#1042</span></div><div class="ir"><span>Product design · Nov</span><b class="num">$4,200.00</b></div><div class="iconv"><span>לפי השער היציג</span><b class="num" dir="ltr" data-to="15330" data-pre="₪">₪15,330</b></div><span class="fstamp">מע״מ 0%</span></div>`,
+ `<div class="fg plan"><svg viewBox="0 0 280 120" aria-hidden="true"><rect class="w" x="2" y="2" width="276" height="116" rx="3"/><path class="w" d="M100 2V70M100 92V118M2 60H100M190 2V40M190 62V118M100 70H190"/><rect class="rm" x="190" y="2" width="88" height="116"/><text x="234" y="56" text-anchor="middle">קליניקה</text><text class="pc2" x="234" y="80" text-anchor="middle">25%</text><text class="lb" x="51" y="34" text-anchor="middle">סלון</text><text class="lb" x="51" y="92" text-anchor="middle">מטבח</text><text class="lb" x="145" y="40" text-anchor="middle">שינה</text></svg><span class="cap">מהחשמל, הארנונה והשכירות מוכרים כהוצאה</span></div>`,
+ `<div class="fg post"><div class="pt"><i></i><b>studio.noa</b></div><div class="pimg"><svg class="ic"><use href="#i-camera"/></svg></div><p class="pcap">תודה ל־<b>@lumixil</b> על המצלמה החדשה!</p><svg class="ring" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M190 22C176 6 40 4 14 16 0 24 4 44 30 50c50 10 140 8 160-6 10-8 6-20-12-26"/></svg><span class="eq">= הכנסה</span></div>`,
+ `<div class="fg cert"><b class="ct">אישור על ניכוי מס במקור</b><div class="cr"><span>שם העוסק</span><span>אבי לוי, שיפוצים</span></div><div class="cr"><span>בתוקף עד</span><span class="num">31.03.2027</span></div><div class="cl"></div><div class="cl s"></div><span class="cst">בתוקף</span></div>`,
+ `<div class="fg stock"><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc2"><small>ספירת מלאי, 31.12</small><b class="num" data-to="214" data-suf=" יח׳">214 יח׳</b><span>עלות המלאי משנה את הרווח</span></div></div>`,
+ `<div class="fg rent"><div class="ro"><span>מסלול 10%</span><i></i></div><div class="ro"><span>פטור</span><i></i></div><div class="ro"><span>מסלול רגיל</span><i></i></div><svg class="hop" viewBox="0 0 120 44" aria-hidden="true"><path pathLength="1" d="M10 24C10 8 100 4 110 20c6 14-60 22-96 14C4 32 6 26 10 24"/></svg><span class="cap">בודקים מחדש כל שנה</span></div>`];
+ const playFig=(k)=>{const f=pan.querySelector('.fg');if(!f||!G)return;const tl=G.timeline({delay:.25});
+  const count=(el,dur)=>{const o={v:0},to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:()=>{el.textContent=pre+Math.round(o.v).toLocaleString('en-US')+suf}},'<')};
+  if(k===0){tl.from(f.querySelectorAll('.ih,.ir'),{y:8,autoAlpha:0,stagger:.1,duration:.4}).from(f.querySelector('.iconv'),{autoAlpha:0,duration:.3});count(f.querySelector('.iconv b'),1.2);
+   tl.fromTo(f.querySelector('.fstamp'),{scale:2.2,autoAlpha:0,rotate:-24},{scale:1,autoAlpha:1,rotate:-10,duration:.3,ease:'power4.in'}).to(f,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
+  if(k===1){tl.fromTo(f.querySelectorAll('.w'),{strokeDasharray:'0 900'},{strokeDasharray:'900 0',duration:1,ease:'power2.inOut'}).fromTo(f.querySelector('.rm'),{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.7,ease:'expo.out'},'-=.2').from(f.querySelectorAll('text,.cap'),{autoAlpha:0,duration:.4,stagger:.06},'-=.3')}
+  if(k===2){tl.from(f.querySelectorAll('.pt,.pimg,.pcap'),{y:10,autoAlpha:0,stagger:.1,duration:.45}).fromTo(f.querySelector('.ring path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:'power2.inOut'},'+=.1').fromTo(f.querySelector('.eq'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'})}
+  if(k===3){tl.from(f.querySelectorAll('.ct,.cr,.cl'),{y:8,autoAlpha:0,stagger:.08,duration:.4}).fromTo(f.querySelector('.cst'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.92,rotate:-12,duration:.3,ease:'power4.in'},'+=.1').to(f,{y:2,duration:.05,yoyo:true,repeat:3,clearProps:'y'})}
+  if(k===4){tl.from(f.querySelectorAll('.bx i'),{y:-90,autoAlpha:0,duration:.6,stagger:.09,ease:'bounce.out'}).from(f.querySelector('.sc2'),{autoAlpha:0,x:10,duration:.4},'-=.3');count(f.querySelector('.sc2 b'),1)}
+  if(k===5){const hop=f.querySelector('.hop'),ro=[...f.querySelectorAll('.ro')];tl.from(ro,{x:16,autoAlpha:0,stagger:.08,duration:.4}).set(hop,{autoAlpha:1});
+   [0,1,2,0].forEach((r,j)=>{tl.set(hop,{y:ro[r].offsetTop-4}).fromTo(hop.querySelector('path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:'power2.out'}).call(()=>ro.forEach((x,q)=>x.classList.toggle('on',q===r&&j===3)))});
+   tl.from(f.querySelector('.cap'),{autoAlpha:0,duration:.4})}};
+
  list.innerHTML=N.map(([t,w],k)=>`<li role="presentation"><button type="button" role="tab" id="nt${k}" aria-controls="npan" aria-selected="${!k}" tabindex="${k?-1:0}" class="nrow${k?'':' on'}"><span class="nm">${t}</span><span class="nw2">${w}</span></button></li>`).join('');
- const rows=$$('.nrow',list);let cur=-1;
+ const rows=$$('.nrow',list);let cur=-1,cur0=-1;
  const narrow=matchMedia('(max-width:900px)');
  const fill=k=>{const [t,,L,trap]=N[k];
-  pan.innerHTML=`<h3>${t}</h3><p class="nlab">מה אנחנו בודקים אצלכם</p><ul class="nchk">${L.map(x=>`<li>${TK}<span>${x}</span></li>`).join('')}</ul><div class="ntrap"><p class="nlab">הטעות שאנחנו רואים הכי הרבה</p><p>${trap}</p></div><a class="bub3 sm wa-go" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="b3t">לשאול על ${t} בווטסאפ</span></a>`;
+  pan.innerHTML=`${FIG[k]}<h3>${t}</h3><p class="nlab">מה אנחנו בודקים אצלכם</p><ul class="nchk">${L.map(x=>`<li>${TK}<span>${x}</span></li>`).join('')}</ul><div class="ntrap"><p class="nlab">הטעות שאנחנו רואים הכי הרבה</p><p>${trap}</p></div><a class="bub3 sm wa-go" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="b3t">לשאול על ${t} בווטסאפ</span></a>`;
   pan.setAttribute('aria-labelledby','nt'+k);
-  if(G){G.fromTo(pan.children,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,stagger:.05,ease:'expo.out'});
-   G.fromTo(pan.querySelectorAll('.tk path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.35,stagger:.14,delay:.2,ease:'power2.out'})}};
+  if(G){G.fromTo([...pan.children].slice(1),{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,stagger:.05,delay:.1,ease:'expo.out'});
+   G.fromTo(pan.querySelectorAll('.nchk .tk path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.35,stagger:.14,delay:.5,ease:'power2.out'});playFig(k)}};
  const pick=(k,focus)=>{if(k===cur)return;cur=k;
   rows.forEach((r,i)=>{const on=i===k;r.classList.toggle('on',on);r.setAttribute('aria-selected',on);r.tabIndex=on?0:-1});
   if(narrow.matches)rows[k].parentElement.after(pan);else if(pan.parentElement!==nx)nx.append(pan);
-  fill(k);if(focus)rows[k].focus()};
+  if(G&&cur0>=0&&!narrow.matches){G.killTweensOf(pan);G.timeline().to(pan,{rotateY:-70,autoAlpha:.4,duration:.2,ease:'power2.in'}).call(()=>fill(k)).fromTo(pan,{rotateY:70,autoAlpha:.4},{rotateY:0,autoAlpha:1,duration:.6,ease:'expo.out'})}
+  else fill(k);cur0=k;if(focus)rows[k].focus()};
  rows.forEach((r,k)=>{r.addEventListener('click',()=>pick(k));
   let t=0;if(fine){r.addEventListener('pointerenter',()=>{t=setTimeout(()=>pick(k),110)});r.addEventListener('pointerleave',()=>clearTimeout(t))}
   r.addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowUp:-1,ArrowLeft:1,ArrowRight:-1}[e.key];if(m){e.preventDefault();pick((k+m+N.length)%N.length,true)}})});
  narrow.addEventListener('change',()=>{const k=cur;cur=-1;pick(k)});
- pick(0)}
+ pick(0);window.whoReplay=()=>{const k=cur;fill(k)}}
 
 /* refund check: five yes/no questions, then a plain answer and a ready WhatsApp message */
 {const Q=[['בשש השנים האחרונות עבדתם חלק מהשנה בלבד?','למשל: התחלתם או סיימתם עבודה באמצע השנה, או הייתם בחל״ת.',2],

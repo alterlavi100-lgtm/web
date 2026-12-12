@@ -61,6 +61,18 @@ if(G){
   G.set(els,{yPercent:100,autoAlpha:0});const k=h.parentElement.querySelector('.kick');if(k)G.set(k,{autoAlpha:0,y:10});
   onSeen(h,()=>{G.to(els,{yPercent:0,autoAlpha:1,duration:.9,stagger:.05,ease:'expo.out'});if(k)G.to(k,{autoAlpha:1,y:0,duration:.6})})});
 
+ /* who we work with: on arrival the fields rise one by one, the marker runs over the chosen one, the stack of
+    sheets swings in from the side and fans out, and only then the sheet's own document plays */
+ {const nx=$('#nx'),rows=$$('.nrow'),pan=$('#npan'),nm=$('.nrow.on .nm');
+  G.set(rows,{autoAlpha:0,y:26});if(nm)G.set(nm,{backgroundSize:'0% 36%'});G.set(pan,{autoAlpha:0,x:-70,rotateY:28,'--fan':0});
+  onSeen(nx,()=>{const on=$('.nrow.on .nm'),wide=innerWidth>900;
+   G.timeline({defaults:{ease:'expo.out'}})
+    .to(rows,{autoAlpha:1,y:0,duration:.8,stagger:.07})
+    .to(on,{backgroundSize:'100% 36%',duration:.6,ease:'power2.inOut',clearProps:'backgroundSize'},.45)
+    .to(pan,{autoAlpha:1,x:0,rotateY:0,duration:1.2},wide?.2:.5)
+    .to(pan,{'--fan':1,duration:.7,ease:'back.out(2)'},'-=.5')
+    .call(()=>window.whoReplay&&window.whoReplay(),null,'-=.75')})}
+
  /* cards and rows rise in groups */
  const group=(sel,from={y:40})=>{const els=$$(sel);G.set(els,{autoAlpha:0,...from});let q=[],t=0;
   els.forEach(el=>onSeen(el,()=>{q.push(el);clearTimeout(t);t=setTimeout(()=>{G.to(q,{autoAlpha:1,y:0,x:0,rotate:0,scale:1,duration:1,stagger:.08,ease:'expo.out',clearProps:'transform'});q=[]},40)}))};
