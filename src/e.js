@@ -73,6 +73,19 @@ if(G){
     .to(pan,{'--fan':1,duration:.7,ease:'back.out(2)'},'-=.5')
     .call(()=>window.whoReplay&&window.whoReplay(),null,'-=.75')})}
 
+ /* the accountant's sentence: on a page that scrolls, each word lights up as the reader goes down; elsewhere
+    the words light up in turn once it is seen. Then her signature is drawn, and the portrait drifts a little */
+ {const q=$('#vq'),card=$('.vcard');if(q){
+  const sp=S?S.create(q,{type:'words',wordsClass:'vw'}):null;const W=sp?sp.words:[];const sig=$$('.vsig path');
+  G.set(sig,{strokeDashoffset:1});
+  const signIt=()=>G.to(sig,{strokeDashoffset:0,duration:1.1,stagger:.5,ease:'power1.inOut'});
+  if(window.ScrollTrigger&&pageScrolls()){
+   G.to(W,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 80%',end:'bottom 45%',scrub:.6,onLeave:()=>{}}});
+   ScrollTrigger.create({trigger:q,start:'bottom 50%',once:true,onEnter:signIt});
+   G.fromTo('.vmono',{yPercent:-10},{yPercent:10,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:true}});
+   G.from(card,{y:60,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}})}
+  else onSeen(q,()=>{G.to(W,{opacity:1,duration:.4,stagger:.06,ease:'power1.out'});G.delayedCall(W.length*.06+.2,signIt)})}}
+
  /* cards and rows rise in groups */
  const group=(sel,from={y:40})=>{const els=$$(sel);G.set(els,{autoAlpha:0,...from});let q=[],t=0;
   els.forEach(el=>onSeen(el,()=>{q.push(el);clearTimeout(t);t=setTimeout(()=>{G.to(q,{autoAlpha:1,y:0,x:0,rotate:0,scale:1,duration:1,stagger:.08,ease:'expo.out',clearProps:'transform'});q=[]},40)}))};
