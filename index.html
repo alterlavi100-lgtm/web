@@ -671,6 +671,37 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .pc .q{margin-top:0}
 .nc .go{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--yellow)}
 
+/* who we work with: an index of fields, and one ledger sheet for the chosen field */
+.nx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(30px,4vw,54px)}
+.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nlist li{border-bottom:1px solid var(--line)}
+.nrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;column-gap:24px;width:100%;padding:18px 0;cursor:pointer;text-align:right}
+.nrow:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.nm{font:800 clamp(24px,2.3vw,32px)/1.15 var(--d);color:var(--ink);padding:0 4px;margin:0 -4px;background:linear-gradient(rgb(255 200 61/.85),rgb(255 200 61/.85)) no-repeat right 88%/0 36%;transition:background-size .5s var(--ease)}
+.nrow.on .nm{background-size:100% 36%}
+.nw2{font-size:14.5px;color:var(--mute);text-align:left;transition:color .3s}
+.nrow:hover .nw2,.nrow.on .nw2{color:var(--text)}
+.npan{position:sticky;top:110px;background:#fff;color:#13285A;border-radius:12px;padding:30px 30px 28px;padding-inline:52px 30px;border:1px solid rgb(19 40 90/.09);box-shadow:0 40px 80px -50px rgb(19 40 90/.45);outline:none}
+.npan::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:26px;width:4px;border-inline:1px solid rgb(255 90 60/.42)}
+.npan h3{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:#13285A;line-height:1.1}
+.nlab{font-size:13.5px;color:#5E6890;margin-top:22px}
+.nchk{list-style:none;margin:8px 0 0;padding:0}
+.nchk li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EEF0F6;font-size:17px;color:#2B3566}
+.ntrap{margin-top:6px}
+.ntrap>p:last-child{margin-top:6px;font-size:17px;line-height:1.55;color:#13285A;font-weight:500}
+.npan .bub3{margin-top:24px}
+@media(prefers-color-scheme:dark){.npan{border-color:transparent}}
+@media(max-width:900px){
+ .nx{grid-template-columns:minmax(0,1fr)}
+ .nrow{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:16px 0}
+ .nw2{text-align:right;font-size:14px}
+ .nm{font-size:23px}
+ .npan{position:relative;top:0;margin:4px 0 18px;padding:22px 18px 22px;padding-inline:38px 18px}
+ .npan::before{inset-inline-start:17px}
+ .nchk li,.ntrap>p:last-child{font-size:16px}}
+.nrow .nm{justify-self:start}
+@media(max-width:900px){.npan h3{display:none}.npan .nlab:first-of-type{margin-top:0}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -742,7 +773,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <section class="who" id="who">
 <div class="wrap">
 <div class="jh"><div><h2 class="h2 split">מכירים את התחום שלכם.</h2></div><p class="lead">לכל תחום יש הוצאות מוכרות, מועדים ומלכודות משלו. אלה התחומים שרוב הלקוחות שלנו מגיעים מהם.</p></div>
-<div class="wg2" id="wg2"></div>
+<div class="nx" id="nx"><ul class="nlist" id="nlist" role="tablist" aria-label="תחומים" aria-orientation="vertical"></ul><div class="npan" id="npan" role="tabpanel" tabindex="0"></div></div>
 </div>
 </section>
 
@@ -962,14 +993,35 @@ sparkDraw();
 /* next deadline on the file card in the hero */
 {const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>15?1:0),15);$('#nextDate').textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')}
 
-/* who we work with: fields and their typical issues */
-{const N=[['פרילנסרים בהייטק','briefcase','#2A4BA0','מפתחים, מעצבי מוצר ויועצים שעובדים מול לקוחות מחו״ל.',['חשבוניות בדולרים ושערי המרה','מע״מ אפס על שירות לחו״ל','קרן השתלמות לעצמאים']],
- ['מטפלים ומאמנים','users','#1FBF5C','פסיכותרפיסטים, קלינאיות, מאמני כושר וקלינאים פרטיים.',['עוסק פטור או מורשה?','קליניקה בבית: מה מוכר','ביטוח לאומי נכון']],
- ['יוצרים ומעצבים','sparkles','#FF5A3C','צלמים, מעצבים גרפיים, יוצרי תוכן ומשפיענים.',['ציוד ותוכנות כהוצאה','הכנסות מפלטפורמות','ברטר ומוצרים במתנה']],
- ['קבלנים ובעלי מקצוע','building-2','#FF7A1A','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה.',['ניכוי מס במקור','רכב וכלים','עבודה עם קבלני משנה']],
- ['חנויות אונליין','store','#8DB3F2','מוכרים באתר, באטסי או באמזון, מהארץ ומחו״ל.',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס']],
- ['משכירי דירות','landmark','#F2385A','מי שמשכיר דירה אחת או כמה, בארץ או בחו״ל.',['מסלול 10% או פטור','הכנסה מהשכרה בחו״ל','דיווח נכון בדוח השנתי']]];
- $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">לשאול אותנו על זה בווטסאפ</span></a>`).join('')}
+/* who we work with: an index of fields on one side and one file sheet on the other. Choosing a field
+   (hover or click; arrow keys too) runs a marker over its line and fills the sheet: what we check for that field,
+   ticked off in pencil, and the mistake we see most. On narrow screens the sheet opens under the chosen line. */
+{const N=[
+ ['פרילנסרים בהייטק','מפתחים, מעצבי מוצר ויועצים שעובדים מול לקוחות מחו״ל',['חשבוניות בדולרים ושערי המרה','מע״מ אפס על שירות ללקוח בחו״ל','קרן השתלמות לעצמאים'],'מע״מ אפס חל רק בתנאים מסוימים. כדאי לבדוק כל לקוח בחו״ל לפני שמוציאים לו חשבונית.'],
+ ['מטפלים ומאמנים','פסיכותרפיסטים, קלינאיות, מאמני כושר ומטפלים פרטיים',['עוסק פטור או מורשה','קליניקה בבית: מה מוכר','ביטוח לאומי לעצמאים'],'קליניקה בבית מכירה בחלק מהוצאות הבית, אבל רק בחלק היחסי ועם תיעוד מסודר.'],
+ ['יוצרים ומעצבים','צלמים, מעצבים גרפיים, יוצרי תוכן ומשפיענים',['ציוד ותוכנות כהוצאה','הכנסות מפלטפורמות','ברטר ומוצרים במתנה'],'מוצר שקיבלתם תמורת פוסט נחשב הכנסה, גם כשלא עבר כסף.'],
+ ['קבלנים ובעלי מקצוע','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה',['אישור ניכוי מס במקור','רכב וכלי עבודה','עבודה עם קבלני משנה'],'בלי אישור ניכוי במקור בתוקף, הלקוחות מנכים לכם מכל תשלום בשיעור המרבי.'],
+ ['חנויות אונליין','מוכרים באתר, באטסי או באמזון, בארץ ובחו״ל',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס'],'ספירת המלאי בסוף השנה משנה ישירות את הרווח שמדווח, ולכן גם את המס.'],
+ ['משכירי דירות','דירה אחת או כמה, בארץ או בחו״ל',['מסלול 10%, פטור או מסלול רגיל','הכנסה משכירות בחו״ל','דיווח נכון בדוח השנתי'],'המסלול הכי משתלם תלוי בגובה שכר הדירה ובהוצאות, וכדאי לבדוק אותו מחדש כל שנה.']];
+ const TK='<svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path pathLength="1" d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg>';
+ const list=$('#nlist'),pan=$('#npan'),nx=$('#nx');
+ list.innerHTML=N.map(([t,w],k)=>`<li role="presentation"><button type="button" role="tab" id="nt${k}" aria-controls="npan" aria-selected="${!k}" tabindex="${k?-1:0}" class="nrow${k?'':' on'}"><span class="nm">${t}</span><span class="nw2">${w}</span></button></li>`).join('');
+ const rows=$$('.nrow',list);let cur=-1;
+ const narrow=matchMedia('(max-width:900px)');
+ const fill=k=>{const [t,,L,trap]=N[k];
+  pan.innerHTML=`<h3>${t}</h3><p class="nlab">מה אנחנו בודקים אצלכם</p><ul class="nchk">${L.map(x=>`<li>${TK}<span>${x}</span></li>`).join('')}</ul><div class="ntrap"><p class="nlab">הטעות שאנחנו רואים הכי הרבה</p><p>${trap}</p></div><a class="bub3 sm wa-go" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="b3t">לשאול על ${t} בווטסאפ</span></a>`;
+  pan.setAttribute('aria-labelledby','nt'+k);
+  if(G){G.fromTo(pan.children,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,stagger:.05,ease:'expo.out'});
+   G.fromTo(pan.querySelectorAll('.tk path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.35,stagger:.14,delay:.2,ease:'power2.out'})}};
+ const pick=(k,focus)=>{if(k===cur)return;cur=k;
+  rows.forEach((r,i)=>{const on=i===k;r.classList.toggle('on',on);r.setAttribute('aria-selected',on);r.tabIndex=on?0:-1});
+  if(narrow.matches)rows[k].parentElement.after(pan);else if(pan.parentElement!==nx)nx.append(pan);
+  fill(k);if(focus)rows[k].focus()};
+ rows.forEach((r,k)=>{r.addEventListener('click',()=>pick(k));
+  let t=0;if(fine){r.addEventListener('pointerenter',()=>{t=setTimeout(()=>pick(k),110)});r.addEventListener('pointerleave',()=>clearTimeout(t))}
+  r.addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowUp:-1,ArrowLeft:1,ArrowRight:-1}[e.key];if(m){e.preventDefault();pick((k+m+N.length)%N.length,true)}})});
+ narrow.addEventListener('change',()=>{const k=cur;cur=-1;pick(k)});
+ pick(0)}
 
 /* refund check: five yes/no questions, then a plain answer and a ready WhatsApp message */
 {const Q=[['בשש השנים האחרונות עבדתם חלק מהשנה בלבד?','למשל: התחלתם או סיימתם עבודה באמצע השנה, או הייתם בחל״ת.',2],

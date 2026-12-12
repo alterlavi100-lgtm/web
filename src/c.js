@@ -68,14 +68,35 @@ sparkDraw();
 /* next deadline on the file card in the hero */
 {const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>15?1:0),15);$('#nextDate').textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')}
 
-/* who we work with: fields and their typical issues */
-{const N=[['פרילנסרים בהייטק','briefcase','#2A4BA0','מפתחים, מעצבי מוצר ויועצים שעובדים מול לקוחות מחו״ל.',['חשבוניות בדולרים ושערי המרה','מע״מ אפס על שירות לחו״ל','קרן השתלמות לעצמאים']],
- ['מטפלים ומאמנים','users','#1FBF5C','פסיכותרפיסטים, קלינאיות, מאמני כושר וקלינאים פרטיים.',['עוסק פטור או מורשה?','קליניקה בבית: מה מוכר','ביטוח לאומי נכון']],
- ['יוצרים ומעצבים','sparkles','#FF5A3C','צלמים, מעצבים גרפיים, יוצרי תוכן ומשפיענים.',['ציוד ותוכנות כהוצאה','הכנסות מפלטפורמות','ברטר ומוצרים במתנה']],
- ['קבלנים ובעלי מקצוע','building-2','#FF7A1A','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה.',['ניכוי מס במקור','רכב וכלים','עבודה עם קבלני משנה']],
- ['חנויות אונליין','store','#8DB3F2','מוכרים באתר, באטסי או באמזון, מהארץ ומחו״ל.',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס']],
- ['משכירי דירות','landmark','#F2385A','מי שמשכיר דירה אחת או כמה, בארץ או בחו״ל.',['מסלול 10% או פטור','הכנסה מהשכרה בחו״ל','דיווח נכון בדוח השנתי']]];
- $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">לשאול אותנו על זה בווטסאפ</span></a>`).join('')}
+/* who we work with: an index of fields on one side and one file sheet on the other. Choosing a field
+   (hover or click; arrow keys too) runs a marker over its line and fills the sheet: what we check for that field,
+   ticked off in pencil, and the mistake we see most. On narrow screens the sheet opens under the chosen line. */
+{const N=[
+ ['פרילנסרים בהייטק','מפתחים, מעצבי מוצר ויועצים שעובדים מול לקוחות מחו״ל',['חשבוניות בדולרים ושערי המרה','מע״מ אפס על שירות ללקוח בחו״ל','קרן השתלמות לעצמאים'],'מע״מ אפס חל רק בתנאים מסוימים. כדאי לבדוק כל לקוח בחו״ל לפני שמוציאים לו חשבונית.'],
+ ['מטפלים ומאמנים','פסיכותרפיסטים, קלינאיות, מאמני כושר ומטפלים פרטיים',['עוסק פטור או מורשה','קליניקה בבית: מה מוכר','ביטוח לאומי לעצמאים'],'קליניקה בבית מכירה בחלק מהוצאות הבית, אבל רק בחלק היחסי ועם תיעוד מסודר.'],
+ ['יוצרים ומעצבים','צלמים, מעצבים גרפיים, יוצרי תוכן ומשפיענים',['ציוד ותוכנות כהוצאה','הכנסות מפלטפורמות','ברטר ומוצרים במתנה'],'מוצר שקיבלתם תמורת פוסט נחשב הכנסה, גם כשלא עבר כסף.'],
+ ['קבלנים ובעלי מקצוע','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה',['אישור ניכוי מס במקור','רכב וכלי עבודה','עבודה עם קבלני משנה'],'בלי אישור ניכוי במקור בתוקף, הלקוחות מנכים לכם מכל תשלום בשיעור המרבי.'],
+ ['חנויות אונליין','מוכרים באתר, באטסי או באמזון, בארץ ובחו״ל',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס'],'ספירת המלאי בסוף השנה משנה ישירות את הרווח שמדווח, ולכן גם את המס.'],
+ ['משכירי דירות','דירה אחת או כמה, בארץ או בחו״ל',['מסלול 10%, פטור או מסלול רגיל','הכנסה משכירות בחו״ל','דיווח נכון בדוח השנתי'],'המסלול הכי משתלם תלוי בגובה שכר הדירה ובהוצאות, וכדאי לבדוק אותו מחדש כל שנה.']];
+ const TK='<svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path pathLength="1" d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg>';
+ const list=$('#nlist'),pan=$('#npan'),nx=$('#nx');
+ list.innerHTML=N.map(([t,w],k)=>`<li role="presentation"><button type="button" role="tab" id="nt${k}" aria-controls="npan" aria-selected="${!k}" tabindex="${k?-1:0}" class="nrow${k?'':' on'}"><span class="nm">${t}</span><span class="nw2">${w}</span></button></li>`).join('');
+ const rows=$$('.nrow',list);let cur=-1;
+ const narrow=matchMedia('(max-width:900px)');
+ const fill=k=>{const [t,,L,trap]=N[k];
+  pan.innerHTML=`<h3>${t}</h3><p class="nlab">מה אנחנו בודקים אצלכם</p><ul class="nchk">${L.map(x=>`<li>${TK}<span>${x}</span></li>`).join('')}</ul><div class="ntrap"><p class="nlab">הטעות שאנחנו רואים הכי הרבה</p><p>${trap}</p></div><a class="bub3 sm wa-go" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="b3t">לשאול על ${t} בווטסאפ</span></a>`;
+  pan.setAttribute('aria-labelledby','nt'+k);
+  if(G){G.fromTo(pan.children,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.5,stagger:.05,ease:'expo.out'});
+   G.fromTo(pan.querySelectorAll('.tk path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.35,stagger:.14,delay:.2,ease:'power2.out'})}};
+ const pick=(k,focus)=>{if(k===cur)return;cur=k;
+  rows.forEach((r,i)=>{const on=i===k;r.classList.toggle('on',on);r.setAttribute('aria-selected',on);r.tabIndex=on?0:-1});
+  if(narrow.matches)rows[k].parentElement.after(pan);else if(pan.parentElement!==nx)nx.append(pan);
+  fill(k);if(focus)rows[k].focus()};
+ rows.forEach((r,k)=>{r.addEventListener('click',()=>pick(k));
+  let t=0;if(fine){r.addEventListener('pointerenter',()=>{t=setTimeout(()=>pick(k),110)});r.addEventListener('pointerleave',()=>clearTimeout(t))}
+  r.addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowUp:-1,ArrowLeft:1,ArrowRight:-1}[e.key];if(m){e.preventDefault();pick((k+m+N.length)%N.length,true)}})});
+ narrow.addEventListener('change',()=>{const k=cur;cur=-1;pick(k)});
+ pick(0)}
 
 /* refund check: five yes/no questions, then a plain answer and a ready WhatsApp message */
 {const Q=[['בשש השנים האחרונות עבדתם חלק מהשנה בלבד?','למשל: התחלתם או סיימתם עבודה באמצע השנה, או הייתם בחל״ת.',2],

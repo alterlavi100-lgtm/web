@@ -656,3 +656,34 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 /* cards that are not a sequence carry no numbers; the label line takes the top */
 .pc .q{margin-top:0}
 .nc .go{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--yellow)}
+
+/* who we work with: an index of fields, and one ledger sheet for the chosen field */
+.nx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(30px,4vw,54px)}
+.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nlist li{border-bottom:1px solid var(--line)}
+.nrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;column-gap:24px;width:100%;padding:18px 0;cursor:pointer;text-align:right}
+.nrow:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.nm{font:800 clamp(24px,2.3vw,32px)/1.15 var(--d);color:var(--ink);padding:0 4px;margin:0 -4px;background:linear-gradient(rgb(255 200 61/.85),rgb(255 200 61/.85)) no-repeat right 88%/0 36%;transition:background-size .5s var(--ease)}
+.nrow.on .nm{background-size:100% 36%}
+.nw2{font-size:14.5px;color:var(--mute);text-align:left;transition:color .3s}
+.nrow:hover .nw2,.nrow.on .nw2{color:var(--text)}
+.npan{position:sticky;top:110px;background:#fff;color:#13285A;border-radius:12px;padding:30px 30px 28px;padding-inline:52px 30px;border:1px solid rgb(19 40 90/.09);box-shadow:0 40px 80px -50px rgb(19 40 90/.45);outline:none}
+.npan::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:26px;width:4px;border-inline:1px solid rgb(255 90 60/.42)}
+.npan h3{font-size:clamp(26px,2.4vw,32px);font-weight:800;color:#13285A;line-height:1.1}
+.nlab{font-size:13.5px;color:#5E6890;margin-top:22px}
+.nchk{list-style:none;margin:8px 0 0;padding:0}
+.nchk li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EEF0F6;font-size:17px;color:#2B3566}
+.ntrap{margin-top:6px}
+.ntrap>p:last-child{margin-top:6px;font-size:17px;line-height:1.55;color:#13285A;font-weight:500}
+.npan .bub3{margin-top:24px}
+@media(prefers-color-scheme:dark){.npan{border-color:transparent}}
+@media(max-width:900px){
+ .nx{grid-template-columns:minmax(0,1fr)}
+ .nrow{grid-template-columns:minmax(0,1fr);row-gap:4px;padding:16px 0}
+ .nw2{text-align:right;font-size:14px}
+ .nm{font-size:23px}
+ .npan{position:relative;top:0;margin:4px 0 18px;padding:22px 18px 22px;padding-inline:38px 18px}
+ .npan::before{inset-inline-start:17px}
+ .nchk li,.ntrap>p:last-child{font-size:16px}}
+.nrow .nm{justify-self:start}
+@media(max-width:900px){.npan h3{display:none}.npan .nlab:first-of-type{margin-top:0}}
