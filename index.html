@@ -123,7 +123,8 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img,
 .trust{list-style:none;margin:38px 0 0;padding:26px 0 0;border-top:1px solid rgb(255 255 255/.12);display:flex;gap:clamp(16px,2.6vw,34px);flex-wrap:wrap;font-size:14.5px;color:#C9D0F2}
 .trust li{display:flex;align-items:center;gap:8px}.trust .ic{color:var(--yellow);font-size:18px}
 .vis{position:relative;perspective:1400px;padding:10px 0 96px}
-.hero .hcta .btn:not(.ghost){background:var(--yellow);color:#13285A}.hero .hcta .btn:not(.ghost) .ar{background:#13285A}
+.hero .hcta .btn:not(.ghost){background:#25D366;color:#06341B;padding:0 26px;height:58px;gap:10px;font-weight:700;box-shadow:0 14px 30px -14px rgb(37 211 102/.7)}.hero .hcta .btn:not(.ghost) .ar{background:none!important;width:auto;height:auto;color:#06341B;font-size:22px;order:-1}.hero .hcta .btn:not(.ghost):hover{background:#2FE070}
+.hero .hcta .btn.ghost{height:58px;padding:0 24px}
 .doc{position:relative;background:#fff;color:#13285A;border-radius:26px;padding:24px;box-shadow:0 60px 100px -40px rgb(0 0 0/.6);transform:rotateY(-10deg) rotateX(4deg);transform-style:preserve-3d;max-width:470px;margin-inline:auto 0}
 .dh{display:flex;justify-content:space-between;align-items:start;gap:12px}
 .dh small{display:block;font-size:12.5px;color:#5E6890}.dh b{display:block;font-size:17px;margin-top:2px}
@@ -556,6 +557,15 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
  body{padding-bottom:84px}
 }
 
+/* living file card */
+#doc .rw.flash{animation:fl 1.4s var(--ease)}
+@keyframes fl{0%{background:rgb(255 200 61/.0)}25%{background:rgb(255 200 61/.35)}100%{background:rgb(255 200 61/0)}}
+#doc .rw{border-radius:8px;padding-inline:6px;margin-inline:-6px}
+#doc .scan{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+#doc .scan i{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,rgb(42 75 160/.08),transparent)}
+#doc .live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8A93B8;margin-top:4px}
+#doc .live i{width:6px;height:6px;border-radius:50%;background:#1FBF5C;animation:ping 2s infinite}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -606,11 +616,11 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <ul class="trust" id="trust"><li><svg class="ic"><use href="#i-shield-check"/></svg>רו״ח מוסמכת, רישיון מס׳ <bdi>[00000]</bdi></li><li><svg class="ic"><use href="#i-landmark"/></svg>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</li><li><svg class="ic"><use href="#i-calendar"/></svg>12 שנות ותק</li></ul>
 </div>
 <div class="vis" id="vis" aria-hidden="true">
-<div class="doc" id="doc">
+<div class="doc" id="doc"><span class="scan" aria-hidden="true"><i></i></span>
 <div class="dh"><div><small>התיק שלך · דצמבר</small><b>מיכל אדרי, עוסקת מורשית</b></div><span class="st"><i></i>הכל מעודכן</span></div>
 <div class="chart" id="chart"></div>
 <div class="cl2"><span>ינו׳</span><span>מרץ</span><span>מאי</span><span>יולי</span><span>ספט׳</span><span>נוב׳</span></div>
-<p class="chl">הכנסות לפי חודש, מתוך החשבוניות שנשלחו</p>
+<p class="chl">הכנסות לפי חודש, מתוך החשבוניות שנשלחו · <span class="live"><i></i>מתעדכן</span></p>
 <div class="rows">
 <div class="rw"><span><svg class="ic"><use href="#i-check"/></svg>דוח מע״מ דו־חודשי</span><b class="ok">הוגש</b></div>
 <div class="rw"><span><svg class="ic"><use href="#i-check"/></svg>מקדמות מס הכנסה</span><b class="ok">שולמו</b></div>
@@ -984,6 +994,24 @@ if(G){
   .from('#ntf',{y:30,autoAlpha:0,scale:.95,duration:.9},1.5)
   .from('#belt',{autoAlpha:0,duration:.8},.9);
  G.to('#ntf',{y:'-=8',duration:3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.4});
+ /* the file card keeps living: it floats and turns a little, a light scans it, the chart moves,
+    rows get ticked off one after another and a new message arrives now and then */
+ {const doc=$('#doc');
+  G.to(doc,{y:-12,duration:3.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
+  G.to(doc,{rotationZ:-1.2,duration:5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.5});
+  G.to('#doc .scan i',{top:'110%',duration:2.6,ease:'power1.inOut',repeat:-1,repeatDelay:3.5,delay:3});
+  const bars=$$('#chart i');let live=true;
+  new IntersectionObserver(([en])=>live=en.isIntersecting).observe(doc);
+  setInterval(()=>{if(!live)return;bars.forEach((b,k)=>{const base=[38,46,41,58,52,64,49,70,61,74,66,88][k];G.to(b,{height:Math.max(18,Math.min(96,base+(Math.random()-.5)*22))+'%',duration:1.2,ease:'power3.inOut'})})},2600);
+  const rows=$$('#doc .rw');let r=0;
+  setInterval(()=>{if(!live)return;const row=rows[r%rows.length];r++;row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');
+   const ok=row.querySelector('.ok');G.fromTo(ok,{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.6,ease:'back.out(2.4)'});
+   const ic=row.querySelector('.ic');G.fromTo(ic,{scale:0,rotate:-90},{scale:1,rotate:0,duration:.6,ease:'back.out(2)'})},2200);
+  const cnt=$('#doc .rw:nth-child(3) span');let n=14;
+  setInterval(()=>{if(!live)return;n=n>=19?14:n+1;cnt.lastChild.textContent=n+' קבלות מהחודש'},4400);
+  const msgs=['קיבלתי את הקבלות של החודש. הכל נרשם, נדבר לפני ה־15.','דוח המע״מ הוגש. העתק נשלח אלייך למייל.','שמתי לב שמגיע לך החזר על הרכב. נדבר מחר?','תזכורת: מקדמות עד ה־15. הכל מוכן מצדנו.'];let mi=0;
+  const nt=$('#ntf'),txt=nt.querySelector('span:last-child');
+  setInterval(()=>{if(!live)return;mi=(mi+1)%msgs.length;G.timeline().to(nt,{y:20,autoAlpha:0,duration:.35,ease:'power2.in'}).call(()=>{txt.lastChild.textContent=msgs[mi]}).to(nt,{y:0,autoAlpha:1,duration:.6,ease:'back.out(1.6)'})},6500);}
  if(fine){const d=$('#doc'),rx=G.quickTo(d,'rotateY',{duration:1,ease:'power3'}),ry=G.quickTo(d,'rotateX',{duration:1,ease:'power3'});
   $('.hero').addEventListener('pointermove',e=>{rx(-10+(e.clientX/innerWidth-.5)*10);ry(4-(e.clientY/innerHeight-.5)*6)});
   $('.hero').addEventListener('pointerleave',()=>{rx(-10);ry(4)})}
