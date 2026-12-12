@@ -566,6 +566,39 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 #doc .live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8A93B8;margin-top:4px}
 #doc .live i{width:6px;height:6px;border-radius:50%;background:#1FBF5C;animation:ping 2s infinite}
 
+/* round 7: calls to action that look like the real thing — a WhatsApp bubble and a phone number */
+.bub3{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;color:#111B21;background:#D9FDD3;border-radius:4px 16px 16px 16px;padding:11px 16px 7px;box-shadow:0 1px .5px rgb(11 20 26/.13),0 18px 34px -18px rgb(11 20 26/.45);transition:transform .45s var(--spring),box-shadow .3s;font-family:var(--b)}
+.bub3::before{content:'';position:absolute;top:0;left:-8px;width:9px;height:13px;background:#D9FDD3;clip-path:polygon(100% 0,0 0,100% 100%)}
+.bub3 .b3t{font-weight:600;font-size:17px;line-height:1.3}
+.bub3 .b3m{display:inline-flex;align-items:center;gap:4px;align-self:flex-end;font-size:11.5px;color:#667781;direction:ltr}
+.bub3 .ck{width:17px;height:11px;color:#8696A0;transition:color .4s .15s}
+.bub3:hover{transform:translateY(-3px)}
+.bub3:hover .ck,.bub3.seen .ck{color:#53BDEB}
+.bub3.lg{padding:14px 20px 8px}.bub3.lg .b3t{font-size:20px}
+.bub3.xl{padding:18px 24px 10px;width:100%}.bub3.xl .b3t{font-size:clamp(24px,2.4vw,30px);font-weight:700}
+.bub3.sm{padding:8px 14px 6px}.bub3.sm .b3t{font-size:15px}.bub3.sm .b3m{display:none}
+.tel3{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff}
+.tel3 small{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#AEB8E6}
+.tel3 .ring{font-size:14px;color:var(--yellow);transform-origin:50% 60%;animation:ring 4s ease-in-out infinite}
+@keyframes ring{0%,86%,100%{transform:none}88%{transform:rotate(-16deg)}90%{transform:rotate(14deg)}92%{transform:rotate(-12deg)}94%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+.tel3 .roll{position:relative;display:block;height:1.2em;overflow:hidden;font:700 26px/1.2 var(--d);border-bottom:1.5px solid rgb(255 255 255/.25);padding-bottom:2px;transition:border-color .3s}
+.tel3 .roll span{display:block;height:1.2em;transition:transform .5s var(--ease)}
+.tel3 .roll .num{direction:ltr;text-align:right;letter-spacing:.01em}
+.tel3:hover .roll{border-color:var(--yellow)}
+.tel3:hover .roll span{transform:translateY(-100%)}
+.tel3.dk{color:var(--ink)}.tel3.dk small{color:var(--mute)}.tel3.dk .roll{font-size:clamp(32px,3.4vw,46px);border-color:var(--line)}.tel3.dk:hover .roll{border-color:var(--red)}
+.hero .hcta{align-items:center;gap:22px 34px;margin-top:36px}
+.hnote{margin-top:16px}
+.big2{gap:26px}
+.cli{border:0!important;padding:0 6px;font-weight:600}
+.hdr .bub3.sm{box-shadow:0 1px .5px rgb(11 20 26/.13)}
+@media(max-width:640px){.hero .hcta{flex-direction:column;align-items:stretch;gap:18px}.bub3.lg{width:100%}.tel3 .roll{font-size:24px}}
+.big2{justify-items:start}.bub3.xl{align-items:flex-start}
+.fab{background:#D9FDD3;color:#111B21;border-radius:4px 16px 16px 16px;padding:10px 16px;box-shadow:0 1px .5px rgb(11 20 26/.13),0 16px 30px -14px rgb(11 20 26/.45);font-weight:600}
+.fab::before{content:'';position:absolute;top:0;left:-8px;width:9px;height:13px;background:#D9FDD3;clip-path:polygon(100% 0,0 0,100% 100%)}
+.fab .ic{background:none;color:#0E9F4F;width:22px;height:22px;padding:0}
+@media(max-width:760px){.mbar2 a:first-child{background:#D9FDD3;color:#111B21}.mbar2 a:first-child .ic{color:#0E9F4F}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -584,8 +617,8 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <li><a href="#refund">בדיקת החזר<span class="new">חדש</span></a></li>
 <li><a href="#faq">שאלות</a></li>
 </ul>
-<a class="cli num" href="tel:0584673711"><svg class="ic"><use href="#i-phone"/></svg>058-467-3711</a>
-<a class="btn wa-go" data-wa="היי, אשמח לשמוע על שירותי הנהלת חשבונות" href="https://wa.me/972584673711" rel="noopener"><span class="ar" style="background:var(--wa)"><svg class="ic"><use href="#i-message-circle"/></svg></span>ווטסאפ</a>
+<a class="cli" href="tel:0584673711"><span class="num">058-467-3711</span></a>
+<a class="bub3 sm wa-go" data-wa="היי, אשמח לשמוע על שירותי הנהלת חשבונות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">ווטסאפ</span><span class="b3m"><span></span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer"><svg class="ic"><use href="#i-menu"/></svg></button>
 </div>
 </header>
@@ -611,8 +644,8 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <span class="hpill"><i></i>משרד רואי חשבון · תל אביב ובזום</span>
 <h1 class="h1" id="h1"><span class="w">רואה</span> <span class="w">חשבון</span><br><span class="w hl" id="hw">שעונה</span> <span class="w">לכם.</span></h1>
 <p class="sub" id="hsub">משרד רואי חשבון לעצמאים ולעסקים קטנים. מע״מ, דוחות שנתיים והחזרי מס, עם אדם אחד שמכיר את התיק ועונה באותו יום.</p>
-<div class="hcta" id="hcta"><a class="btn big wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="ar" style="background:var(--wa)"><svg class="ic"><use href="#i-message-circle"/></svg></span>כתבו לנו בווטסאפ</a><a class="btn big ghost num" href="tel:0584673711"><svg class="ic"><use href="#i-phone"/></svg>058-467-3711</a></div>
-<p class="hnote">עונים בווטסאפ תוך שעה, א׳–ה׳ 8:00–18:00</p>
+<div class="hcta" id="hcta"><a class="bub3 lg wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 " href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
+<p class="hnote">א׳–ה׳ 8:00–18:00 · רואת החשבון עונה בעצמה</p>
 <ul class="trust" id="trust"><li><svg class="ic"><use href="#i-shield-check"/></svg>רו״ח מוסמכת, רישיון מס׳ <bdi>[00000]</bdi></li><li><svg class="ic"><use href="#i-landmark"/></svg>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</li><li><svg class="ic"><use href="#i-calendar"/></svg>12 שנות ותק</li></ul>
 </div>
 <div class="vis" id="vis" aria-hidden="true">
@@ -727,10 +760,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <div class="dl2">
 <h2 class="split">דברו איתנו ישירות.</h2>
 <p>בלי טפסים ובלי מוקד. כותבים או מתקשרים, ורואה החשבון עונה.</p>
-<div class="big2">
-<a class="wa2 wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="ci"><svg class="ic"><use href="#i-message-circle"/></svg></span><span><b>כתבו בווטסאפ</b><small>עונים תוך שעה בשעות הפעילות</small></span><svg class="ic ar2"><use href="#i-arrow-up-left"/></svg></a>
-<a class="tel2" href="tel:0584673711"><span class="ci"><svg class="ic"><use href="#i-phone"/></svg></span><span><b class="num">058-467-3711</b><small>לחיצה מחייגת</small></span><svg class="ic ar2"><use href="#i-arrow-up-left"/></svg></a>
-</div>
+<div class="big2"><a class="bub3 xl wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 dk" href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון, א׳–ה׳ 8:00–18:00</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
 </div>
 <ul class="info">
 <li><svg class="ic"><use href="#i-clock"/></svg><span><b>שעות פעילות</b>א׳–ה׳ 8:00–18:00 · ו׳ בתיאום מראש</span></li>
@@ -985,7 +1015,8 @@ if(G){
  tl.from('.hpill',{y:14,autoAlpha:0,duration:.6})
   .from('#h1 .w',{yPercent:105,autoAlpha:0,duration:.9,stagger:.07},.05)
   .from('#hsub',{y:16,autoAlpha:0,duration:.8},.35)
-  .from('#hcta .btn',{y:16,autoAlpha:0,duration:.7,stagger:.08},.45)
+  .from('#hcta>*',{y:16,autoAlpha:0,duration:.7,stagger:.1},.45)
+  .call(()=>{const b=$('#hcta .bub3');b&&b.classList.add('seen')},null,1.6)
   .from('#trust li',{y:10,autoAlpha:0,duration:.6,stagger:.06},.6)
   .from('#doc',{y:60,rotateY:-30,autoAlpha:0,duration:1.3},.3)
   .to('#chart i',{scaleY:1,duration:.9,stagger:.04,ease:'power3.out'},.8)
@@ -1046,10 +1077,10 @@ if(G){
 {const M=window.Motion;
  if(M&&M.animate){
   const spring=(el,to,o)=>{const from=parseFloat(el.style.scale||1);M.animate(isNaN(from)?1:from,to,{type:'spring',stiffness:520,damping:22,...o,onUpdate:v=>el.style.scale=v})};
-  if(M.press&&!reduce)M.press('.btn,.chip,.tab,.sv,.dc .rem,.seg button,.stepper button,summary,.nc,.fab,.qa button,.big2 a,.nctl button',el=>{spring(el,.95,{stiffness:700,damping:35});return()=>spring(el,1,{stiffness:420,damping:12})});
+  if(M.press&&!reduce)M.press('.btn,.bub3,.tel3,.chip,.tab,.sv,.dc .rem,.seg button,.stepper button,summary,.nc,.fab,.qa button,.big2 a,.nctl button',el=>{spring(el,.95,{stiffness:700,damping:35});return()=>spring(el,1,{stiffness:420,damping:12})});
   if(fine&&!reduce){
    /* magnetic buttons */
-   $$('.btn,.fab,.ask .send').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();M.animate(b,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.3},{type:'spring',stiffness:300,damping:18})});
+   $$('.btn,.fab,.bub3').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();M.animate(b,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.3},{type:'spring',stiffness:300,damping:18})});
     b.addEventListener('pointerleave',()=>M.animate(b,{x:0,y:0},{type:'spring',stiffness:220,damping:10}))});
    /* tilt for the featured card and the quote */
    $$('.quote').forEach(c=>{c.style.transformStyle='preserve-3d';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
