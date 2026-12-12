@@ -584,3 +584,75 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .fab::before{content:'';position:absolute;top:0;left:-8px;width:9px;height:13px;background:#D9FDD3;clip-path:polygon(100% 0,0 0,100% 100%)}
 .fab .ic{background:none;color:#0E9F4F;width:22px;height:22px;padding:0}
 @media(max-width:760px){.mbar2 a:first-child{background:#D9FDD3;color:#111B21}.mbar2 a:first-child .ic{color:#0E9F4F}}
+
+/* ===== round 8: the client file as a ledger sheet, and a one-screen "how it works" ===== */
+.hloc{font-size:15px;font-weight:500;color:#C9D0F2}
+
+/* client file: white ledger paper with a red margin rule; checked lines get an auditor's pencil tick */
+.doc{border-radius:12px;padding:24px 26px 22px 46px;padding-inline:44px 26px;max-width:440px;transform:rotateY(-6deg) rotateX(3deg);box-shadow:0 50px 90px -40px rgb(0 0 0/.65),0 0 0 1px rgb(19 40 90/.06)}
+.doc::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:22px;width:4px;border-inline:1px solid rgb(255 90 60/.42);pointer-events:none}
+.dtop{display:flex;justify-content:space-between;font-size:12.5px;color:#5E6890}
+.dname{display:block;font-size:26px;line-height:1.15;font-weight:800;color:#13285A;margin-top:12px}
+.dsub{display:block;font-size:14px;color:#5E6890;margin-top:2px}
+.dinc{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px;padding:16px 0;border-block:1px solid #E2E6F2}
+.dinc small{display:block;font-size:13px;color:#5E6890}
+.dinc b{display:block;font:700 34px/1.1 var(--d);color:#13285A;margin-top:4px;text-align:right}
+.spark{width:150px;height:52px;flex:none;overflow:visible}
+.spark .sl{fill:none;stroke:#13285A;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1}
+.spark .sa{fill:rgb(255 200 61/.3)}
+.spark .sd{fill:#FF5A3C}
+.led{list-style:none;margin:4px 0 0;padding:0}
+.led li{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #EEF0F6;font-size:15px;color:#2B3566}
+.led li>span{min-width:0;background:linear-gradient(rgb(255 200 61/.5),rgb(255 200 61/.5)) no-repeat right center/0 70%;border-radius:3px}
+.led li.hit>span{animation:mk 2s var(--ease)}
+@keyframes mk{0%{background-size:0 70%}35%,70%{background-size:100% 70%}100%{background-size:100% 0}}
+.led em{font-style:normal;font-weight:600;color:#13285A}
+.led small{display:block;font-size:13px;color:#5E6890}
+.led time{font-size:13px;color:#8A93B8}
+.tk{width:26px;height:21px;overflow:visible}
+.tk path{fill:none;stroke:#FF5A3C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.dnext{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}
+.dnext>span{font-weight:700;font-size:15px;color:#13285A}
+.dnext small{display:block;font-weight:400;font-size:13px;color:#5E6890;margin-top:2px}
+.dnext b{font:800 44px/.95 var(--d);color:#13285A;direction:ltr;padding:0 4px;background:linear-gradient(#FFC83D,#FFC83D) no-repeat 0 90%/100% 32%}
+@media(max-width:640px){.doc{padding:20px 18px 18px;padding-inline:34px 18px}.doc::before{inset-inline-start:15px}.dname{font-size:22px}.dinc b{font-size:28px}.spark{width:104px;height:44px}.dnext b{font-size:36px}.led li{font-size:14px;gap:10px}}
+
+/* how it works: four stations on one side, one phone on the other, all on one screen */
+.how{padding:clamp(80px,9vw,130px) 0}
+.how .hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(40px,7vw,120px);align-items:center;margin-top:0}
+.hcol .lead{margin-top:14px}
+.steps{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line)}
+.stp{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;width:100%;padding:20px 0 18px;cursor:pointer;text-align:right}
+.stp:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.sn{font:500 17px/1 var(--d);color:var(--mute);transition:color .3s}
+.stt{font:800 clamp(26px,2.5vw,36px)/1.1 var(--d);color:var(--ink);opacity:.34;transition:opacity .3s}
+.stp:hover .stt{opacity:.7}
+.stp.on .stt{opacity:1}.stp.on .sn{color:var(--red)}
+.sp{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .4s}
+.sp>span{overflow:hidden;font-size:17px;color:var(--mute);max-width:40ch}
+.stp.on .sp{grid-template-rows:1fr;opacity:1}
+.stp.on .sp>span{padding-top:8px}
+.sb{position:absolute;inset-inline:0;bottom:-1px;height:2px;overflow:hidden}
+.sb i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:right}
+.stp.on .sb i{animation:sfill 6.5s linear forwards}
+.how.paused .stp.on .sb i,.how.hover .stp.on .sb i{animation-play-state:paused}
+.how.manual .stp.on .sb i{animation:none;transform:scaleX(1)}
+@keyframes sfill{to{transform:scaleX(1)}}
+.sdesc{display:none}
+.hvis{display:grid;justify-items:center;gap:14px}
+.hvis .ph{transform:none}
+.hvis .fine{text-align:center}
+@media(max-width:900px){
+ .how .hw{grid-template-columns:minmax(0,1fr);gap:24px}
+ .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:0}
+ .steps li{border-bottom:0}
+ .stp{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 0 14px}
+ .sn{font-size:14px}.stt{font-size:18px}
+ .sp{display:none}
+ .sb{bottom:0;height:3px;border-radius:3px;background:var(--line)}
+ .sdesc{display:block;margin-top:12px;font-size:16px;color:var(--mute);min-height:3.3em}
+ .hvis .ph{transform:scale(.84);transform-origin:top center;margin-bottom:-96px}}
+/* cards that are not a sequence carry no numbers; the label line takes the top */
+.pc .q{margin-top:0}
+.nc .go{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--yellow)}

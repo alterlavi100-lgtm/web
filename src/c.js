@@ -37,10 +37,22 @@ const onSeen=(el,cb)=>{if(!el)return;const a=seenCbs.get(el);if(a)a.push(cb);els
  bg.addEventListener('click',()=>set(true));$('#dx').addEventListener('click',()=>set(false));
  dr.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))set(false)});}
 
-/* belt of topics under the hero, and the income chart in the report */
+/* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
  const h=B.map((t,k)=>`<span class="bp${k%2?' o':''}">${t}</span><i class="dot"></i>`).join('');$('#beltTr').innerHTML=h+h;
- const H=[38,46,41,58,52,64,49,70,61,74,66,88];$('#chart').innerHTML=H.map((v,k)=>`<i style="height:${v}%"${k===11?' class="hi"':''}></i>`).join('');}
+}
+
+/* the client file in the hero: today's dates on the ledger, and a thin line of recognised expenses this year
+   (in thousands of shekels, one point a month; the last point grows when a receipt comes in) */
+const DOC={v:[3.1,7.4,10.2,14.9,18.3,22.6,26,29.8,34.1,38.7,43.5,47.53],total:48920};
+const sparkDraw=()=>{const v=DOC.v,mx=v[v.length-1]*1.12,W=150,H=52,n=v.length;
+ const pt=v.map((y,k)=>[3+k*(W-8)/(n-1),H-3-(y/mx)*(H-8)]),l='M'+pt.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ $('#spark .sl').setAttribute('d',l);$('#spark .sa').setAttribute('d',l+`L${pt[n-1][0].toFixed(1)} ${H}L3 ${H}Z`);
+ const d=$('#spark .sd');d.setAttribute('cx',pt[n-1][0]);d.setAttribute('cy',pt[n-1][1])};
+sparkDraw();
+{const dd=k=>{const d=new Date(Date.now()-k*864e5);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+ $$('#led time').forEach((t,k)=>t.textContent=dd(2-k));
+ $$('#doc path').forEach(p=>p.setAttribute('pathLength',1))}
 
 /* upcoming deadlines, worked out from today's date */
 {const now=new Date(),y=now.getFullYear(),M=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -63,7 +75,7 @@ const onSeen=(el,cb)=>{if(!el)return;const a=seenCbs.get(el);if(a)a.push(cb);els
  ['קבלנים ובעלי מקצוע','building-2','#FF7A1A','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה.',['ניכוי מס במקור','רכב וכלים','עבודה עם קבלני משנה']],
  ['חנויות אונליין','store','#8DB3F2','מוכרים באתר, באטסי או באמזון, מהארץ ומחו״ל.',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס']],
  ['משכירי דירות','landmark','#F2385A','מי שמשכיר דירה אחת או כמה, בארץ או בחו״ל.',['מסלול 10% או פטור','הכנסה מהשכרה בחו״ל','דיווח נכון בדוח השנתי']]];
- $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><span class="nn num">0${k+1}</span><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">שאלו אותנו על זה <svg class="ic"><use href="#i-arrow-left"/></svg></span></a>`).join('')}
+ $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">לשאול אותנו על זה בווטסאפ</span></a>`).join('')}
 
 /* refund check: five yes/no questions, then a plain answer and a ready WhatsApp message */
 {const Q=[['בשש השנים האחרונות עבדתם חלק מהשנה בלבד?','למשל: התחלתם או סיימתם עבודה באמצע השנה, או הייתם בחל״ת.',2],

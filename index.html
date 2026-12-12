@@ -599,6 +599,78 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .fab .ic{background:none;color:#0E9F4F;width:22px;height:22px;padding:0}
 @media(max-width:760px){.mbar2 a:first-child{background:#D9FDD3;color:#111B21}.mbar2 a:first-child .ic{color:#0E9F4F}}
 
+/* ===== round 8: the client file as a ledger sheet, and a one-screen "how it works" ===== */
+.hloc{font-size:15px;font-weight:500;color:#C9D0F2}
+
+/* client file: white ledger paper with a red margin rule; checked lines get an auditor's pencil tick */
+.doc{border-radius:12px;padding:24px 26px 22px 46px;padding-inline:44px 26px;max-width:440px;transform:rotateY(-6deg) rotateX(3deg);box-shadow:0 50px 90px -40px rgb(0 0 0/.65),0 0 0 1px rgb(19 40 90/.06)}
+.doc::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:22px;width:4px;border-inline:1px solid rgb(255 90 60/.42);pointer-events:none}
+.dtop{display:flex;justify-content:space-between;font-size:12.5px;color:#5E6890}
+.dname{display:block;font-size:26px;line-height:1.15;font-weight:800;color:#13285A;margin-top:12px}
+.dsub{display:block;font-size:14px;color:#5E6890;margin-top:2px}
+.dinc{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px;padding:16px 0;border-block:1px solid #E2E6F2}
+.dinc small{display:block;font-size:13px;color:#5E6890}
+.dinc b{display:block;font:700 34px/1.1 var(--d);color:#13285A;margin-top:4px;text-align:right}
+.spark{width:150px;height:52px;flex:none;overflow:visible}
+.spark .sl{fill:none;stroke:#13285A;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1}
+.spark .sa{fill:rgb(255 200 61/.3)}
+.spark .sd{fill:#FF5A3C}
+.led{list-style:none;margin:4px 0 0;padding:0}
+.led li{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #EEF0F6;font-size:15px;color:#2B3566}
+.led li>span{min-width:0;background:linear-gradient(rgb(255 200 61/.5),rgb(255 200 61/.5)) no-repeat right center/0 70%;border-radius:3px}
+.led li.hit>span{animation:mk 2s var(--ease)}
+@keyframes mk{0%{background-size:0 70%}35%,70%{background-size:100% 70%}100%{background-size:100% 0}}
+.led em{font-style:normal;font-weight:600;color:#13285A}
+.led small{display:block;font-size:13px;color:#5E6890}
+.led time{font-size:13px;color:#8A93B8}
+.tk{width:26px;height:21px;overflow:visible}
+.tk path{fill:none;stroke:#FF5A3C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.dnext{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}
+.dnext>span{font-weight:700;font-size:15px;color:#13285A}
+.dnext small{display:block;font-weight:400;font-size:13px;color:#5E6890;margin-top:2px}
+.dnext b{font:800 44px/.95 var(--d);color:#13285A;direction:ltr;padding:0 4px;background:linear-gradient(#FFC83D,#FFC83D) no-repeat 0 90%/100% 32%}
+@media(max-width:640px){.doc{padding:20px 18px 18px;padding-inline:34px 18px}.doc::before{inset-inline-start:15px}.dname{font-size:22px}.dinc b{font-size:28px}.spark{width:104px;height:44px}.dnext b{font-size:36px}.led li{font-size:14px;gap:10px}}
+
+/* how it works: four stations on one side, one phone on the other, all on one screen */
+.how{padding:clamp(80px,9vw,130px) 0}
+.how .hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(40px,7vw,120px);align-items:center;margin-top:0}
+.hcol .lead{margin-top:14px}
+.steps{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line)}
+.stp{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;width:100%;padding:20px 0 18px;cursor:pointer;text-align:right}
+.stp:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:6px}
+.sn{font:500 17px/1 var(--d);color:var(--mute);transition:color .3s}
+.stt{font:800 clamp(26px,2.5vw,36px)/1.1 var(--d);color:var(--ink);opacity:.34;transition:opacity .3s}
+.stp:hover .stt{opacity:.7}
+.stp.on .stt{opacity:1}.stp.on .sn{color:var(--red)}
+.sp{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .4s}
+.sp>span{overflow:hidden;font-size:17px;color:var(--mute);max-width:40ch}
+.stp.on .sp{grid-template-rows:1fr;opacity:1}
+.stp.on .sp>span{padding-top:8px}
+.sb{position:absolute;inset-inline:0;bottom:-1px;height:2px;overflow:hidden}
+.sb i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:right}
+.stp.on .sb i{animation:sfill 6.5s linear forwards}
+.how.paused .stp.on .sb i,.how.hover .stp.on .sb i{animation-play-state:paused}
+.how.manual .stp.on .sb i{animation:none;transform:scaleX(1)}
+@keyframes sfill{to{transform:scaleX(1)}}
+.sdesc{display:none}
+.hvis{display:grid;justify-items:center;gap:14px}
+.hvis .ph{transform:none}
+.hvis .fine{text-align:center}
+@media(max-width:900px){
+ .how .hw{grid-template-columns:minmax(0,1fr);gap:24px}
+ .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:0}
+ .steps li{border-bottom:0}
+ .stp{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 0 14px}
+ .sn{font-size:14px}.stt{font-size:18px}
+ .sp{display:none}
+ .sb{bottom:0;height:3px;border-radius:3px;background:var(--line)}
+ .sdesc{display:block;margin-top:12px;font-size:16px;color:var(--mute);min-height:3.3em}
+ .hvis .ph{transform:scale(.84);transform-origin:top center;margin-bottom:-96px}}
+/* cards that are not a sequence carry no numbers; the label line takes the top */
+.pc .q{margin-top:0}
+.nc .go{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--yellow)}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -641,7 +713,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <div class="hbg" aria-hidden="true"></div>
 <div class="wrap hgrid">
 <div class="hcopy">
-<span class="hpill"><i></i>משרד רואי חשבון · תל אביב ובזום</span>
+<p class="hloc">משרד רואי חשבון בתל אביב. פגישות גם בזום.</p>
 <h1 class="h1" id="h1"><span class="w">רואה</span> <span class="w">חשבון</span><br><span class="w hl" id="hw">שעונה</span> <span class="w">לכם.</span></h1>
 <p class="sub" id="hsub">משרד רואי חשבון לעצמאים ולעסקים קטנים. מע״מ, דוחות שנתיים והחזרי מס, עם אדם אחד שמכיר את התיק ועונה באותו יום.</p>
 <div class="hcta" id="hcta"><a class="bub3 lg wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 " href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
@@ -649,17 +721,16 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <ul class="trust" id="trust"><li><svg class="ic"><use href="#i-shield-check"/></svg>רו״ח מוסמכת, רישיון מס׳ <bdi>[00000]</bdi></li><li><svg class="ic"><use href="#i-landmark"/></svg>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</li><li><svg class="ic"><use href="#i-calendar"/></svg>12 שנות ותק</li></ul>
 </div>
 <div class="vis" id="vis" aria-hidden="true">
-<div class="doc" id="doc"><span class="scan" aria-hidden="true"><i></i></span>
-<div class="dh"><div><small>התיק שלך · דצמבר</small><b>מיכל אדרי, עוסקת מורשית</b></div><span class="st"><i></i>הכל מעודכן</span></div>
-<div class="chart" id="chart"></div>
-<div class="cl2"><span>ינו׳</span><span>מרץ</span><span>מאי</span><span>יולי</span><span>ספט׳</span><span>נוב׳</span></div>
-<p class="chl">הכנסות לפי חודש, מתוך החשבוניות שנשלחו · <span class="live"><i></i>מתעדכן</span></p>
-<div class="rows">
-<div class="rw"><span><svg class="ic"><use href="#i-check"/></svg>דוח מע״מ דו־חודשי</span><b class="ok">הוגש</b></div>
-<div class="rw"><span><svg class="ic"><use href="#i-check"/></svg>מקדמות מס הכנסה</span><b class="ok">שולמו</b></div>
-<div class="rw"><span><svg class="ic"><use href="#i-check"/></svg>14 קבלות מהחודש</span><b class="ok">נרשמו</b></div>
-</div>
-<div class="tot2"><span>המועד הבא<small id="nextName">מע״מ ומקדמות</small></span><b class="num" id="nextDate">15.01</b></div>
+<div class="doc" id="doc">
+<div class="dtop"><span>תיק 2026</span><span>מס׳ תיק <bdi class="num">0418</bdi></span></div>
+<b class="dname">מיכל אדרי</b><span class="dsub">עוסקת מורשית, סטודיו לעיצוב</span>
+<div class="dinc"><div><small>הוצאות מוכרות מתחילת השנה</small><b class="num" dir="ltr" id="inc">₪48,920</b></div><svg class="spark" id="spark" viewBox="0 0 150 52" aria-hidden="true"><path class="sa"/><path class="sl"/><circle class="sd" r="3.6"/></svg></div>
+<ol class="led" id="led">
+<li><span>דוח מע״מ דו־חודשי</span><time class="num"></time><svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg></li>
+<li><span>מקדמת מס הכנסה</span><time class="num"></time><svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg></li>
+<li class="nw"><span><em id="rcN">קבלה 16</em><small id="rcT">מסך 27״, ₪1,392</small></span><time class="num"></time><svg class="tk" viewBox="0 0 30 24" aria-hidden="true"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2"/></svg></li>
+</ol>
+<div class="dnext"><span>המועד הבא<small id="nextName">מע״מ ומקדמות</small></span><b class="num" id="nextDate">15.01</b></div>
 </div>
 <div class="ntf" id="ntf"><span class="av"><svg class="ic"><use href="#i-message-circle"/></svg></span><span><b>נועה · רו״ח <small>עכשיו</small></b>קיבלתי את הקבלות של החודש. הכל נרשם, נדבר לפני ה־15.</span></div>
 </div>
@@ -670,7 +741,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <!-- WHO -->
 <section class="who" id="who">
 <div class="wrap">
-<div class="jh"><div><p class="kick"><svg class="hb" viewBox="0 0 40 40" aria-hidden="true"><use href="#badge"/></svg>עם מי אנחנו עובדים</p><h2 class="h2 split" style="margin-top:10px">מכירים את התחום שלכם.</h2></div><p class="lead">לכל תחום יש הוצאות מוכרות, מועדים ומלכודות משלו. אלה התחומים שרוב הלקוחות שלנו מגיעים מהם.</p></div>
+<div class="jh"><div><h2 class="h2 split">מכירים את התחום שלכם.</h2></div><p class="lead">לכל תחום יש הוצאות מוכרות, מועדים ומלכודות משלו. אלה התחומים שרוב הלקוחות שלנו מגיעים מהם.</p></div>
 <div class="wg2" id="wg2"></div>
 </div>
 </section>
@@ -679,7 +750,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <section class="dates" id="dates">
 <div class="wrap">
 <div class="npanel">
-<div class="nh"><h2 class="split"><small>לוח המועדים</small>אתם לא צריכים לזכור. אנחנו זוכרים.</h2><div class="nctl"><button type="button" id="dPrev" aria-label="מועד קודם"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button type="button" id="dNext" aria-label="מועד הבא"><svg class="ic"><use href="#i-arrow-left"/></svg></button></div></div>
+<div class="nh"><h2 class="split">אתם לא צריכים לזכור. אנחנו זוכרים.</h2><div class="nctl"><button type="button" id="dPrev" aria-label="מועד קודם"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button type="button" id="dNext" aria-label="מועד הבא"><svg class="ic"><use href="#i-arrow-left"/></svg></button></div></div>
 <ol class="dl" id="dl"></ol>
 <p class="fine" style="color:#AEB8E6;position:relative">המועדים כלליים ולדוגמה. מועדים והארכות מתעדכנים מדי שנה ברשות המסים ובביטוח הלאומי.</p>
 </div>
@@ -688,27 +759,26 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 
 <!-- HOW -->
 <section class="how" id="how">
-<div class="wrap">
-<div class="hd"><p class="kick"><svg class="hb" viewBox="0 0 40 40" aria-hidden="true"><use href="#badge"/></svg>ארבעה שלבים, אפס ניירת</p><h2 class="h2 split" style="margin-top:10px">מה קורה לקבלה שלכם?</h2></div>
-<div class="hw"><ol class="hsteps" id="hsteps">
-<li class="hst"><span class="hn" aria-hidden="true">1</span><h3>שולחים</h3><p>מצלמים את הקבלה ושולחים בווטסאפ. לא צריך לשמור מקור, ותוך דקות יש אישור שקיבלנו.</p><div class="slot" aria-hidden="true"></div></li>
-<li class="hst"><span class="hn" aria-hidden="true">2</span><h3>רושמים</h3><p>הקבלה נרשמת בספרים תוך שני ימי עבודה, ובודקים אם היא מוכרת ומה המע״מ שמגיע לכם.</p><div class="slot" aria-hidden="true"></div></li>
-<li class="hst"><span class="hn" aria-hidden="true">3</span><h3>מגישים</h3><p>מע״מ, מקדמות ודוח שנתי בזמן. על כל הגשה נשלח אליכם העתק.</p><div class="slot" aria-hidden="true"></div></li>
-<li class="hst"><span class="hn" aria-hidden="true">4</span><h3>מקבלים</h3><p>החזר שמגיע לכם חוזר לחשבון הבנק. מכתב מהרשויות? אנחנו עונים.</p><div class="slot" aria-hidden="true"></div></li>
-</ol><div class="hvis" aria-hidden="true"><div class="pin"><div class="ph" id="hph"><div class="scr" id="hscr"></div></div></div></div></div>
+<div class="wrap hw">
+<div class="hcol">
+<h2 class="h2 split">מה קורה לקבלה שלכם?</h2>
+<p class="lead">מהצילום בווטסאפ ועד הכסף בחשבון, בארבע תחנות.</p>
+<ol class="steps" id="steps"><li><button type="button" class="stp on" aria-pressed="true"><span class="sn num">1</span><span class="stt">שולחים</span><span class="sp"><span>מצלמים את הקבלה ושולחים בווטסאפ. לא צריך לשמור מקור, ותוך דקות יש אישור שקיבלנו.</span></span><span class="sb"><i></i></span></button></li><li><button type="button" class="stp" aria-pressed="false"><span class="sn num">2</span><span class="stt">רושמים</span><span class="sp"><span>הקבלה נרשמת בספרים תוך שני ימי עבודה, ובודקים אם היא מוכרת ומה המע״מ שמגיע לכם.</span></span><span class="sb"><i></i></span></button></li><li><button type="button" class="stp" aria-pressed="false"><span class="sn num">3</span><span class="stt">מגישים</span><span class="sp"><span>מע״מ, מקדמות ודוח שנתי בזמן. על כל הגשה נשלח אליכם העתק.</span></span><span class="sb"><i></i></span></button></li><li><button type="button" class="stp" aria-pressed="false"><span class="sn num">4</span><span class="stt">מקבלים</span><span class="sp"><span>החזר שמגיע לכם חוזר לחשבון הבנק. מכתב מהרשויות? אנחנו עונים.</span></span><span class="sb"><i></i></span></button></li></ol>
+<p class="sdesc" id="sdesc" aria-live="polite">מצלמים את הקבלה ושולחים בווטסאפ. לא צריך לשמור מקור, ותוך דקות יש אישור שקיבלנו.</p>
 </div>
-<p class="fine" style="text-align:center;margin-top:20px">השמות והסכומים בטלפון להמחשה בלבד.</p>
+<div class="hvis"><div class="ph" id="hph" aria-hidden="true"><div class="scr" id="hscr"></div></div><p class="fine">השמות והסכומים בטלפון להמחשה בלבד.</p></div>
+</div>
 </section>
 
 <!-- STANDARDS -->
 <section class="prm" id="promise">
 <div class="wrap">
-<div class="hd"><div><p class="kick"><svg class="hb" viewBox="0 0 40 40" aria-hidden="true"><use href="#badge"/></svg>נהלי העבודה במשרד</p><h2 class="h2 split" style="margin-top:10px">ככה אנחנו עובדים. בכתב.</h2></div><p class="lead">ארבעה כללים שכתובים בהסכם ההתקשרות, ואפשר לבדוק אותם כל חודש.</p></div>
+<div class="hd"><div><h2 class="h2 split">ככה אנחנו עובדים. בכתב.</h2></div><p class="lead">ארבעה כללים שכתובים בהסכם ההתקשרות, ואפשר לבדוק אותם כל חודש.</p></div>
 <div class="pg">
-<div class="pc"><span class="no num">01</span><p class="q">זמינות</p><div class="a"><b>תשובה עד סוף יום העבודה הבא</b><p>לכל הודעה, שיחה או מייל, בימים א׳–ה׳.</p></div></div>
-<div class="pc"><span class="no num">02</span><p class="q">רצף טיפול</p><div class="a"><b>רואה חשבון אחד שמכיר את התיק</b><p>מהפגישה הראשונה ועד הדוח השנתי, אותו אדם.</p></div></div>
-<div class="pc"><span class="no num">03</span><p class="q">מועדים</p><div class="a"><b>תזכורת לפני כל מועד הגשה</b><p>מע״מ, מקדמות ודוח שנתי. עם רשימת מה שחסר לנו.</p></div></div>
-<div class="pc"><span class="no num">04</span><p class="q">שקיפות</p><div class="a"><b>הסכם התקשרות בכתב, מראש</b><p>מה כלול בשירות, ומה לא, כתוב לפני שמתחילים.</p></div></div>
+<div class="pc"><p class="q">זמינות</p><div class="a"><b>תשובה עד סוף יום העבודה הבא</b><p>לכל הודעה, שיחה או מייל, בימים א׳–ה׳.</p></div></div>
+<div class="pc"><p class="q">רצף טיפול</p><div class="a"><b>רואה חשבון אחד שמכיר את התיק</b><p>מהפגישה הראשונה ועד הדוח השנתי, אותו אדם.</p></div></div>
+<div class="pc"><p class="q">מועדים</p><div class="a"><b>תזכורת לפני כל מועד הגשה</b><p>מע״מ, מקדמות ודוח שנתי. עם רשימת מה שחסר לנו.</p></div></div>
+<div class="pc"><p class="q">שקיפות</p><div class="a"><b>הסכם התקשרות בכתב, מראש</b><p>מה כלול בשירות, ומה לא, כתוב לפני שמתחילים.</p></div></div>
 </div>
 </div>
 </section>
@@ -731,7 +801,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <section class="rf" id="refund">
 <div class="wrap">
 <div class="rcard">
-<div class="rh"><p class="kick" style="color:var(--yellow)"><svg class="hb" viewBox="0 0 40 40" aria-hidden="true"><use href="#badge"/></svg>בדיקה של דקה</p><h2 class="split">אולי מגיע לכם החזר מס?</h2><p>חמש שאלות של כן או לא. בסוף תדעו אם שווה לבדוק, ואפשר לשלוח לנו את התשובות בווטסאפ.</p></div>
+<div class="rh"><h2 class="split">אולי מגיע לכם החזר מס?</h2><p>חמש שאלות של כן או לא. בסוף תדעו אם שווה לבדוק, ואפשר לשלוח לנו את התשובות בווטסאפ.</p></div>
 <div class="quiz" id="quiz" aria-live="polite"></div>
 </div>
 </div>
@@ -740,7 +810,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 <!-- FAQ -->
 <section class="faq" id="faq">
 <div class="wrap g">
-<div><p class="kick"><svg class="hb" viewBox="0 0 40 40" aria-hidden="true"><use href="#badge"/></svg>שאלות</p><h2 class="h2 split" style="margin-top:10px">מה שואלים אותנו הכי הרבה</h2><p class="lead" style="margin-top:12px">לא מצאתם את השאלה שלכם? כתבו לנו בווטסאפ.</p>
+<div><h2 class="h2 split">מה שואלים אותנו הכי הרבה</h2><p class="lead" style="margin-top:12px">לא מצאתם את השאלה שלכם? כתבו לנו בווטסאפ.</p>
 </div></div>
 <div class="qs">
 <details name="q"><summary>אני עוסק פטור. אני בכלל צריך רואה חשבון?<span class="pl"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא.</p></details>
@@ -861,10 +931,22 @@ const onSeen=(el,cb)=>{if(!el)return;const a=seenCbs.get(el);if(a)a.push(cb);els
  bg.addEventListener('click',()=>set(true));$('#dx').addEventListener('click',()=>set(false));
  dr.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))set(false)});}
 
-/* belt of topics under the hero, and the income chart in the report */
+/* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
  const h=B.map((t,k)=>`<span class="bp${k%2?' o':''}">${t}</span><i class="dot"></i>`).join('');$('#beltTr').innerHTML=h+h;
- const H=[38,46,41,58,52,64,49,70,61,74,66,88];$('#chart').innerHTML=H.map((v,k)=>`<i style="height:${v}%"${k===11?' class="hi"':''}></i>`).join('');}
+}
+
+/* the client file in the hero: today's dates on the ledger, and a thin line of recognised expenses this year
+   (in thousands of shekels, one point a month; the last point grows when a receipt comes in) */
+const DOC={v:[3.1,7.4,10.2,14.9,18.3,22.6,26,29.8,34.1,38.7,43.5,47.53],total:48920};
+const sparkDraw=()=>{const v=DOC.v,mx=v[v.length-1]*1.12,W=150,H=52,n=v.length;
+ const pt=v.map((y,k)=>[3+k*(W-8)/(n-1),H-3-(y/mx)*(H-8)]),l='M'+pt.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ $('#spark .sl').setAttribute('d',l);$('#spark .sa').setAttribute('d',l+`L${pt[n-1][0].toFixed(1)} ${H}L3 ${H}Z`);
+ const d=$('#spark .sd');d.setAttribute('cx',pt[n-1][0]);d.setAttribute('cy',pt[n-1][1])};
+sparkDraw();
+{const dd=k=>{const d=new Date(Date.now()-k*864e5);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+ $$('#led time').forEach((t,k)=>t.textContent=dd(2-k));
+ $$('#doc path').forEach(p=>p.setAttribute('pathLength',1))}
 
 /* upcoming deadlines, worked out from today's date */
 {const now=new Date(),y=now.getFullYear(),M=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -887,7 +969,7 @@ const onSeen=(el,cb)=>{if(!el)return;const a=seenCbs.get(el);if(a)a.push(cb);els
  ['קבלנים ובעלי מקצוע','building-2','#FF7A1A','חשמלאים, שיפוצניקים, אינסטלטורים וקבלני משנה.',['ניכוי מס במקור','רכב וכלים','עבודה עם קבלני משנה']],
  ['חנויות אונליין','store','#8DB3F2','מוכרים באתר, באטסי או באמזון, מהארץ ומחו״ל.',['מלאי ועלות מכר','עמלות סליקה ופלטפורמות','יבוא ומכס']],
  ['משכירי דירות','landmark','#F2385A','מי שמשכיר דירה אחת או כמה, בארץ או בחו״ל.',['מסלול 10% או פטור','הכנסה מהשכרה בחו״ל','דיווח נכון בדוח השנתי']]];
- $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><span class="nn num">0${k+1}</span><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">שאלו אותנו על זה <svg class="ic"><use href="#i-arrow-left"/></svg></span></a>`).join('')}
+ $('#wg2').innerHTML=N.map(([t,i,c,d,L],k)=>`<a class="nc" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לשמוע איך אתם עובדים עם '+t)}"><span class="top3"><h3>${t}</h3></span><p>${d}</p><ul>${L.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><span class="go">לשאול אותנו על זה בווטסאפ</span></a>`).join('')}
 
 /* refund check: five yes/no questions, then a plain answer and a ready WhatsApp message */
 {const Q=[['בשש השנים האחרונות עבדתם חלק מהשנה בלבד?','למשל: התחלתם או סיימתם עבודה באמצע השנה, או הייתם בחל״ת.',2],
@@ -923,8 +1005,9 @@ function confetti(root){return;const cs=['#FFC83D','#FF5A3C','#2A4BA0','#25D366'
 /* floating chat: a short hint once */
 
 
-/* process: a phone that tells the story of one receipt. On a scrolling desktop the phone stays in the middle
-   of the screen and changes scene with the step you are reading; elsewhere each step carries its own phone. */
+/* how it works: four stations and one phone. The phone shows the station that is open; stations advance by
+   themselves while the section is on screen (a thin line fills under the open one), and a click opens one
+   and stops the advancing. Everything fits one screen: no pinning, no extra scrolling. */
 {
 const SC=[
 `<div class="sc"><div class="bar"><span class="av"><svg class="ic" style="color:#fff"><use href="#i-check"/></svg></span><div><b>מאזן · רואי חשבון</b><small>מחוברת</small></div></div>
@@ -935,8 +1018,7 @@ const SC=[
 `<div class="sc paper"><h4>ספר הוצאות</h4><div class="sub">דצמבר · מיכל אדרי, עוסקת מורשית</div>
 <div class="lg"><span>ציוד משרדי<small>מסך 27״ · נשלח 09:41</small></span><b>₪<span class="o" data-v="1,180">1,180</span></b></div>
 <div class="lg"><span>מע״מ תשומות<small>18% מהסכום</small></span><b>₪<span class="o" data-v="212">212</span></b></div>
-<div class="lg"><span>פחת שנתי<small>מחושב אוטומטית</small></span><b>₪<span class="o" data-v="393">393</span></b></div>
-<span class="chip2">✓ הוצאה מוכרת</span><div class="stmp">נרשם<br>ומוכר</div></div>`,
+<div class="lg"><span>פחת שנתי<small>מחושב אוטומטית</small></span><b>₪<span class="o" data-v="393">393</span></b></div><div class="stmp">נרשם<br>ומוכר</div></div>`,
 `<div class="sc paper"><h4>הגשות</h4><div class="sub">נובמבר · כל מה שהוגש בשמך</div>
 <div class="fl"><div class="r"><span>דוח מע״מ דו־חודשי</span><span class="st">✓ הוגש</span></div><div class="pb"><i></i></div></div>
 <div class="fl"><div class="r"><span>מקדמת מס הכנסה</span><span class="st">✓ שולמה</span></div><div class="pb"><i></i></div></div>
@@ -945,9 +1027,8 @@ const SC=[
 `<div class="sc bank"><div class="time num">10:24</div><div class="date">יום שלישי, 15 בדצמבר</div>
 <div class="nt n1"><div class="h"><b>הבנק</b><span>עכשיו</span></div><div class="amt num">₪<span class="o" data-v="4,860">4,860</span></div><p>החזר מס הכנסה הועבר לחשבונך</p></div>
 <div class="nt n2" style="padding:12px 14px"><div class="h"><b>מאזן · רואי חשבון</b><span>עכשיו</span></div><p>ההחזר על 2024 נכנס. אם יש שאלות, אנחנו כאן.</p></div></div>`];
-const how=$('#how'),hs=$$('.hst');
+const how=$('#how'),btns=$$('#steps .stp'),desc=$('#sdesc'),scr=$('#hscr');
 const mk=i=>{const t=document.createElement('template');t.innerHTML=SC[i].trim();return t.content.firstElementChild};
-const conf=root=>confetti(root);
 const play=(root,i)=>{if(!G)return;const q=s=>root.querySelectorAll(s);G.killTweensOf(root.querySelectorAll('*'));
  const tl=G.timeline({defaults:{ease:'expo.out'}});
  if(i===0){const ty=root.querySelector('.s-ty');ty.style.display='none';q('.ck').forEach(c=>c.classList.remove('read'));
@@ -972,27 +1053,30 @@ const play=(root,i)=>{if(!G)return;const q=s=>root.querySelectorAll(s);G.killTwe
  if(i===3){const o=root.querySelector('.o');odo(o,'0,000');
   tl.fromTo(q('.time,.date'),{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.6,stagger:.08})
    .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'back.out(1.5)'},'+=.1')
-   .call(()=>{odo(o,'4,860',.05);setTimeout(()=>conf(root),550)})
+   .call(()=>{odo(o,'4,860',.05)})
    .fromTo(q('.n2'),{y:-40,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'+=1')}
 };
-let mode='',cur=-1,scenes=[];
-const sticky=()=>innerWidth>900&&pageScrolls();
-const toFlat=()=>{if(mode==='flat')return;mode='flat';how.classList.add('flat');
- hs.forEach((h,i)=>{const slot=h.querySelector('.slot');if(!slot.firstChild){slot.innerHTML='<div class="ph"><div class="scr"></div></div>';const sc=mk(i);slot.querySelector('.scr').appendChild(sc);
-  if(G){G.set(sc.children,{autoAlpha:0});onSeen(slot,()=>{h.classList.add('on');G.set(sc.children,{autoAlpha:1});play(sc,i)})}else h.classList.add('on')}})};
-window.howFlat=toFlat;
+const scenes=SC.map((_,i)=>{const e=mk(i);scr.appendChild(e);return e});
+let cur=-1,auto=!reduce;
+if(reduce)how.classList.add('manual');
 const show=i=>{if(i===cur)return;const prev=scenes[cur],next=scenes[i];cur=i;
- hs.forEach((h,k)=>h.classList.toggle('on',k===i));
- if(G){if(prev)G.to(prev,{autoAlpha:0,scale:.94,duration:.35,ease:'power2.in',onComplete:()=>prev.classList.remove('cur')});
-  next.classList.add('cur');G.fromTo(next,{autoAlpha:0,scale:1.06},{autoAlpha:1,scale:1,duration:.55,delay:prev?.2:0,ease:'expo.out'});play(next,i);
-  G.to('#hph',{rotate:[-4,3,-3,4][i],y:[0,-10,0,-10][i],duration:1.2,ease:'expo.out'})}
+ btns.forEach((b,k)=>{const on=k===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ desc.textContent=btns[i].querySelector('.sp span').textContent;
+ if(G){if(prev)G.to(prev,{autoAlpha:0,duration:.3,ease:'power2.in',onComplete:()=>prev.classList.remove('cur')});
+  next.classList.add('cur');G.fromTo(next,{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.6,delay:prev?.15:0,ease:'expo.out'});play(next,i)}
  else{if(prev)prev.classList.remove('cur');next.classList.add('cur')}};
-if(sticky()){mode='sticky';const scr=$('#hscr');scenes=SC.map((_,i)=>{const e=mk(i);scr.appendChild(e);return e});
- const vis=new Map();const io2=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting?e.intersectionRect.height:0));
-  if(mode!=='sticky')return;let best=-1,bv=0;hs.forEach((h,k)=>{const v=vis.get(h)||0;if(v>bv+1){bv=v;best=k}});if(best>=0&&bv>80)show(best)},{threshold:Array.from({length:11},(_,i)=>i/10)});
- hs.forEach(h=>io2.observe(h));
- addEventListener('resize',()=>{if(mode==='sticky'&&!sticky())toFlat()});
-}else toFlat();
+btns.forEach((b,i)=>{b.addEventListener('click',()=>{auto=false;how.classList.add('manual');show(i)});
+ b.querySelector('.sb i').addEventListener('animationend',()=>{if(auto&&cur===i)show((i+1)%btns.length)})});
+scenes[0].classList.add('cur');
+new IntersectionObserver(([e])=>{how.classList.toggle('paused',!e.isIntersecting);if(e.isIntersecting&&cur<0){scenes[0].classList.remove('cur');show(0)}},{threshold:.3}).observe(how);
+/* on a phone: swipe the phone (or tap it) to go to the next station, like stories. Right-to-left page, so a
+   swipe toward the right side moves forward */
+{const ph=$('#hph');let x0=null,y0=0;const go=d=>{auto=false;how.classList.add('manual');show((cur+d+btns.length)%btns.length)};
+ ph.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ ph.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx>0?1:-1);else if(Math.abs(dx)<8&&Math.abs(dy)<8)go(1)});
+ if(!fine)ph.style.cursor='pointer'}
+if(fine)$$('#steps,#hph').forEach(el=>{el.addEventListener('pointerenter',()=>how.classList.add('hover'));el.addEventListener('pointerleave',()=>how.classList.remove('hover'))});
 }
 
 /* ---------- motion ---------- */
@@ -1011,41 +1095,47 @@ if(G){
  const S=window.SplitText;
  /* hero entrance: words rise, then the filed report swings into place and the refund rolls up */
  const tl=G.timeline({defaults:{ease:'expo.out'},delay:.1});
- G.set('#chart i',{scaleY:0});G.set('#doc .rw',{autoAlpha:0,x:-16});
- tl.from('.hpill',{y:14,autoAlpha:0,duration:.6})
+ G.set('#led li',{autoAlpha:0,y:10});G.set('#doc .tk path',{strokeDashoffset:1});
+ tl.from('.hloc',{y:14,autoAlpha:0,duration:.6})
   .from('#h1 .w',{yPercent:105,autoAlpha:0,duration:.9,stagger:.07},.05)
   .from('#hsub',{y:16,autoAlpha:0,duration:.8},.35)
   .from('#hcta>*',{y:16,autoAlpha:0,duration:.7,stagger:.1},.45)
   .call(()=>{const b=$('#hcta .bub3');b&&b.classList.add('seen')},null,1.6)
   .from('#trust li',{y:10,autoAlpha:0,duration:.6,stagger:.06},.6)
   .from('#doc',{y:60,rotateY:-30,autoAlpha:0,duration:1.3},.3)
-  .to('#chart i',{scaleY:1,duration:.9,stagger:.04,ease:'power3.out'},.8)
-  .to('#doc .rw',{autoAlpha:1,x:0,duration:.6,stagger:.15},1.1)
-  .from('#doc .tot2',{scale:.9,autoAlpha:0,duration:.8,ease:'back.out(1.6)'},1.5)
+  .fromTo('#spark .sl',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'},.9)
+  .from('#spark .sa,#spark .sd',{autoAlpha:0,duration:.8},1.8)
+  .to('#led li',{autoAlpha:1,y:0,duration:.6,stagger:.14},1.1)
+  .to('#doc .tk path',{strokeDashoffset:0,duration:.4,stagger:.16,ease:'power2.out'},1.45)
+  .from('#doc .dnext',{autoAlpha:0,y:10,duration:.7},1.6)
   .from('#ntf',{y:30,autoAlpha:0,scale:.95,duration:.9},1.5)
   .from('#belt',{autoAlpha:0,duration:.8},.9);
  G.to('#ntf',{y:'-=8',duration:3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.4});
- /* the file card keeps living: it floats and turns a little, a light scans it, the chart moves,
-    rows get ticked off one after another and a new message arrives now and then */
+ /* the file card keeps living: it floats a little, and every few seconds a receipt comes in. It is written on
+    the last line, ticked off in pencil, and added to the year's total and to the line above */
  {const doc=$('#doc');
-  G.to(doc,{y:-12,duration:3.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
-  G.to(doc,{rotationZ:-1.2,duration:5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.5});
-  G.to('#doc .scan i',{top:'110%',duration:2.6,ease:'power1.inOut',repeat:-1,repeatDelay:3.5,delay:3});
-  const bars=$$('#chart i');let live=true;
-  new IntersectionObserver(([en])=>live=en.isIntersecting).observe(doc);
-  setInterval(()=>{if(!live)return;bars.forEach((b,k)=>{const base=[38,46,41,58,52,64,49,70,61,74,66,88][k];G.to(b,{height:Math.max(18,Math.min(96,base+(Math.random()-.5)*22))+'%',duration:1.2,ease:'power3.inOut'})})},2600);
-  const rows=$$('#doc .rw');let r=0;
-  setInterval(()=>{if(!live)return;const row=rows[r%rows.length];r++;row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');
-   const ok=row.querySelector('.ok');G.fromTo(ok,{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.6,ease:'back.out(2.4)'});
-   const ic=row.querySelector('.ic');G.fromTo(ic,{scale:0,rotate:-90},{scale:1,rotate:0,duration:.6,ease:'back.out(2)'})},2200);
-  const cnt=$('#doc .rw:nth-child(3) span');let n=14;
-  setInterval(()=>{if(!live)return;n=n>=19?14:n+1;cnt.lastChild.textContent=n+' קבלות מהחודש'},4400);
+  G.to(doc,{y:-10,duration:3.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
+  let live=true;new IntersectionObserver(([en])=>live=en.isIntersecting).observe(doc);
+  const R=[['דלק',312],['תוכנת עיצוב',189],['חניה',48],['ארוחת עסקים',264],['ציוד משרדי',137],['הדרכה מקצועית',650],['מחשב נייד',4890],['טלפון ואינטרנט',219]];
+  let n=16,ri=0;const row=$('#led .nw'),rn=$('#rcN'),rt=$('#rcT'),tk=row.querySelector('.tk path'),inc=$('#inc'),dot=$('#spark .sd');
+  const money=v=>'₪'+Math.round(v).toLocaleString('en-US');
+  setInterval(()=>{if(!live||document.hidden)return;const [what,amt]=R[ri++%R.length];n++;
+   const o={v:DOC.total};DOC.total+=amt;DOC.v[DOC.v.length-1]+=amt/1000;
+   G.timeline().to(row.querySelector('span'),{y:-8,autoAlpha:0,duration:.3,ease:'power2.in'})
+    .set(tk,{strokeDashoffset:1})
+    .call(()=>{rn.textContent='קבלה '+n;rt.textContent=what+', ₪'+amt.toLocaleString('en-US');row.classList.remove('hit');void row.offsetWidth;row.classList.add('hit')})
+    .fromTo(row.querySelector('span'),{y:8},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})
+    .to(tk,{strokeDashoffset:0,duration:.4,ease:'power2.out'},'+=.25')
+    .to(o,{v:DOC.total,duration:1,ease:'power2.out',onUpdate:()=>{inc.textContent=money(o.v)}},'<')
+    .call(sparkDraw,null,'<')
+    .fromTo(dot,{scale:2.2,transformOrigin:'center'},{scale:1,duration:.6,ease:'back.out(2)'},'<');
+   if(DOC.total>62000){DOC.total=48920;DOC.v[DOC.v.length-1]=47.53;n=16}},3800);
   const msgs=['קיבלתי את הקבלות של החודש. הכל נרשם, נדבר לפני ה־15.','דוח המע״מ הוגש. העתק נשלח אלייך למייל.','שמתי לב שמגיע לך החזר על הרכב. נדבר מחר?','תזכורת: מקדמות עד ה־15. הכל מוכן מצדנו.'];let mi=0;
   const nt=$('#ntf'),txt=nt.querySelector('span:last-child');
   setInterval(()=>{if(!live)return;mi=(mi+1)%msgs.length;G.timeline().to(nt,{y:20,autoAlpha:0,duration:.35,ease:'power2.in'}).call(()=>{txt.lastChild.textContent=msgs[mi]}).to(nt,{y:0,autoAlpha:1,duration:.6,ease:'back.out(1.6)'})},6500);}
  if(fine){const d=$('#doc'),rx=G.quickTo(d,'rotateY',{duration:1,ease:'power3'}),ry=G.quickTo(d,'rotateX',{duration:1,ease:'power3'});
-  $('.hero').addEventListener('pointermove',e=>{rx(-10+(e.clientX/innerWidth-.5)*10);ry(4-(e.clientY/innerHeight-.5)*6)});
-  $('.hero').addEventListener('pointerleave',()=>{rx(-10);ry(4)})}
+  $('.hero').addEventListener('pointermove',e=>{rx(-6+(e.clientX/innerWidth-.5)*8);ry(3-(e.clientY/innerHeight-.5)*5)});
+  $('.hero').addEventListener('pointerleave',()=>{rx(-6);ry(3)})}
 
  /* section headings: words rise in */
  $$('.split').forEach(h=>{if(h.closest('#top'))return;const sp=S?S.create(h,{type:'words',wordsClass:'sw'}):null;const els=sp?sp.words:[h];
@@ -1058,8 +1148,6 @@ if(G){
  group('.dc',{x:-50});group('.pc',{y:40});group('details',{y:24});group('.nc',{y:40});group('.tm',{y:40});group('.big2 a',{x:-30});group('.info li',{y:16});
  G.set('.npanel,.bpanel,.pcard,.rcard',{clipPath:'inset(6% 4% 6% 4% round 60px)'});$$('.npanel,.bpanel,.pcard,.rcard').forEach(p=>onSeen(p,()=>G.to(p,{clipPath:'inset(0% 0% 0% 0% round 36px)',duration:1.3,ease:'expo.out'})));
 
- $$('.pc .a b').forEach(b=>{b.style.background='linear-gradient(transparent 62%,rgb(255 200 61/.75) 0) no-repeat right/0% 100%';b.style.backgroundPosition='right bottom';b.style.backgroundSize='0% 100%'});
- $$('.pc').forEach(c=>onSeen(c,()=>G.to(c.querySelector('.a b'),{backgroundSize:'100% 100%',duration:.9,delay:1,ease:'power2.inOut'})));
 
 
 

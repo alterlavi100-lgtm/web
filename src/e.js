@@ -14,41 +14,47 @@ if(G){
  const S=window.SplitText;
  /* hero entrance: words rise, then the filed report swings into place and the refund rolls up */
  const tl=G.timeline({defaults:{ease:'expo.out'},delay:.1});
- G.set('#chart i',{scaleY:0});G.set('#doc .rw',{autoAlpha:0,x:-16});
- tl.from('.hpill',{y:14,autoAlpha:0,duration:.6})
+ G.set('#led li',{autoAlpha:0,y:10});G.set('#doc .tk path',{strokeDashoffset:1});
+ tl.from('.hloc',{y:14,autoAlpha:0,duration:.6})
   .from('#h1 .w',{yPercent:105,autoAlpha:0,duration:.9,stagger:.07},.05)
   .from('#hsub',{y:16,autoAlpha:0,duration:.8},.35)
   .from('#hcta>*',{y:16,autoAlpha:0,duration:.7,stagger:.1},.45)
   .call(()=>{const b=$('#hcta .bub3');b&&b.classList.add('seen')},null,1.6)
   .from('#trust li',{y:10,autoAlpha:0,duration:.6,stagger:.06},.6)
   .from('#doc',{y:60,rotateY:-30,autoAlpha:0,duration:1.3},.3)
-  .to('#chart i',{scaleY:1,duration:.9,stagger:.04,ease:'power3.out'},.8)
-  .to('#doc .rw',{autoAlpha:1,x:0,duration:.6,stagger:.15},1.1)
-  .from('#doc .tot2',{scale:.9,autoAlpha:0,duration:.8,ease:'back.out(1.6)'},1.5)
+  .fromTo('#spark .sl',{strokeDashoffset:1},{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'},.9)
+  .from('#spark .sa,#spark .sd',{autoAlpha:0,duration:.8},1.8)
+  .to('#led li',{autoAlpha:1,y:0,duration:.6,stagger:.14},1.1)
+  .to('#doc .tk path',{strokeDashoffset:0,duration:.4,stagger:.16,ease:'power2.out'},1.45)
+  .from('#doc .dnext',{autoAlpha:0,y:10,duration:.7},1.6)
   .from('#ntf',{y:30,autoAlpha:0,scale:.95,duration:.9},1.5)
   .from('#belt',{autoAlpha:0,duration:.8},.9);
  G.to('#ntf',{y:'-=8',duration:3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.4});
- /* the file card keeps living: it floats and turns a little, a light scans it, the chart moves,
-    rows get ticked off one after another and a new message arrives now and then */
+ /* the file card keeps living: it floats a little, and every few seconds a receipt comes in. It is written on
+    the last line, ticked off in pencil, and added to the year's total and to the line above */
  {const doc=$('#doc');
-  G.to(doc,{y:-12,duration:3.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
-  G.to(doc,{rotationZ:-1.2,duration:5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.5});
-  G.to('#doc .scan i',{top:'110%',duration:2.6,ease:'power1.inOut',repeat:-1,repeatDelay:3.5,delay:3});
-  const bars=$$('#chart i');let live=true;
-  new IntersectionObserver(([en])=>live=en.isIntersecting).observe(doc);
-  setInterval(()=>{if(!live)return;bars.forEach((b,k)=>{const base=[38,46,41,58,52,64,49,70,61,74,66,88][k];G.to(b,{height:Math.max(18,Math.min(96,base+(Math.random()-.5)*22))+'%',duration:1.2,ease:'power3.inOut'})})},2600);
-  const rows=$$('#doc .rw');let r=0;
-  setInterval(()=>{if(!live)return;const row=rows[r%rows.length];r++;row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');
-   const ok=row.querySelector('.ok');G.fromTo(ok,{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.6,ease:'back.out(2.4)'});
-   const ic=row.querySelector('.ic');G.fromTo(ic,{scale:0,rotate:-90},{scale:1,rotate:0,duration:.6,ease:'back.out(2)'})},2200);
-  const cnt=$('#doc .rw:nth-child(3) span');let n=14;
-  setInterval(()=>{if(!live)return;n=n>=19?14:n+1;cnt.lastChild.textContent=n+' קבלות מהחודש'},4400);
+  G.to(doc,{y:-10,duration:3.6,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2});
+  let live=true;new IntersectionObserver(([en])=>live=en.isIntersecting).observe(doc);
+  const R=[['דלק',312],['תוכנת עיצוב',189],['חניה',48],['ארוחת עסקים',264],['ציוד משרדי',137],['הדרכה מקצועית',650],['מחשב נייד',4890],['טלפון ואינטרנט',219]];
+  let n=16,ri=0;const row=$('#led .nw'),rn=$('#rcN'),rt=$('#rcT'),tk=row.querySelector('.tk path'),inc=$('#inc'),dot=$('#spark .sd');
+  const money=v=>'₪'+Math.round(v).toLocaleString('en-US');
+  setInterval(()=>{if(!live||document.hidden)return;const [what,amt]=R[ri++%R.length];n++;
+   const o={v:DOC.total};DOC.total+=amt;DOC.v[DOC.v.length-1]+=amt/1000;
+   G.timeline().to(row.querySelector('span'),{y:-8,autoAlpha:0,duration:.3,ease:'power2.in'})
+    .set(tk,{strokeDashoffset:1})
+    .call(()=>{rn.textContent='קבלה '+n;rt.textContent=what+', ₪'+amt.toLocaleString('en-US');row.classList.remove('hit');void row.offsetWidth;row.classList.add('hit')})
+    .fromTo(row.querySelector('span'),{y:8},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})
+    .to(tk,{strokeDashoffset:0,duration:.4,ease:'power2.out'},'+=.25')
+    .to(o,{v:DOC.total,duration:1,ease:'power2.out',onUpdate:()=>{inc.textContent=money(o.v)}},'<')
+    .call(sparkDraw,null,'<')
+    .fromTo(dot,{scale:2.2,transformOrigin:'center'},{scale:1,duration:.6,ease:'back.out(2)'},'<');
+   if(DOC.total>62000){DOC.total=48920;DOC.v[DOC.v.length-1]=47.53;n=16}},3800);
   const msgs=['קיבלתי את הקבלות של החודש. הכל נרשם, נדבר לפני ה־15.','דוח המע״מ הוגש. העתק נשלח אלייך למייל.','שמתי לב שמגיע לך החזר על הרכב. נדבר מחר?','תזכורת: מקדמות עד ה־15. הכל מוכן מצדנו.'];let mi=0;
   const nt=$('#ntf'),txt=nt.querySelector('span:last-child');
   setInterval(()=>{if(!live)return;mi=(mi+1)%msgs.length;G.timeline().to(nt,{y:20,autoAlpha:0,duration:.35,ease:'power2.in'}).call(()=>{txt.lastChild.textContent=msgs[mi]}).to(nt,{y:0,autoAlpha:1,duration:.6,ease:'back.out(1.6)'})},6500);}
  if(fine){const d=$('#doc'),rx=G.quickTo(d,'rotateY',{duration:1,ease:'power3'}),ry=G.quickTo(d,'rotateX',{duration:1,ease:'power3'});
-  $('.hero').addEventListener('pointermove',e=>{rx(-10+(e.clientX/innerWidth-.5)*10);ry(4-(e.clientY/innerHeight-.5)*6)});
-  $('.hero').addEventListener('pointerleave',()=>{rx(-10);ry(4)})}
+  $('.hero').addEventListener('pointermove',e=>{rx(-6+(e.clientX/innerWidth-.5)*8);ry(3-(e.clientY/innerHeight-.5)*5)});
+  $('.hero').addEventListener('pointerleave',()=>{rx(-6);ry(3)})}
 
  /* section headings: words rise in */
  $$('.split').forEach(h=>{if(h.closest('#top'))return;const sp=S?S.create(h,{type:'words',wordsClass:'sw'}):null;const els=sp?sp.words:[h];
@@ -61,8 +67,6 @@ if(G){
  group('.dc',{x:-50});group('.pc',{y:40});group('details',{y:24});group('.nc',{y:40});group('.tm',{y:40});group('.big2 a',{x:-30});group('.info li',{y:16});
  G.set('.npanel,.bpanel,.pcard,.rcard',{clipPath:'inset(6% 4% 6% 4% round 60px)'});$$('.npanel,.bpanel,.pcard,.rcard').forEach(p=>onSeen(p,()=>G.to(p,{clipPath:'inset(0% 0% 0% 0% round 36px)',duration:1.3,ease:'expo.out'})));
 
- $$('.pc .a b').forEach(b=>{b.style.background='linear-gradient(transparent 62%,rgb(255 200 61/.75) 0) no-repeat right/0% 100%';b.style.backgroundPosition='right bottom';b.style.backgroundSize='0% 100%'});
- $$('.pc').forEach(c=>onSeen(c,()=>G.to(c.querySelector('.a b'),{backgroundSize:'100% 100%',duration:.9,delay:1,ease:'power2.inOut'})));
 
 
 
