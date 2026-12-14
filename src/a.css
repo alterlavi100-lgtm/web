@@ -757,16 +757,16 @@ html{scroll-padding-top:76px}
 .prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--yellow),#FF5A3C);transform-origin:right;transform:scaleX(0);pointer-events:none}
 
 /* section menu: sticks to the top once the hero is passed; the dark pill slides to the section on screen */
-.sub{position:sticky;top:0;z-index:48;background:rgb(245 247 252/.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-@media(prefers-color-scheme:dark){.sub{background:rgb(11 16 48/.86)}}
-.sub ul{position:relative;list-style:none;margin:0;padding:10px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.sub ul::-webkit-scrollbar{display:none}
-.sub li{flex:none;position:relative;z-index:1}
-.sub a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);text-decoration:none;transition:color .25s}
-.sub a:hover{color:var(--ink)}
-.sub a.on{color:#fff}
-.sub .mk{position:absolute;z-index:0;top:10px;height:40px;width:0;border-radius:999px;background:var(--navy);opacity:0;pointer-events:none}
-.sub a:focus-visible{outline:3px solid #FF5A3C;outline-offset:2px}
+.snav{position:sticky;top:0;z-index:48;background:rgb(245 247 252/.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.snav{background:rgb(11 16 48/.86)}}
+.snav ul{position:relative;list-style:none;margin:0;padding:10px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:none;position:relative;z-index:1}
+.snav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);text-decoration:none;transition:color .25s}
+.snav a:hover{color:var(--ink)}
+.snav a.on{color:#fff}
+.snav .mk{position:absolute;z-index:0;top:10px;height:40px;width:0;border-radius:999px;background:var(--navy);opacity:0;pointer-events:none}
+.snav a:focus-visible{outline:3px solid #FF5A3C;outline-offset:2px}
 .hdr.under{transform:translateY(-100%)}
 
 /* section heads: a short line and label, a very large two-line title with a full stop, a lead under it, and one
@@ -817,7 +817,7 @@ html{scroll-padding-top:76px}
 .fab{background:#13285A!important;color:#fff!important;border-radius:999px!important;padding:8px 20px 8px 8px!important;padding-inline:8px 20px!important;gap:10px!important;box-shadow:0 18px 40px rgb(20 34 95/.28)!important;font-weight:700}
 .fab::before,.fab::after{display:none!important}
 .fab .ic{width:40px!important;height:40px!important;padding:9px;border-radius:50%;background:#25D366;color:#fff;box-sizing:border-box}
-.sub .mk{left:0;right:auto}
+.snav .mk{left:0;right:auto}
 .faq .g{grid-template-columns:minmax(0,1fr);gap:0}
 
 /* stickers: die-cut illustrations by each section title; parts of them move on their own */
@@ -883,3 +883,41 @@ html{scroll-padding-top:76px}
 .dc:hover .rem .i svg{animation:bell 1s ease-in-out}
 @keyframes bell{20%,60%{transform:rotate(16deg)}40%,80%{transform:rotate(-16deg)}}
 .stk2,.stk2.sc{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+
+/* hero, the Momentum way: a very large title, die-cut stickers drifting around it (they follow the pointer a
+   little), and a box to ask anything that goes straight to WhatsApp */
+.hero .h1{font-size:clamp(58px,8.4vw,128px);line-height:.94;letter-spacing:-.035em}
+.hstk{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hs{position:absolute;display:block;width:clamp(70px,7vw,112px);filter:drop-shadow(0 18px 26px rgb(0 0 0/.35))}
+.hs svg{display:block;width:100%;height:auto}.hs *{transform-box:fill-box}
+.h1s{left:41%;top:110px;transform:rotate(10deg)}
+.h2s{left:2%;top:58%;transform:rotate(-12deg)}
+.h3s{left:4%;top:118px;width:clamp(54px,5vw,78px)}
+.h4s{left:38%;bottom:70px;transform:rotate(6deg);width:clamp(64px,6vw,96px)}
+.s-key{transform-origin:center;animation:skey 2.6s ease-in-out infinite}
+@keyframes skey{0%,70%,100%{transform:none}78%{transform:translateY(2px) scale(.86)}86%{transform:none}}
+.s-write{transform-origin:10% 95%;animation:swrite 3.4s ease-in-out infinite}
+@keyframes swrite{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg) translate(-4px,4px)}45%{transform:rotate(4deg) translate(6px,-2px)}60%{transform:rotate(-2deg)}}
+@media(max-width:900px){.h1s{left:auto;right:auto;inset-inline-start:auto;left:14px;top:96px;width:64px}.h2s,.h4s{display:none}.h3s{left:86px;top:150px;width:46px}}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important}}
+
+.ask{margin-top:26px;max-width:560px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.16);border-radius:24px;padding:18px 18px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:3}
+.askh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.askh label{font:800 clamp(20px,1.9vw,26px)/1.1 var(--d);color:#fff}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#C9D0F2;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#2BD67B;box-shadow:0 0 0 0 rgb(43 214 123/.6);animation:livep 2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 8px rgb(43 214 123/0)}100%{box-shadow:0 0 0 0 rgb(43 214 123/0)}}
+.askrow{display:flex;align-items:center;gap:6px;margin-top:12px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.5);transition:box-shadow .3s}
+.askrow:focus-within{box-shadow:0 0 0 4px rgb(255 200 61/.55),0 10px 30px -12px rgb(0 0 0/.5)}
+.askrow input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 17px var(--b);color:#13285A;padding:10px 14px}
+.askrow input::placeholder{color:#8A93B8}
+.askrow button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#FF5A3C;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--spring)}
+.askrow button svg{width:22px;height:22px;transform:scaleX(-1)}
+.askrow button:hover{transform:rotate(-12deg) scale(1.06)}
+.askrow button:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.chips2{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips2::-webkit-scrollbar{display:none}
+.chips2 button{flex:none;border:1px solid rgb(255 255 255/.24);background:none;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--b);cursor:pointer;transition:background .25s,border-color .25s}
+.chips2 button:hover{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.5)}
+.chips2 button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+@media(max-width:900px){.h3s{left:24px;top:170px;width:40px}}

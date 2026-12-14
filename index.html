@@ -771,16 +771,16 @@ html{scroll-padding-top:76px}
 .prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--yellow),#FF5A3C);transform-origin:right;transform:scaleX(0);pointer-events:none}
 
 /* section menu: sticks to the top once the hero is passed; the dark pill slides to the section on screen */
-.sub{position:sticky;top:0;z-index:48;background:rgb(245 247 252/.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-@media(prefers-color-scheme:dark){.sub{background:rgb(11 16 48/.86)}}
-.sub ul{position:relative;list-style:none;margin:0;padding:10px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.sub ul::-webkit-scrollbar{display:none}
-.sub li{flex:none;position:relative;z-index:1}
-.sub a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);text-decoration:none;transition:color .25s}
-.sub a:hover{color:var(--ink)}
-.sub a.on{color:#fff}
-.sub .mk{position:absolute;z-index:0;top:10px;height:40px;width:0;border-radius:999px;background:var(--navy);opacity:0;pointer-events:none}
-.sub a:focus-visible{outline:3px solid #FF5A3C;outline-offset:2px}
+.snav{position:sticky;top:0;z-index:48;background:rgb(245 247 252/.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.snav{background:rgb(11 16 48/.86)}}
+.snav ul{position:relative;list-style:none;margin:0;padding:10px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.snav ul::-webkit-scrollbar{display:none}
+.snav li{flex:none;position:relative;z-index:1}
+.snav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);text-decoration:none;transition:color .25s}
+.snav a:hover{color:var(--ink)}
+.snav a.on{color:#fff}
+.snav .mk{position:absolute;z-index:0;top:10px;height:40px;width:0;border-radius:999px;background:var(--navy);opacity:0;pointer-events:none}
+.snav a:focus-visible{outline:3px solid #FF5A3C;outline-offset:2px}
 .hdr.under{transform:translateY(-100%)}
 
 /* section heads: a short line and label, a very large two-line title with a full stop, a lead under it, and one
@@ -831,7 +831,7 @@ html{scroll-padding-top:76px}
 .fab{background:#13285A!important;color:#fff!important;border-radius:999px!important;padding:8px 20px 8px 8px!important;padding-inline:8px 20px!important;gap:10px!important;box-shadow:0 18px 40px rgb(20 34 95/.28)!important;font-weight:700}
 .fab::before,.fab::after{display:none!important}
 .fab .ic{width:40px!important;height:40px!important;padding:9px;border-radius:50%;background:#25D366;color:#fff;box-sizing:border-box}
-.sub .mk{left:0;right:auto}
+.snav .mk{left:0;right:auto}
 .faq .g{grid-template-columns:minmax(0,1fr);gap:0}
 
 /* stickers: die-cut illustrations by each section title; parts of them move on their own */
@@ -898,6 +898,44 @@ html{scroll-padding-top:76px}
 @keyframes bell{20%,60%{transform:rotate(16deg)}40%,80%{transform:rotate(-16deg)}}
 .stk2,.stk2.sc{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 
+/* hero, the Momentum way: a very large title, die-cut stickers drifting around it (they follow the pointer a
+   little), and a box to ask anything that goes straight to WhatsApp */
+.hero .h1{font-size:clamp(58px,8.4vw,128px);line-height:.94;letter-spacing:-.035em}
+.hstk{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hs{position:absolute;display:block;width:clamp(70px,7vw,112px);filter:drop-shadow(0 18px 26px rgb(0 0 0/.35))}
+.hs svg{display:block;width:100%;height:auto}.hs *{transform-box:fill-box}
+.h1s{left:41%;top:110px;transform:rotate(10deg)}
+.h2s{left:2%;top:58%;transform:rotate(-12deg)}
+.h3s{left:4%;top:118px;width:clamp(54px,5vw,78px)}
+.h4s{left:38%;bottom:70px;transform:rotate(6deg);width:clamp(64px,6vw,96px)}
+.s-key{transform-origin:center;animation:skey 2.6s ease-in-out infinite}
+@keyframes skey{0%,70%,100%{transform:none}78%{transform:translateY(2px) scale(.86)}86%{transform:none}}
+.s-write{transform-origin:10% 95%;animation:swrite 3.4s ease-in-out infinite}
+@keyframes swrite{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg) translate(-4px,4px)}45%{transform:rotate(4deg) translate(6px,-2px)}60%{transform:rotate(-2deg)}}
+@media(max-width:900px){.h1s{left:auto;right:auto;inset-inline-start:auto;left:14px;top:96px;width:64px}.h2s,.h4s{display:none}.h3s{left:86px;top:150px;width:46px}}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important}}
+
+.ask{margin-top:26px;max-width:560px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.16);border-radius:24px;padding:18px 18px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:3}
+.askh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.askh label{font:800 clamp(20px,1.9vw,26px)/1.1 var(--d);color:#fff}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#C9D0F2;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#2BD67B;box-shadow:0 0 0 0 rgb(43 214 123/.6);animation:livep 2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 8px rgb(43 214 123/0)}100%{box-shadow:0 0 0 0 rgb(43 214 123/0)}}
+.askrow{display:flex;align-items:center;gap:6px;margin-top:12px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.5);transition:box-shadow .3s}
+.askrow:focus-within{box-shadow:0 0 0 4px rgb(255 200 61/.55),0 10px 30px -12px rgb(0 0 0/.5)}
+.askrow input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 17px var(--b);color:#13285A;padding:10px 14px}
+.askrow input::placeholder{color:#8A93B8}
+.askrow button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#FF5A3C;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--spring)}
+.askrow button svg{width:22px;height:22px;transform:scaleX(-1)}
+.askrow button:hover{transform:rotate(-12deg) scale(1.06)}
+.askrow button:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.chips2{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips2::-webkit-scrollbar{display:none}
+.chips2 button{flex:none;border:1px solid rgb(255 255 255/.24);background:none;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--b);cursor:pointer;transition:background .25s,border-color .25s}
+.chips2 button:hover{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.5)}
+.chips2 button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
+@media(max-width:900px){.h3s{left:24px;top:170px;width:40px}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -938,13 +976,18 @@ html{scroll-padding-top:76px}
 <!-- HERO -->
 <section class="hero" id="top">
 <div class="hbg" aria-hidden="true"></div>
+<div class="hstk" id="hstk"><span class="hs h1s" data-depth="0.6" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><rect x="24" y="12" width="72" height="98" rx="14" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="12" width="72" height="98" rx="14" fill="#13285A" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="33" y="22" width="54" height="22" rx="5" fill="#DDEBFF" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="82" y="38.5" text-anchor="end" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#13285A">₪4,820</text><rect x="34" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="84" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="84" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="84" width="14" height="11" rx="3" fill="#FF5A3C" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g class="s-key"><rect x="70" y="52" width="14" height="11" rx="3" fill="#FFC83D" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M30 24v26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg></span><span class="hs h2s" data-depth="0.35" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-bob"><path d="M30 8h60v92l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 8h60v92l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 24h40M40 34h30M40 44h36M40 54h22" stroke="#C9D0E6" stroke-width="3.2" stroke-linecap="round"/><path d="M40 70h18" stroke="#13285A" stroke-width="3.4" stroke-linecap="round"/><path d="M66 70h14" stroke="#13285A" stroke-width="3.4" stroke-linecap="round"/><path d="M62 82l5 5 11-13" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="hs h3s" data-depth="0.9" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-spin"><circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="34" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="24" fill="none" stroke="#13285A" stroke-width="2" stroke-dasharray="1.5 4"/><text x="60" y="71" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="30" fill="#13285A">₪</text><path d="M38 46a26 26 0 0 1 12-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g></svg></span><span class="hs h4s" data-depth="0.45" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-write"><path d="M22 96l58-58 14 14-58 58-18 4z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 96l58-58 14 14-58 58-18 4z" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 38l8-8a6 6 0 0 1 9 0l5 5a6 6 0 0 1 0 9l-8 8z" fill="#FF5A3C" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 114l4-18 14 14z" fill="#F4D8B0" stroke="#13285A" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 114l2-8 6 6z" fill="#13285A"/><path d="M30 92l50-50" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></g></svg></span></div>
 <div class="wrap hgrid">
 <div class="hcopy">
 <p class="hloc">משרד רואי חשבון בתל אביב. פגישות גם בזום.</p>
 <h1 class="h1" id="h1"><span class="w">רואה</span> <span class="w">חשבון</span><br><span class="w hl" id="hw">שעונה</span> <span class="w">לכם.</span></h1>
 <p class="sub" id="hsub">משרד רואי חשבון לעצמאים ולעסקים קטנים. מע״מ, דוחות שנתיים והחזרי מס, עם אדם אחד שמכיר את התיק ועונה באותו יום.</p>
 <div class="hcta" id="hcta"><a class="bub3 lg wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 " href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
-<p class="hnote">א׳–ה׳ 8:00–18:00 · רואת החשבון עונה בעצמה</p>
+<form class="ask" id="ask" autocomplete="off">
+<div class="askh"><label for="askIn">תשאלו אותנו הכל.</label><span class="live"><i></i>עונים היום עד 18:00</span></div>
+<div class="askrow"><input id="askIn" type="text" enterkeyhint="send" placeholder="למשל: מגיע לי החזר מס?"><button type="submit" aria-label="שליחת השאלה בווטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z" fill="currentColor"/><path d="m10 13 4.5-4.5" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="chips2"><button type="button">עוסק פטור או מורשה?</button><button type="button">מה מוכר כהוצאה?</button><button type="button">מגיע לי החזר מס?</button><button type="button">מתי מגישים מע״מ?</button></div>
+</form>
 <ul class="trust" id="trust"><li><svg class="ic"><use href="#i-shield-check"/></svg>רו״ח מוסמכת, רישיון מס׳ <bdi>[00000]</bdi></li><li><svg class="ic"><use href="#i-landmark"/></svg>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</li><li><svg class="ic"><use href="#i-calendar"/></svg>12 שנות ותק</li></ul>
 </div>
 <div class="vis" id="vis" aria-hidden="true">
@@ -965,7 +1008,7 @@ html{scroll-padding-top:76px}
 </section>
 <div class="belt" id="belt" aria-label="תחומים: מע״מ, החזרי מס, דוחות שנתיים, שכר ועובדים, פתיחת עסק, ביטוח לאומי, חברה בע״מ, ייצוג מול הרשויות"><div class="tr" id="beltTr" aria-hidden="true"></div></div>
 
-<nav class="sub" id="sub" aria-label="ניווט בעמוד"><div class="wrap"><ul><li class="mk" aria-hidden="true"></li><li><a href="#who">למי אנחנו מתאימים</a></li><li><a href="#dates">מועדים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#promise">איך אנחנו עובדים</a></li><li><a href="#team">הצוות</a></li><li><a href="#refund">בדיקת החזר</a></li><li><a href="#faq">שאלות</a></li><li><a href="#contact">צרו קשר</a></li></ul></div></nav>
+<nav class="snav" id="sub" aria-label="ניווט בעמוד"><div class="wrap"><ul><li class="mk" aria-hidden="true"></li><li><a href="#who">למי אנחנו מתאימים</a></li><li><a href="#dates">מועדים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#promise">איך אנחנו עובדים</a></li><li><a href="#team">הצוות</a></li><li><a href="#refund">בדיקת החזר</a></li><li><a href="#faq">שאלות</a></li><li><a href="#contact">צרו קשר</a></li></ul></div></nav>
 
 <!-- WHO -->
 <section class="who" id="who">
@@ -1192,6 +1235,14 @@ const sub=$('#sub');
  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a)set(a)}})},{rootMargin:'-40% 0px -55% 0px'});
  secs.forEach(s=>io2.observe(s));
  addEventListener('resize',()=>curA&&place(curA,true))}
+
+/* ask box in the hero: the question goes to WhatsApp as it was typed. Chips type themselves into the box, and
+   the placeholder cycles through real questions */
+{const f=$('#ask'),inp=$('#askIn'),Q=['מגיע לי החזר מס?','צריך לפתוח עוסק מורשה?','אפשר להוריד את המקדמות?','מה מוכר כהוצאה ברכב?','קיבלתי מכתב ממס הכנסה, מה עושים?'];
+ f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();open(waUrl(q?'היי, יש לי שאלה: '+q:'היי, יש לי שאלה'),'_blank','noopener');inp.value=''});
+ let typing=0;const typeIn=t=>{const id=++typing;inp.value='';let i=0;const tick=()=>{if(id!==typing)return;inp.value=t.slice(0,++i);if(i<t.length)setTimeout(tick,reduce?0:28);else inp.focus()};tick()};
+ $$('.chips2 button',f).forEach(b=>b.addEventListener('click',()=>typeIn(b.textContent)));
+ if(!reduce){let k=0;setInterval(()=>{if(document.activeElement===inp||inp.value)return;k=(k+1)%Q.length;inp.placeholder='למשל: '+Q[k]},2800)}}
 
 /* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
@@ -1481,6 +1532,14 @@ if(G){
    G.fromTo('.vmono',{yPercent:-10},{yPercent:10,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:true}});
    G.from(card,{y:60,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}})}
   else onSeen(q,()=>{G.to(W,{opacity:1,duration:.4,stagger:.06,ease:'power1.out'});G.delayedCall(W.length*.06+.2,signIt)})}}
+
+ /* hero stickers: they pop in after the title, float, and lean away from the pointer by their depth */
+ {const hs=$$('.hs'),hero=$('.hero');G.from(hs,{scale:0,rotate:-30,autoAlpha:0,duration:1,stagger:.12,delay:.9,ease:'back.out(2.2)'});
+  hs.forEach((h,i)=>G.to(h,{y:(i%2?1:-1)*12,duration:2.6+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8}));
+  G.from('#ask',{y:24,autoAlpha:0,duration:.9,delay:1.3,ease:'expo.out'});
+  if(fine&&!reduce){const mv=hs.map(h=>[G.quickTo(h,'x',{duration:1.2,ease:'power3'}),+h.dataset.depth]);
+   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;mv.forEach(([qx,dpt])=>qx(-dx*60*dpt))});
+   hero.addEventListener('pointerleave',()=>mv.forEach(([qx])=>qx(0)))}}
 
  /* stickers pop onto the page when their section arrives, then drift a little with the scroll */
  $$('.stk2').forEach(st=>{G.set(st,{scale:0,rotate:-28,autoAlpha:0});

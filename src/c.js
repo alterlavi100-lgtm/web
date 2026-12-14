@@ -52,6 +52,14 @@ const sub=$('#sub');
  secs.forEach(s=>io2.observe(s));
  addEventListener('resize',()=>curA&&place(curA,true))}
 
+/* ask box in the hero: the question goes to WhatsApp as it was typed. Chips type themselves into the box, and
+   the placeholder cycles through real questions */
+{const f=$('#ask'),inp=$('#askIn'),Q=['מגיע לי החזר מס?','צריך לפתוח עוסק מורשה?','אפשר להוריד את המקדמות?','מה מוכר כהוצאה ברכב?','קיבלתי מכתב ממס הכנסה, מה עושים?'];
+ f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();open(waUrl(q?'היי, יש לי שאלה: '+q:'היי, יש לי שאלה'),'_blank','noopener');inp.value=''});
+ let typing=0;const typeIn=t=>{const id=++typing;inp.value='';let i=0;const tick=()=>{if(id!==typing)return;inp.value=t.slice(0,++i);if(i<t.length)setTimeout(tick,reduce?0:28);else inp.focus()};tick()};
+ $$('.chips2 button',f).forEach(b=>b.addEventListener('click',()=>typeIn(b.textContent)));
+ if(!reduce){let k=0;setInterval(()=>{if(document.activeElement===inp||inp.value)return;k=(k+1)%Q.length;inp.placeholder='למשל: '+Q[k]},2800)}}
+
 /* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
  const h=B.map((t,k)=>`<span class="bp${k%2?' o':''}">${t}</span><i class="dot"></i>`).join('');$('#beltTr').innerHTML=h+h;

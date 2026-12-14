@@ -86,6 +86,14 @@ if(G){
    G.from(card,{y:60,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}})}
   else onSeen(q,()=>{G.to(W,{opacity:1,duration:.4,stagger:.06,ease:'power1.out'});G.delayedCall(W.length*.06+.2,signIt)})}}
 
+ /* hero stickers: they pop in after the title, float, and lean away from the pointer by their depth */
+ {const hs=$$('.hs'),hero=$('.hero');G.from(hs,{scale:0,rotate:-30,autoAlpha:0,duration:1,stagger:.12,delay:.9,ease:'back.out(2.2)'});
+  hs.forEach((h,i)=>G.to(h,{y:(i%2?1:-1)*12,duration:2.6+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8}));
+  G.from('#ask',{y:24,autoAlpha:0,duration:.9,delay:1.3,ease:'expo.out'});
+  if(fine&&!reduce){const mv=hs.map(h=>[G.quickTo(h,'x',{duration:1.2,ease:'power3'}),+h.dataset.depth]);
+   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;mv.forEach(([qx,dpt])=>qx(-dx*60*dpt))});
+   hero.addEventListener('pointerleave',()=>mv.forEach(([qx])=>qx(0)))}}
+
  /* stickers pop onto the page when their section arrives, then drift a little with the scroll */
  $$('.stk2').forEach(st=>{G.set(st,{scale:0,rotate:-28,autoAlpha:0});
   onSeen(st,()=>G.to(st,{scale:1,rotate:st.classList.contains('sc')?-8:-6,autoAlpha:1,duration:.9,ease:'back.out(2.4)'}));
