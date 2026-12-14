@@ -52,14 +52,6 @@ const sub=$('#sub');
  secs.forEach(s=>io2.observe(s));
  addEventListener('resize',()=>curA&&place(curA,true))}
 
-/* ask box in the hero: the question goes to WhatsApp as it was typed. Chips type themselves into the box, and
-   the placeholder cycles through real questions */
-{const f=$('#ask'),inp=$('#askIn'),Q=['מגיע לי החזר מס?','צריך לפתוח עוסק מורשה?','אפשר להוריד את המקדמות?','מה מוכר כהוצאה ברכב?','קיבלתי מכתב ממס הכנסה, מה עושים?'];
- f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();open(waUrl(q?'היי, יש לי שאלה: '+q:'היי, יש לי שאלה'),'_blank','noopener');inp.value=''});
- let typing=0;const typeIn=t=>{const id=++typing;inp.value='';let i=0;const tick=()=>{if(id!==typing)return;inp.value=t.slice(0,++i);if(i<t.length)setTimeout(tick,reduce?0:28);else inp.focus()};tick()};
- $$('.chips2 button',f).forEach(b=>b.addEventListener('click',()=>typeIn(b.textContent)));
- if(!reduce){let k=0;setInterval(()=>{if(document.activeElement===inp||inp.value)return;k=(k+1)%Q.length;inp.placeholder='למשל: '+Q[k]},2800)}}
-
 /* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
  const h=B.map((t,k)=>`<span class="bp${k%2?' o':''}">${t}</span><i class="dot"></i>`).join('');$('#beltTr').innerHTML=h+h;
@@ -116,9 +108,9 @@ sparkDraw();
   if(k===0){tl.from(f.querySelectorAll('.ih,.ir'),{y:8,autoAlpha:0,stagger:.1,duration:.4}).from(f.querySelector('.iconv'),{autoAlpha:0,duration:.3});count(f.querySelector('.iconv b'),1.2);
    tl.fromTo(f.querySelector('.fstamp'),{scale:2.2,autoAlpha:0,rotate:-24},{scale:1,autoAlpha:1,rotate:-10,duration:.3,ease:'power4.in'}).to(f,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
   if(k===1){tl.fromTo(f.querySelectorAll('.w'),{strokeDasharray:'0 900'},{strokeDasharray:'900 0',duration:1,ease:'power2.inOut'}).fromTo(f.querySelector('.rm'),{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.7,ease:'expo.out'},'-=.2').from(f.querySelectorAll('text,.cap'),{autoAlpha:0,duration:.4,stagger:.06},'-=.3')}
-  if(k===2){tl.from(f.querySelectorAll('.pt,.pimg,.pcap'),{y:10,autoAlpha:0,stagger:.1,duration:.45}).fromTo(f.querySelector('.ring path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:'power2.inOut'},'+=.1').fromTo(f.querySelector('.eq'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'})}
+  if(k===2){tl.from(f.querySelectorAll('.pt,.pimg,.pcap'),{y:10,autoAlpha:0,stagger:.1,duration:.45}).fromTo(f.querySelector('.ring path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:'power2.inOut'},'+=.1').fromTo(f.querySelector('.eq'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'expo.out'})}
   if(k===3){tl.from(f.querySelectorAll('.ct,.cr,.cl'),{y:8,autoAlpha:0,stagger:.08,duration:.4}).fromTo(f.querySelector('.cst'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.92,rotate:-12,duration:.3,ease:'power4.in'},'+=.1').to(f,{y:2,duration:.05,yoyo:true,repeat:3,clearProps:'y'})}
-  if(k===4){tl.from(f.querySelectorAll('.bx i'),{y:-90,autoAlpha:0,duration:.6,stagger:.09,ease:'bounce.out'}).from(f.querySelector('.sc2'),{autoAlpha:0,x:10,duration:.4},'-=.3');count(f.querySelector('.sc2 b'),1)}
+  if(k===4){tl.from(f.querySelectorAll('.bx i'),{y:-24,autoAlpha:0,duration:.6,stagger:.06,ease:'expo.out'}).from(f.querySelector('.sc2'),{autoAlpha:0,x:10,duration:.4},'-=.3');count(f.querySelector('.sc2 b'),1)}
   if(k===5){const hop=f.querySelector('.hop'),ro=[...f.querySelectorAll('.ro')];tl.from(ro,{x:16,autoAlpha:0,stagger:.08,duration:.4}).set(hop,{autoAlpha:1});
    [0,1,2,0].forEach((r,j)=>{tl.set(hop,{y:ro[r].offsetTop-4}).fromTo(hop.querySelector('path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:'power2.out'}).call(()=>ro.forEach((x,q)=>x.classList.toggle('on',q===r&&j===3)))});
    tl.from(f.querySelector('.cap'),{autoAlpha:0,duration:.4})}};
@@ -152,11 +144,6 @@ sparkDraw();
  /* the dark card next to the questions counts the yes answers with a rolling number (NumberFlow when it has
     loaded, plain text until then) and colours one segment per answer */
  const rN=$('#rN'),segs=$$('#rSeg i');let flow=null;
- const cheer=b=>{if(!G||reduce)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  for(let i=0;i<12;i++){const e=document.createElement('i');e.className='burst';const coin=i%3===0;e.innerHTML=coin?'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFC83D" stroke="#13285A" stroke-width="1.6"/></svg>':'<svg viewBox="0 0 30 24"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round"/></svg>';
-   Object.assign(e.style,{left:cx-10+'px',top:cy-10+'px'});document.body.append(e);const a=Math.random()*Math.PI*2,dist=60+Math.random()*90;
-   G.to(e,{x:Math.cos(a)*dist,y:Math.sin(a)*dist-40,rotate:(Math.random()-.5)*300,duration:.9,ease:'power3.out'});G.to(e,{y:'+=70',autoAlpha:0,duration:.6,delay:.55,ease:'power1.in',onComplete:()=>e.remove()})}
-  const big=$('.rbig');if(big){const p=document.createElement('span');p.className='plus1';p.textContent='+1';big.style.position='relative';big.append(p);G.fromTo(p,{x:0,y:0,autoAlpha:0,scale:.6},{y:-60,autoAlpha:1,scale:1.1,duration:.5,ease:'back.out(2)'});G.to(p,{y:-100,autoAlpha:0,duration:.6,delay:.6,onComplete:()=>p.remove()})}};
  const tally=()=>{const n=ans.filter(Boolean).length;if(flow)flow.update(n);else rN.textContent=n;
   segs.forEach((g,i)=>g.className=i<ans.length?(ans[i]?'y':'n'):'')};
  if(window.customElements)customElements.whenDefined('number-flow').then(()=>{flow=document.createElement('number-flow');flow.className='num';flow.update(ans.filter(Boolean).length);rN.replaceWith(flow)});
@@ -169,7 +156,7 @@ sparkDraw();
   const msg=`היי, עשיתי את בדיקת ההחזר באתר. ${yes.length?'עניתי כן על: '+yes.join('; ')+'.':'עניתי לא על כל השאלות.'} אשמח לבדיקה.`;
   box.innerHTML=`${bar()}<div class="qres"><span class="badge2 ${lv[0]}">${lv[1]}</span><h3>${lv[2]}</h3>${yes.length?`<ul>${yes.map(y=>`<li>${y}</li>`).join('')}</ul>`:''}<div class="row"><a class="btn wab" target="_blank" rel="noopener" href="${waUrl(msg)}"><span class="ar"><svg class="ic"><use href="#i-message-circle"/></svg></span>שלחו לנו את התשובות</a><button type="button" class="again">להתחיל מחדש</button></div><p class="fine">בדיקה כללית, לא ייעוץ. התשובה הסופית רק אחרי שעוברים על התיק.</p></div>`;
   if(G){G.from(box.querySelectorAll('.qres>*'),{y:16,autoAlpha:0,duration:.6,stagger:.08,ease:'expo.out'});if(sc>=3)confetti(box)}};
- box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';if(ans[k])cheer(b);k++;tally();step();return}if(e.target.closest('.again')){k=0;ans=[];tally();step()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';k++;tally();step();return}if(e.target.closest('.again')){k=0;ans=[];tally();step()}});
  step()}
 
 /* legal dialogs */

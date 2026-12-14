@@ -921,3 +921,22 @@ html{scroll-padding-top:76px}
 .chips2 button:hover{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.5)}
 .chips2 button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
 @media(max-width:900px){.h3s{left:24px;top:170px;width:40px}}
+
+/* ===== round 10: same direction, more serious. No stickers, no chat, colour only as an accent, quiet motion ===== */
+.hero .h1{font-size:clamp(52px,6.6vw,100px);line-height:.98;letter-spacing:-.03em}
+.h2,.npanel h2{font-size:clamp(32px,3.8vw,56px);line-height:1.06;letter-spacing:-.02em;font-weight:700}
+.sh{padding-inline-end:0!important}
+/* topic band: white, navy words, thin rules */
+.belt{background:var(--card);border-block:1px solid var(--line);padding:16px 0}
+.belt .bp{font-size:clamp(18px,1.9vw,26px);font-weight:700;color:var(--ink)}
+.belt .bp.o{color:var(--mute)}
+.belt .dot::before{opacity:.8}
+/* refund check: a calm light panel, the counter on navy */
+.rpan{background:#E9EEF8;color:#13285A}
+@media(prefers-color-scheme:dark){.rpan{background:#16224F;color:#fff}.rpan .h2,.rpan .kick2{color:#fff}.rpan .lead{color:#C9D0F2}}
+.rpan .kick2{color:var(--coral-ink)}
+.rseg i.y{background:#FFC83D}
+/* pointer light: faint and cool, no warm glow */
+.glow{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgb(42 75 160/.07),transparent 50%)}
+.ng{background:radial-gradient(closest-side,rgb(141 179 242/.16),transparent 70%)}
+.tilt:hover{box-shadow:0 24px 50px -32px rgb(19 40 90/.35)}

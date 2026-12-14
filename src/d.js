@@ -25,27 +25,27 @@ const mk=i=>{const t=document.createElement('template');t.innerHTML=SC[i].trim()
 const play=(root,i)=>{if(!G)return;const q=s=>root.querySelectorAll(s);G.killTweensOf(root.querySelectorAll('*'));
  const tl=G.timeline({defaults:{ease:'expo.out'}});
  if(i===0){const ty=root.querySelector('.s-ty');ty.style.display='none';q('.ck').forEach(c=>c.classList.remove('read'));
-  tl.fromTo(q('.s-a'),{y:60,scale:.7,rotate:-6,autoAlpha:0},{y:0,scale:1,rotate:0,autoAlpha:1,duration:.8,ease:'back.out(1.6)'})
+  tl.fromTo(q('.s-a'),{y:60,scale:.7,rotate:-6,autoAlpha:0},{y:0,scale:1,rotate:0,autoAlpha:1,duration:.8,ease:'expo.out'})
    .fromTo(q('.s-b'),{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},'-=.35')
    .fromTo(q('.s-c'),{autoAlpha:0},{autoAlpha:0,duration:0},0)
    .call(()=>q('.ck').forEach(c=>c.classList.add('read')),null,'+=.5')
    .call(()=>{ty.style.display=''},null,'+=.2').fromTo(ty,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.3})
    .call(()=>{ty.style.display='none'},null,'+=1.1')
-   .fromTo(q('.s-c'),{y:16,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.5)'})}
+   .fromTo(q('.s-c'),{y:16,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.6,ease:'expo.out'})}
  if(i===1){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06})
    .fromTo(q('.lg'),{x:-40,autoAlpha:0},{x:0,autoAlpha:1,duration:.7,stagger:.18},'-=.3')
    .call(()=>q('.o').forEach((o,k)=>{odo(o,o.dataset.v.replace(/\d/g,'0'));odo(o,o.dataset.v,.05+k*.15)}),null,'<')
-   .fromTo(q('.chip2'),{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:'back.out(2)'},'+=.2')
+   .fromTo(q('.chip2'),{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:'expo.out'},'+=.2')
    .fromTo(q('.stmp'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.9,rotate:-14,duration:.32,ease:'power4.in'})
    .to(root,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
  if(i===2){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06});
    q('.fl').forEach((f,k)=>{tl.fromTo(f,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},k?'-=.2':'-=.3')
      .fromTo(f.querySelector('.pb i'),{scaleX:0},{scaleX:1,duration:.8,ease:'power2.inOut'})
-     .fromTo(f.querySelector('.st'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'},'-=.1')});
-   tl.fromTo(q('.mail'),{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'back.out(1.4)'})}
+     .fromTo(f.querySelector('.st'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'expo.out'},'-=.1')});
+   tl.fromTo(q('.mail'),{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'expo.out'})}
  if(i===3){const o=root.querySelector('.o');odo(o,'0,000');
   tl.fromTo(q('.time,.date'),{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.6,stagger:.08})
-   .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'back.out(1.5)'},'+=.1')
+   .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'expo.out'},'+=.1')
    .call(()=>{odo(o,'4,860',.05)})
    .fromTo(q('.n2'),{y:-40,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'+=1')}
 };

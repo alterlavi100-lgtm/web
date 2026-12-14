@@ -936,6 +936,25 @@ html{scroll-padding-top:76px}
 .chips2 button:focus-visible{outline:3px solid #FFC83D;outline-offset:2px}
 @media(max-width:900px){.h3s{left:24px;top:170px;width:40px}}
 
+/* ===== round 10: same direction, more serious. No stickers, no chat, colour only as an accent, quiet motion ===== */
+.hero .h1{font-size:clamp(52px,6.6vw,100px);line-height:.98;letter-spacing:-.03em}
+.h2,.npanel h2{font-size:clamp(32px,3.8vw,56px);line-height:1.06;letter-spacing:-.02em;font-weight:700}
+.sh{padding-inline-end:0!important}
+/* topic band: white, navy words, thin rules */
+.belt{background:var(--card);border-block:1px solid var(--line);padding:16px 0}
+.belt .bp{font-size:clamp(18px,1.9vw,26px);font-weight:700;color:var(--ink)}
+.belt .bp.o{color:var(--mute)}
+.belt .dot::before{opacity:.8}
+/* refund check: a calm light panel, the counter on navy */
+.rpan{background:#E9EEF8;color:#13285A}
+@media(prefers-color-scheme:dark){.rpan{background:#16224F;color:#fff}.rpan .h2,.rpan .kick2{color:#fff}.rpan .lead{color:#C9D0F2}}
+.rpan .kick2{color:var(--coral-ink)}
+.rseg i.y{background:#FFC83D}
+/* pointer light: faint and cool, no warm glow */
+.glow{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgb(42 75 160/.07),transparent 50%)}
+.ng{background:radial-gradient(closest-side,rgb(141 179 242/.16),transparent 70%)}
+.tilt:hover{box-shadow:0 24px 50px -32px rgb(19 40 90/.35)}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "אני עוסק פטור. אני בכלל צריך רואה חשבון?", "acceptedAnswer": {"@type": "Answer", "text": "לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנות מס אחורה. בבדיקה הראשונה נעבור על השנים הפתוחות ונגיד לכם אם יש מה לבקש."}}, {"@type": "Question", "name": "מה מביאים לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "תעודת זהות, אישור פתיחת תיק אם יש, הדוח השנתי האחרון ופרטי כניסה לתוכנת החשבוניות. מה שחסר נבקש אחר כך."}}, {"@type": "Question", "name": "אפשר לעבוד איתכם בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות עובדים מרחוק: מסמכים בווטסאפ או במייל, פגישות בטלפון או בווידאו."}}, {"@type": "Question", "name": "מה קורה אם מגיע מכתב מרשות המסים?", "acceptedAnswer": {"@type": "Answer", "text": "מצלמים ושולחים. אנחנו מסבירים מה הוא אומר ועונים בשמכם במסגרת ייפוי הכוח."}}, {"@type": "Question", "name": "מה אם אני רוצה לעזוב?", "acceptedAnswer": {"@type": "Answer", "text": "אין התחייבות לתקופה. מודיעים חודש מראש, ואנחנו מעבירים את התיק המסודר למי שתבחרו."}}]}</script>
 </head>
@@ -976,18 +995,13 @@ html{scroll-padding-top:76px}
 <!-- HERO -->
 <section class="hero" id="top">
 <div class="hbg" aria-hidden="true"></div>
-<div class="hstk" id="hstk"><span class="hs h1s" data-depth="0.6" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><rect x="24" y="12" width="72" height="98" rx="14" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="24" y="12" width="72" height="98" rx="14" fill="#13285A" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="33" y="22" width="54" height="22" rx="5" fill="#DDEBFF" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="82" y="38.5" text-anchor="end" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#13285A">₪4,820</text><rect x="34" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="52" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="68" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="84" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="84" width="14" height="11" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="84" width="14" height="11" rx="3" fill="#FF5A3C" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g class="s-key"><rect x="70" y="52" width="14" height="11" rx="3" fill="#FFC83D" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M30 24v26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg></span><span class="hs h2s" data-depth="0.35" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-bob"><path d="M30 8h60v92l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 8h60v92l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 24h40M40 34h30M40 44h36M40 54h22" stroke="#C9D0E6" stroke-width="3.2" stroke-linecap="round"/><path d="M40 70h18" stroke="#13285A" stroke-width="3.4" stroke-linecap="round"/><path d="M66 70h14" stroke="#13285A" stroke-width="3.4" stroke-linecap="round"/><path d="M62 82l5 5 11-13" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="hs h3s" data-depth="0.9" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-spin"><circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="34" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="24" fill="none" stroke="#13285A" stroke-width="2" stroke-dasharray="1.5 4"/><text x="60" y="71" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="30" fill="#13285A">₪</text><path d="M38 46a26 26 0 0 1 12-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g></svg></span><span class="hs h4s" data-depth="0.45" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-write"><path d="M22 96l58-58 14 14-58 58-18 4z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 96l58-58 14 14-58 58-18 4z" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 38l8-8a6 6 0 0 1 9 0l5 5a6 6 0 0 1 0 9l-8 8z" fill="#FF5A3C" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 114l4-18 14 14z" fill="#F4D8B0" stroke="#13285A" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 114l2-8 6 6z" fill="#13285A"/><path d="M30 92l50-50" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></g></svg></span></div>
 <div class="wrap hgrid">
 <div class="hcopy">
 <p class="hloc">משרד רואי חשבון בתל אביב. פגישות גם בזום.</p>
 <h1 class="h1" id="h1"><span class="w">רואה</span> <span class="w">חשבון</span><br><span class="w hl" id="hw">שעונה</span> <span class="w">לכם.</span></h1>
 <p class="sub" id="hsub">משרד רואי חשבון לעצמאים ולעסקים קטנים. מע״מ, דוחות שנתיים והחזרי מס, עם אדם אחד שמכיר את התיק ועונה באותו יום.</p>
 <div class="hcta" id="hcta"><a class="bub3 lg wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 " href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
-<form class="ask" id="ask" autocomplete="off">
-<div class="askh"><label for="askIn">תשאלו אותנו הכל.</label><span class="live"><i></i>עונים היום עד 18:00</span></div>
-<div class="askrow"><input id="askIn" type="text" enterkeyhint="send" placeholder="למשל: מגיע לי החזר מס?"><button type="submit" aria-label="שליחת השאלה בווטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z" fill="currentColor"/><path d="m10 13 4.5-4.5" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<div class="chips2"><button type="button">עוסק פטור או מורשה?</button><button type="button">מה מוכר כהוצאה?</button><button type="button">מגיע לי החזר מס?</button><button type="button">מתי מגישים מע״מ?</button></div>
-</form>
+<p class="hnote">א׳–ה׳ 8:00–18:00. רואת החשבון עונה בעצמה.</p>
 <ul class="trust" id="trust"><li><svg class="ic"><use href="#i-shield-check"/></svg>רו״ח מוסמכת, רישיון מס׳ <bdi>[00000]</bdi></li><li><svg class="ic"><use href="#i-landmark"/></svg>מייצגת מול מס הכנסה, מע״מ וביטוח לאומי</li><li><svg class="ic"><use href="#i-calendar"/></svg>12 שנות ותק</li></ul>
 </div>
 <div class="vis" id="vis" aria-hidden="true">
@@ -1013,7 +1027,7 @@ html{scroll-padding-top:76px}
 <!-- WHO -->
 <section class="who" id="who">
 <div class="wrap">
-<div class="jh sh"><span class="stk2" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><path d="M16 30h30l8 9h50v60H16z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="20" width="58" height="56" rx="4" transform="rotate(5 63 48)" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 52h98l-9 50H19z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 30h30l8 9h50v60H16z" fill="#FF5A3C" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="22" width="60" height="56" rx="4" transform="rotate(-7 56 50)" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="20" width="58" height="56" rx="4" transform="rotate(5 63 48)" fill="#EEF3FF" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 34h30M44 42h24M44 50h28" stroke="#C9D0E6" stroke-width="3" stroke-linecap="round" transform="rotate(5 63 48)"/><path d="M78 54l4 4 9-11" fill="none" stroke="#FF5A3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><g class="s-flap"><path d="M10 52h98l-9 50H19z" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="44" y="64" width="34" height="14" rx="3" fill="#fff" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 69h22M50 74h14" stroke="#C9D0E6" stroke-width="2.4" stroke-linecap="round"/><path d="M18 60h52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M22 96h70" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></g></svg></span><p class="kick2">למי אנחנו מתאימים</p><h2 class="h2 split">מכירים את התחום שלכם.</h2><p class="lead">לכל תחום יש הוצאות מוכרות, מועדים ומלכודות משלו. אלה התחומים שרוב הלקוחות שלנו מגיעים מהם.</p></div>
+<div class="jh sh"><p class="kick2">למי אנחנו מתאימים</p><h2 class="h2 split">מכירים את התחום שלכם.</h2><p class="lead">לכל תחום יש הוצאות מוכרות, מועדים ומלכודות משלו. אלה התחומים שרוב הלקוחות שלנו מגיעים מהם.</p></div>
 <div class="nx" id="nx"><ul class="nlist" id="nlist" role="tablist" aria-label="תחומים" aria-orientation="vertical"></ul><div class="npan" id="npan" role="tabpanel" tabindex="0"></div></div>
 </div>
 </section>
@@ -1022,7 +1036,7 @@ html{scroll-padding-top:76px}
 <section class="dates" id="dates">
 <div class="wrap">
 <div class="npanel">
-<div class="nh"><span class="stk2 sd" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><rect x="14" y="22" width="92" height="86" rx="12" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="22" width="92" height="86" rx="12" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 34a12 12 0 0 1 12-12h68a12 12 0 0 1 12 12v12H14z" fill="#13285A"/><rect x="14" y="22" width="92" height="86" rx="12" fill="none" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="12" width="8" height="20" rx="4" fill="#C9D0E6" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="78" y="12" width="8" height="20" rx="4" fill="#C9D0E6" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="58" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="43" y="58" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="60" y="58" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="77" y="58" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="94" y="58" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="26" y="73" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="43" y="73" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="60" y="73" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="77" y="73" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="94" y="73" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="26" y="88" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="43" y="88" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="60" y="88" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="77" y="88" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="94" y="88" width="9" height="7" rx="2" fill="#C9D0E6"/><rect x="60" y="73" width="9" height="7" rx="2" fill="#13285A"/><path class="s-ring" pathLength="1" d="M78 72c-4-8-20-9-25-2-5 8 3 16 14 15 10-1 14-8 10-14" fill="none" stroke="#FF5A3C" stroke-width="3.2" stroke-linecap="round"/><g class="s-pencil"><path d="M84 104l22-30 7 5-22 30-9 3z" fill="#FFC83D" stroke="#13285A" stroke-width="2.2" stroke-linejoin="round"/><path d="M82 113l2-9 7 5z" fill="#13285A"/></g><path d="M22 54h20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></svg></span><div><p class="kick2">לוח המועדים</p><h2 class="split">אתם לא צריכים לזכור. אנחנו זוכרים.</h2></div><div class="nctl"><button type="button" id="dPrev" aria-label="מועד קודם"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button type="button" id="dNext" aria-label="מועד הבא"><svg class="ic"><use href="#i-arrow-left"/></svg></button></div></div>
+<div class="nh"><div><p class="kick2">לוח המועדים</p><h2 class="split">אתם לא צריכים לזכור. אנחנו זוכרים.</h2></div><div class="nctl"><button type="button" id="dPrev" aria-label="מועד קודם"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button type="button" id="dNext" aria-label="מועד הבא"><svg class="ic"><use href="#i-arrow-left"/></svg></button></div></div>
 <ol class="dl" id="dl"></ol>
 <p class="fine" style="color:#AEB8E6;position:relative">המועדים כלליים ולדוגמה. מועדים והארכות מתעדכנים מדי שנה ברשות המסים ובביטוח הלאומי.</p>
 </div>
@@ -1045,7 +1059,7 @@ html{scroll-padding-top:76px}
 <!-- STANDARDS -->
 <section class="prm" id="promise">
 <div class="wrap">
-<div class="hd sh"><span class="stk2" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><rect x="14" y="12" width="66" height="88" rx="8" transform="rotate(-6 47 56)" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="12" width="66" height="88" rx="8" transform="rotate(-6 47 56)" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-6 47 56)"><path d="M26 30h40M26 39h40M26 48h30M26 57h36" stroke="#C9D0E6" stroke-width="3.4" stroke-linecap="round"/><path d="M26 82c6-8 10-8 12 0s6 6 10-2 7-4 9 0" fill="none" stroke="#13285A" stroke-width="2.2" stroke-linecap="round"/></g><g class="s-mark"><circle cx="56" cy="80" r="11" fill="none" stroke="#FF5A3C" stroke-width="3"/><path d="M51 80l4 4 7-8" fill="none" stroke="#FF5A3C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="s-stamp"><rect x="74" y="38" width="22" height="26" rx="8" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="85" cy="32" r="9" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="66" y="62" width="38" height="12" rx="4" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><rect x="74" y="38" width="22" height="26" rx="8" fill="#13285A" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="85" cy="32" r="9" fill="#FF5A3C" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="66" y="62" width="38" height="12" rx="4" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 44v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></g></svg></span><p class="kick2">נהלי העבודה</p><h2 class="h2 split">ככה אנחנו עובדים. בכתב.</h2><p class="lead">ארבעה כללים שכתובים בהסכם ההתקשרות, ואפשר לבדוק אותם כל חודש.</p></div>
+<div class="hd sh"><p class="kick2">נהלי העבודה</p><h2 class="h2 split">ככה אנחנו עובדים. בכתב.</h2><p class="lead">ארבעה כללים שכתובים בהסכם ההתקשרות, ואפשר לבדוק אותם כל חודש.</p></div>
 <div class="pg">
 <div class="pc"><p class="q">זמינות</p><div class="a"><b>תשובה עד סוף יום העבודה הבא</b><p>לכל הודעה, שיחה או מייל, בימים א׳–ה׳.</p></div></div>
 <div class="pc"><p class="q">רצף טיפול</p><div class="a"><b>רואה חשבון אחד שמכיר את התיק</b><p>מהפגישה הראשונה ועד הדוח השנתי, אותו אדם.</p></div></div>
@@ -1073,7 +1087,7 @@ html{scroll-padding-top:76px}
 <!-- TEAM -->
 <section class="team" id="team">
 <div class="wrap">
-<div class="sh"><span class="stk2" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-swing"><path d="M42 0l14 30M78 0L64 30" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="14" stroke-linecap="round"/><rect x="26" y="34" width="68" height="78" rx="12" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 0l14 30M78 0L64 30" fill="none" stroke="#FF5A3C" stroke-width="6" stroke-linecap="round"/><rect x="26" y="34" width="68" height="78" rx="12" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 46a12 12 0 0 1 12-12h44a12 12 0 0 1 12 12v8H26z" fill="#13285A"/><rect x="26" y="34" width="68" height="78" rx="12" fill="none" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="50" y="40" width="20" height="6" rx="3" fill="#fff"/><rect x="53" y="26" width="14" height="14" rx="3" fill="#C9D0E6" stroke="#13285A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="74" r="11" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 104c2-10 9-15 18-15s16 5 18 15z" fill="#8DB3F2" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 64l2 3 3-4" fill="none" stroke="#FF5A3C" stroke-width="2.4" stroke-linecap="round"/><path d="M32 60v36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></g></svg></span><p class="kick2">הצוות</p><h2 class="h2 split">מי מטפל בתיק שלכם.</h2>
+<div class="sh"><p class="kick2">הצוות</p><h2 class="h2 split">מי מטפל בתיק שלכם.</h2>
 <p class="lead">שלושה אנשים, עם שם ותמונה אמיתית. לא מוקד.</p></div>
 <div class="tg">
 <article class="tm"><div class="ph3"><span>תמונה אמיתית<br>של נועה</span></div><b>רו״ח נועה ברק</b><span class="rl">מייסדת · רישיון מס׳ <bdi>[00000]</bdi></span><p>12 שנות ותק. B.A בכלכלה וחשבונאות. מלווה עצמאים ועסקים קטנים.</p></article>
@@ -1088,7 +1102,7 @@ html{scroll-padding-top:76px}
 <section class="rf" id="refund">
 <div class="wrap">
 <div class="rpan">
-<div class="sh"><span class="stk2" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><path d="M58 10h46v66l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-4 3z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 76h48v34H16z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 10h46v66l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-4 3z" fill="#fff" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 24h28M66 33h22M66 42h26M66 56h14" stroke="#C9D0E6" stroke-width="3" stroke-linecap="round"/><path d="M86 54l4 4 8-9" fill="none" stroke="#FF5A3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 108a24 8 0 0 0 48 0v-8a24 8 0 0 1-48 0z" fill="#F2A900" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 98a24 8 0 0 0 48 0v-8a24 8 0 0 1-48 0z" fill="#F2A900" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 88a24 8 0 0 0 48 0v-8a24 8 0 0 1-48 0z" fill="#F2A900" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="40" cy="80" rx="24" ry="8" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="40" y="84" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="10" fill="#13285A">₪</text><g class="s-spin"><circle cx="88" cy="86" r="19" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="86" r="19" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="86" r="12.5" fill="none" stroke="#13285A" stroke-width="1.6" stroke-dasharray="1 3"/><text x="88" y="92" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="17" fill="#13285A">₪</text></g><g class="s-arc"><path d="M30 54a26 26 0 0 1 24-26" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round"/><path d="M48 20l8 8-9 6" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><p class="kick2">בדיקה של דקה</p><h2 class="h2 split">אולי מגיע לכם החזר מס?</h2><p class="lead">חמש שאלות של כן או לא. בסוף תדעו אם שווה לבדוק, ואפשר לשלוח לנו את התשובות בווטסאפ.</p></div>
+<div class="sh"><p class="kick2">בדיקה של דקה</p><h2 class="h2 split">אולי מגיע לכם החזר מס?</h2><p class="lead">חמש שאלות של כן או לא. בסוף תדעו אם שווה לבדוק, ואפשר לשלוח לנו את התשובות בווטסאפ.</p></div>
 <div class="rgrid">
 <div class="quiz" id="quiz" aria-live="polite"></div>
 <div class="rsum" aria-hidden="true"><p class="rl">סיבות נפוצות להחזר שסימנתם</p><div class="rbig"><span class="num" id="rN">0</span><small>מתוך 5</small></div><div class="rseg" id="rSeg"><i></i><i></i><i></i><i></i><i></i></div><ul class="rleg"><li><i class="y"></i>כן</li><li><i class="n"></i>לא</li><li><i></i>עוד לא ענינו</li></ul><p class="rnote">שכירים יכולים לבקש החזר על שש השנים האחרונות.</p></div>
@@ -1100,7 +1114,7 @@ html{scroll-padding-top:76px}
 <!-- FAQ -->
 <section class="faq" id="faq">
 <div class="wrap g">
-<div class="sh"><span class="stk2" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><path d="M74 60h34a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10h-6v12l-12-12H74a10 10 0 0 1-10-10V70a10 10 0 0 1 10-10z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g class="s-bob"><path d="M14 22h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H48L30 96V80H14A12 12 0 0 1 2 68V34a12 12 0 0 1 12-12z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 22h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H48L30 96V80H14A12 12 0 0 1 2 68V34a12 12 0 0 1 12-12z" fill="#13285A" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 42a11 11 0 1 1 15 10c-3 1-4 3-4 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="49" cy="68" r="3.6" fill="#FFC83D"/><path d="M12 36v20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><path d="M74 60h34a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10h-6v12l-12-12H74a10 10 0 0 1-10-10V70a10 10 0 0 1 10-10z" fill="#FFC83D" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle class="s-dot" cx="80" cy="79" r="4" fill="#13285A" style="animation-delay:0.0s"/><circle class="s-dot" cx="91" cy="79" r="4" fill="#13285A" style="animation-delay:0.18s"/><circle class="s-dot" cx="102" cy="79" r="4" fill="#13285A" style="animation-delay:0.36s"/></svg></span><p class="kick2">שאלות נפוצות</p><h2 class="h2 split">מה שואלים אותנו הכי הרבה.</h2><p class="lead">לא מצאתם את השאלה שלכם? כתבו לנו בווטסאפ.</p>
+<div class="sh"><p class="kick2">שאלות נפוצות</p><h2 class="h2 split">מה שואלים אותנו הכי הרבה.</h2><p class="lead">לא מצאתם את השאלה שלכם? כתבו לנו בווטסאפ.</p>
 </div></div>
 <div class="qs">
 <details name="q"><summary>אני עוסק פטור. אני בכלל צריך רואה חשבון?<span class="pl"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>לא חובה, אבל דוח שנתי שגוי או מקדמות שלא שולמו עולים בדרך כלל יותר מהשירות. נבדוק בשיחת ההיכרות אם זה משתלם לכם, ונגיד לכם אם לא.</p></details>
@@ -1118,7 +1132,7 @@ html{scroll-padding-top:76px}
 <div class="wrap">
 <div class="dcard">
 <div class="dl2">
-<span class="stk2 sc" aria-hidden="true"><svg viewBox="0 0 120 120" overflow="visible"><g class="s-shake"><path d="M30 30c8-6 18-4 22 4l6 12c3 6 0 12-6 14l-6 2c2 12 10 22 22 26l3-5c4-5 11-6 15-1l9 9c6 6 4 15-3 19-12 8-38 2-57-20C17 64 20 38 30 30z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 30c8-6 18-4 22 4l6 12c3 6 0 12-6 14l-6 2c2 12 10 22 22 26l3-5c4-5 11-6 15-1l9 9c6 6 4 15-3 19-12 8-38 2-57-20C17 64 20 38 30 30z" fill="#FF5A3C" stroke="#13285A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 40c-3 8-2 18 4 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><g class="s-waves"><path d="M76 30a16 16 0 0 1 14 14" fill="none" stroke="#13285A" stroke-width="4" stroke-linecap="round"/><path d="M78 14a32 32 0 0 1 28 28" fill="none" stroke="#13285A" stroke-width="4" stroke-linecap="round" opacity=".5"/></g></svg></span><p class="kick2">צרו קשר</p><h2 class="split">דברו איתנו ישירות.</h2>
+<p class="kick2">צרו קשר</p><h2 class="split">דברו איתנו ישירות.</h2>
 <p>בלי טפסים ובלי מוקד. כותבים או מתקשרים, ורואה החשבון עונה.</p>
 <div class="big2"><a class="bub3 xl wa-go" data-wa="היי, אשמח לתאם שיחת היכרות" href="https://wa.me/972584673711" rel="noopener"><span class="b3t">כתבו לנו בווטסאפ</span><span class="b3m"><span>עונים תוך שעה</span><svg class="ck" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.6l3.2 3.2L11.2 1.4M7 8.8l1.2 1.2 7.2-7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tel3 dk" href="tel:0584673711"><small><svg class="ic ring"><use href="#i-phone"/></svg>או בטלפון, א׳–ה׳ 8:00–18:00</small><span class="roll"><span class="num">058-467-3711</span><span>לחיצה מחייגת</span></span></a></div>
 </div>
@@ -1236,14 +1250,6 @@ const sub=$('#sub');
  secs.forEach(s=>io2.observe(s));
  addEventListener('resize',()=>curA&&place(curA,true))}
 
-/* ask box in the hero: the question goes to WhatsApp as it was typed. Chips type themselves into the box, and
-   the placeholder cycles through real questions */
-{const f=$('#ask'),inp=$('#askIn'),Q=['מגיע לי החזר מס?','צריך לפתוח עוסק מורשה?','אפשר להוריד את המקדמות?','מה מוכר כהוצאה ברכב?','קיבלתי מכתב ממס הכנסה, מה עושים?'];
- f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();open(waUrl(q?'היי, יש לי שאלה: '+q:'היי, יש לי שאלה'),'_blank','noopener');inp.value=''});
- let typing=0;const typeIn=t=>{const id=++typing;inp.value='';let i=0;const tick=()=>{if(id!==typing)return;inp.value=t.slice(0,++i);if(i<t.length)setTimeout(tick,reduce?0:28);else inp.focus()};tick()};
- $$('.chips2 button',f).forEach(b=>b.addEventListener('click',()=>typeIn(b.textContent)));
- if(!reduce){let k=0;setInterval(()=>{if(document.activeElement===inp||inp.value)return;k=(k+1)%Q.length;inp.placeholder='למשל: '+Q[k]},2800)}}
-
 /* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
  const h=B.map((t,k)=>`<span class="bp${k%2?' o':''}">${t}</span><i class="dot"></i>`).join('');$('#beltTr').innerHTML=h+h;
@@ -1300,9 +1306,9 @@ sparkDraw();
   if(k===0){tl.from(f.querySelectorAll('.ih,.ir'),{y:8,autoAlpha:0,stagger:.1,duration:.4}).from(f.querySelector('.iconv'),{autoAlpha:0,duration:.3});count(f.querySelector('.iconv b'),1.2);
    tl.fromTo(f.querySelector('.fstamp'),{scale:2.2,autoAlpha:0,rotate:-24},{scale:1,autoAlpha:1,rotate:-10,duration:.3,ease:'power4.in'}).to(f,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
   if(k===1){tl.fromTo(f.querySelectorAll('.w'),{strokeDasharray:'0 900'},{strokeDasharray:'900 0',duration:1,ease:'power2.inOut'}).fromTo(f.querySelector('.rm'),{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.7,ease:'expo.out'},'-=.2').from(f.querySelectorAll('text,.cap'),{autoAlpha:0,duration:.4,stagger:.06},'-=.3')}
-  if(k===2){tl.from(f.querySelectorAll('.pt,.pimg,.pcap'),{y:10,autoAlpha:0,stagger:.1,duration:.45}).fromTo(f.querySelector('.ring path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:'power2.inOut'},'+=.1').fromTo(f.querySelector('.eq'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'})}
+  if(k===2){tl.from(f.querySelectorAll('.pt,.pimg,.pcap'),{y:10,autoAlpha:0,stagger:.1,duration:.45}).fromTo(f.querySelector('.ring path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.7,ease:'power2.inOut'},'+=.1').fromTo(f.querySelector('.eq'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'expo.out'})}
   if(k===3){tl.from(f.querySelectorAll('.ct,.cr,.cl'),{y:8,autoAlpha:0,stagger:.08,duration:.4}).fromTo(f.querySelector('.cst'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.92,rotate:-12,duration:.3,ease:'power4.in'},'+=.1').to(f,{y:2,duration:.05,yoyo:true,repeat:3,clearProps:'y'})}
-  if(k===4){tl.from(f.querySelectorAll('.bx i'),{y:-90,autoAlpha:0,duration:.6,stagger:.09,ease:'bounce.out'}).from(f.querySelector('.sc2'),{autoAlpha:0,x:10,duration:.4},'-=.3');count(f.querySelector('.sc2 b'),1)}
+  if(k===4){tl.from(f.querySelectorAll('.bx i'),{y:-24,autoAlpha:0,duration:.6,stagger:.06,ease:'expo.out'}).from(f.querySelector('.sc2'),{autoAlpha:0,x:10,duration:.4},'-=.3');count(f.querySelector('.sc2 b'),1)}
   if(k===5){const hop=f.querySelector('.hop'),ro=[...f.querySelectorAll('.ro')];tl.from(ro,{x:16,autoAlpha:0,stagger:.08,duration:.4}).set(hop,{autoAlpha:1});
    [0,1,2,0].forEach((r,j)=>{tl.set(hop,{y:ro[r].offsetTop-4}).fromTo(hop.querySelector('path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:.45,ease:'power2.out'}).call(()=>ro.forEach((x,q)=>x.classList.toggle('on',q===r&&j===3)))});
    tl.from(f.querySelector('.cap'),{autoAlpha:0,duration:.4})}};
@@ -1336,11 +1342,6 @@ sparkDraw();
  /* the dark card next to the questions counts the yes answers with a rolling number (NumberFlow when it has
     loaded, plain text until then) and colours one segment per answer */
  const rN=$('#rN'),segs=$$('#rSeg i');let flow=null;
- const cheer=b=>{if(!G||reduce)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  for(let i=0;i<12;i++){const e=document.createElement('i');e.className='burst';const coin=i%3===0;e.innerHTML=coin?'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFC83D" stroke="#13285A" stroke-width="1.6"/></svg>':'<svg viewBox="0 0 30 24"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round"/></svg>';
-   Object.assign(e.style,{left:cx-10+'px',top:cy-10+'px'});document.body.append(e);const a=Math.random()*Math.PI*2,dist=60+Math.random()*90;
-   G.to(e,{x:Math.cos(a)*dist,y:Math.sin(a)*dist-40,rotate:(Math.random()-.5)*300,duration:.9,ease:'power3.out'});G.to(e,{y:'+=70',autoAlpha:0,duration:.6,delay:.55,ease:'power1.in',onComplete:()=>e.remove()})}
-  const big=$('.rbig');if(big){const p=document.createElement('span');p.className='plus1';p.textContent='+1';big.style.position='relative';big.append(p);G.fromTo(p,{x:0,y:0,autoAlpha:0,scale:.6},{y:-60,autoAlpha:1,scale:1.1,duration:.5,ease:'back.out(2)'});G.to(p,{y:-100,autoAlpha:0,duration:.6,delay:.6,onComplete:()=>p.remove()})}};
  const tally=()=>{const n=ans.filter(Boolean).length;if(flow)flow.update(n);else rN.textContent=n;
   segs.forEach((g,i)=>g.className=i<ans.length?(ans[i]?'y':'n'):'')};
  if(window.customElements)customElements.whenDefined('number-flow').then(()=>{flow=document.createElement('number-flow');flow.className='num';flow.update(ans.filter(Boolean).length);rN.replaceWith(flow)});
@@ -1353,7 +1354,7 @@ sparkDraw();
   const msg=`היי, עשיתי את בדיקת ההחזר באתר. ${yes.length?'עניתי כן על: '+yes.join('; ')+'.':'עניתי לא על כל השאלות.'} אשמח לבדיקה.`;
   box.innerHTML=`${bar()}<div class="qres"><span class="badge2 ${lv[0]}">${lv[1]}</span><h3>${lv[2]}</h3>${yes.length?`<ul>${yes.map(y=>`<li>${y}</li>`).join('')}</ul>`:''}<div class="row"><a class="btn wab" target="_blank" rel="noopener" href="${waUrl(msg)}"><span class="ar"><svg class="ic"><use href="#i-message-circle"/></svg></span>שלחו לנו את התשובות</a><button type="button" class="again">להתחיל מחדש</button></div><p class="fine">בדיקה כללית, לא ייעוץ. התשובה הסופית רק אחרי שעוברים על התיק.</p></div>`;
   if(G){G.from(box.querySelectorAll('.qres>*'),{y:16,autoAlpha:0,duration:.6,stagger:.08,ease:'expo.out'});if(sc>=3)confetti(box)}};
- box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';if(ans[k])cheer(b);k++;tally();step();return}if(e.target.closest('.again')){k=0;ans=[];tally();step()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';k++;tally();step();return}if(e.target.closest('.again')){k=0;ans=[];tally();step()}});
  step()}
 
 /* legal dialogs */
@@ -1398,27 +1399,27 @@ const mk=i=>{const t=document.createElement('template');t.innerHTML=SC[i].trim()
 const play=(root,i)=>{if(!G)return;const q=s=>root.querySelectorAll(s);G.killTweensOf(root.querySelectorAll('*'));
  const tl=G.timeline({defaults:{ease:'expo.out'}});
  if(i===0){const ty=root.querySelector('.s-ty');ty.style.display='none';q('.ck').forEach(c=>c.classList.remove('read'));
-  tl.fromTo(q('.s-a'),{y:60,scale:.7,rotate:-6,autoAlpha:0},{y:0,scale:1,rotate:0,autoAlpha:1,duration:.8,ease:'back.out(1.6)'})
+  tl.fromTo(q('.s-a'),{y:60,scale:.7,rotate:-6,autoAlpha:0},{y:0,scale:1,rotate:0,autoAlpha:1,duration:.8,ease:'expo.out'})
    .fromTo(q('.s-b'),{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},'-=.35')
    .fromTo(q('.s-c'),{autoAlpha:0},{autoAlpha:0,duration:0},0)
    .call(()=>q('.ck').forEach(c=>c.classList.add('read')),null,'+=.5')
    .call(()=>{ty.style.display=''},null,'+=.2').fromTo(ty,{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.3})
    .call(()=>{ty.style.display='none'},null,'+=1.1')
-   .fromTo(q('.s-c'),{y:16,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.6,ease:'back.out(1.5)'})}
+   .fromTo(q('.s-c'),{y:16,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.6,ease:'expo.out'})}
  if(i===1){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06})
    .fromTo(q('.lg'),{x:-40,autoAlpha:0},{x:0,autoAlpha:1,duration:.7,stagger:.18},'-=.3')
    .call(()=>q('.o').forEach((o,k)=>{odo(o,o.dataset.v.replace(/\d/g,'0'));odo(o,o.dataset.v,.05+k*.15)}),null,'<')
-   .fromTo(q('.chip2'),{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:'back.out(2)'},'+=.2')
+   .fromTo(q('.chip2'),{scale:.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:'expo.out'},'+=.2')
    .fromTo(q('.stmp'),{scale:2.4,autoAlpha:0,rotate:-30},{scale:1,autoAlpha:.9,rotate:-14,duration:.32,ease:'power4.in'})
    .to(root,{x:2,duration:.05,yoyo:true,repeat:3,clearProps:'x'})}
  if(i===2){tl.fromTo(q('h4,.sub'),{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.06});
    q('.fl').forEach((f,k)=>{tl.fromTo(f,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.5},k?'-=.2':'-=.3')
      .fromTo(f.querySelector('.pb i'),{scaleX:0},{scaleX:1,duration:.8,ease:'power2.inOut'})
-     .fromTo(f.querySelector('.st'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'back.out(2)'},'-=.1')});
-   tl.fromTo(q('.mail'),{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'back.out(1.4)'})}
+     .fromTo(f.querySelector('.st'),{autoAlpha:0,x:-10},{autoAlpha:1,x:0,duration:.4,ease:'expo.out'},'-=.1')});
+   tl.fromTo(q('.mail'),{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'expo.out'})}
  if(i===3){const o=root.querySelector('.o');odo(o,'0,000');
   tl.fromTo(q('.time,.date'),{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.6,stagger:.08})
-   .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'back.out(1.5)'},'+=.1')
+   .fromTo(q('.n1'),{y:-90,autoAlpha:0,scale:.9},{y:0,autoAlpha:1,scale:1,duration:.8,ease:'expo.out'},'+=.1')
    .call(()=>{odo(o,'4,860',.05)})
    .fromTo(q('.n2'),{y:-40,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'+=1')}
 };
@@ -1494,11 +1495,11 @@ if(G){
     .to(tk,{strokeDashoffset:0,duration:.4,ease:'power2.out'},'+=.25')
     .to(o,{v:DOC.total,duration:1,ease:'power2.out',onUpdate:()=>{inc.textContent=money(o.v)}},'<')
     .call(sparkDraw,null,'<')
-    .fromTo(dot,{scale:2.2,transformOrigin:'center'},{scale:1,duration:.6,ease:'back.out(2)'},'<');
+    .fromTo(dot,{scale:2.2,transformOrigin:'center'},{scale:1,duration:.6,ease:'expo.out'},'<');
    if(DOC.total>62000){DOC.total=48920;DOC.v[DOC.v.length-1]=47.53;n=16}},3800);
   const msgs=['קיבלתי את הקבלות של החודש. הכל נרשם, נדבר לפני ה־15.','דוח המע״מ הוגש. העתק נשלח אלייך למייל.','שמתי לב שמגיע לך החזר על הרכב. נדבר מחר?','תזכורת: מקדמות עד ה־15. הכל מוכן מצדנו.'];let mi=0;
   const nt=$('#ntf'),txt=nt.querySelector('span:last-child');
-  setInterval(()=>{if(!live)return;mi=(mi+1)%msgs.length;G.timeline().to(nt,{y:20,autoAlpha:0,duration:.35,ease:'power2.in'}).call(()=>{txt.lastChild.textContent=msgs[mi]}).to(nt,{y:0,autoAlpha:1,duration:.6,ease:'back.out(1.6)'})},6500);}
+  setInterval(()=>{if(!live)return;mi=(mi+1)%msgs.length;G.timeline().to(nt,{y:20,autoAlpha:0,duration:.35,ease:'power2.in'}).call(()=>{txt.lastChild.textContent=msgs[mi]}).to(nt,{y:0,autoAlpha:1,duration:.6,ease:'expo.out'})},6500);}
  if(fine){const d=$('#doc'),rx=G.quickTo(d,'rotateY',{duration:1,ease:'power3'}),ry=G.quickTo(d,'rotateX',{duration:1,ease:'power3'});
   $('.hero').addEventListener('pointermove',e=>{rx(-6+(e.clientX/innerWidth-.5)*8);ry(3-(e.clientY/innerHeight-.5)*5)});
   $('.hero').addEventListener('pointerleave',()=>{rx(-6);ry(3)})}
@@ -1517,7 +1518,7 @@ if(G){
     .to(rows,{autoAlpha:1,y:0,duration:.8,stagger:.07})
     .to(on,{backgroundSize:'100% 36%',duration:.6,ease:'power2.inOut',clearProps:'backgroundSize'},.45)
     .to(pan,{autoAlpha:1,x:0,rotateY:0,duration:1.2},wide?.2:.5)
-    .to(pan,{'--fan':1,duration:.7,ease:'back.out(2)'},'-=.5')
+    .to(pan,{'--fan':1,duration:.8,ease:'expo.out'},'-=.5')
     .call(()=>window.whoReplay&&window.whoReplay(),null,'-=.75')})}
 
  /* the accountant's sentence: on a page that scrolls, each word lights up as the reader goes down; elsewhere
@@ -1533,18 +1534,6 @@ if(G){
    G.from(card,{y:60,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}})}
   else onSeen(q,()=>{G.to(W,{opacity:1,duration:.4,stagger:.06,ease:'power1.out'});G.delayedCall(W.length*.06+.2,signIt)})}}
 
- /* hero stickers: they pop in after the title, float, and lean away from the pointer by their depth */
- {const hs=$$('.hs'),hero=$('.hero');G.from(hs,{scale:0,rotate:-30,autoAlpha:0,duration:1,stagger:.12,delay:.9,ease:'back.out(2.2)'});
-  hs.forEach((h,i)=>G.to(h,{y:(i%2?1:-1)*12,duration:2.6+i*.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8}));
-  G.from('#ask',{y:24,autoAlpha:0,duration:.9,delay:1.3,ease:'expo.out'});
-  if(fine&&!reduce){const mv=hs.map(h=>[G.quickTo(h,'x',{duration:1.2,ease:'power3'}),+h.dataset.depth]);
-   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;mv.forEach(([qx,dpt])=>qx(-dx*60*dpt))});
-   hero.addEventListener('pointerleave',()=>mv.forEach(([qx])=>qx(0)))}}
-
- /* stickers pop onto the page when their section arrives, then drift a little with the scroll */
- $$('.stk2').forEach(st=>{G.set(st,{scale:0,rotate:-28,autoAlpha:0});
-  onSeen(st,()=>G.to(st,{scale:1,rotate:st.classList.contains('sc')?-8:-6,autoAlpha:1,duration:.9,ease:'back.out(2.4)'}));
-  if(window.ScrollTrigger&&pageScrolls()&&!st.classList.contains('sc'))G.fromTo(st,{y:24},{y:-24,ease:'none',scrollTrigger:{trigger:st.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});
  /* deadline rings fill to how close each date is; the nearest one keeps a slow pulse */
  $$('.dc').forEach(c=>onSeen(c,()=>c.classList.add('in')));
 
@@ -1581,7 +1570,7 @@ if(G){
    $$(SPOT).forEach(c=>{if(!c.querySelector(':scope>.glow')){const g=document.createElement('i');g.className='glow';g.setAttribute('aria-hidden','true');c.prepend(g);c.classList.add('spot')}});
    document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left)+'px');c.style.setProperty('--gy',(e.clientY-r.top)+'px')},{passive:true});
    $$('.pc,.tm').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+    c.style.transform=`perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg) translateY(-3px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
    /* dark panels carry a warm glow that follows the pointer */
    $$('.npanel,.vcard,.rsum').forEach(p=>{const g=document.createElement('i');g.className='ng';g.setAttribute('aria-hidden','true');p.prepend(g);
     p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})});
