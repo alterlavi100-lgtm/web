@@ -940,3 +940,58 @@ html{scroll-padding-top:76px}
 .glow{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgb(42 75 160/.07),transparent 50%)}
 .ng{background:radial-gradient(closest-side,rgb(141 179 242/.16),transparent 70%)}
 .tilt:hover{box-shadow:0 24px 50px -32px rgb(19 40 90/.35)}
+
+/* ===== round 11: the bar set by Mercury, Ramp, Pilot, Stripe and Linear =====
+   medium-weight type with tight tracking, two-tone headings, one accent, plain buttons, a quiet background,
+   and a straight, detailed product window in the hero */
+:root{--muted2:#7D87AD}
+body{font-size:17px}
+.h1,.hero .h1,.h2,.npanel h2,.h3,h2,h3{font-weight:600}
+.hero .h1{font-size:clamp(48px,6vw,92px);line-height:1;letter-spacing:-.035em}
+.hero .h1 .l2,.hero .h1 .l2 .w{color:#9DB8F0}
+.h2,.npanel h2{font-size:clamp(30px,3.4vw,50px);line-height:1.08;letter-spacing:-.03em;max-width:22ch}
+.mu{color:var(--muted2)}
+.npanel .mu,.vcard .mu{color:#8E9BCB}
+.lead{font-size:clamp(17px,1.25vw,19px);line-height:1.6}
+.kick2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
+.kick2::before{width:14px;height:2px;background:#FF5A3C}
+.npanel .kick2{color:#AEB8E6}
+
+/* hero background: deep navy with the ledger barely there, fading out toward the text */
+.hbg canvas{opacity:.32;-webkit-mask-image:radial-gradient(120% 90% at 20% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 20% 40%,#000 30%,transparent 75%)}
+.hbg{background:radial-gradient(900px 600px at 15% 30%,#1B3577 0%,transparent 60%),#0F1F4B}
+
+/* buttons: plain and solid. The WhatsApp button keeps its small "answered within the hour" line */
+.bub3{background:#fff!important;color:#13285A!important;border-radius:12px!important;padding:13px 22px 11px!important;box-shadow:0 1px 0 rgb(255 255 255/.4) inset,0 10px 24px -14px rgb(0 0 0/.6)!important;transition:transform .3s var(--ease),box-shadow .3s}
+.bub3::before{display:none!important}
+.bub3 .b3t{font-weight:600!important;font-size:17px!important;display:inline-flex;align-items:center;gap:10px}
+.bub3 .b3t::before{content:'';width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2325D366' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z'/%3E%3Cpath fill='%23fff' d='M9.2 7.4c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6l-.6-.4-2-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.bub3 .b3m{align-self:flex-start!important;color:#5E6890!important;font-size:12px!important;padding-inline-start:28px}
+.bub3:hover{transform:translateY(-2px)}
+.dcard .bub3,.npan .bub3,section:not(.hero) .bub3{background:#13285A!important;color:#fff!important}
+section:not(.hero) .bub3 .b3m{color:#AEB8E6!important}
+.tel3 .num{font-weight:600;letter-spacing:-.01em}
+
+/* trust strip under the hero: quiet, grey, one line */
+.cred{border-bottom:1px solid var(--line);background:var(--card)}
+.cred ul{list-style:none;margin:0;padding:18px 0;display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.cred li{display:inline-flex;align-items:center;gap:8px}
+.cred .ic{width:18px;height:18px;color:var(--muted2)}
+
+/* hero file: a straight app window with a header and tabs, thin borders, small type */
+.doc{transform:none;border-radius:14px;max-width:470px;padding:0 0 20px;padding-inline:0;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 40px 80px -30px rgb(0 0 0/.7)}
+.doc::before{top:52px}
+.doc>*:not(.dwin){margin-inline:44px 24px}
+.dwin{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;border-bottom:1px solid #E6EAF3;background:#FAFBFD;margin:0 0 16px}
+.dlogo{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:#13285A}.dlogo .ic{width:18px;height:18px}
+.dtabs{display:flex;gap:16px;font-size:13px;color:#7D87AD}
+.dtabs b{font-weight:600;color:#13285A;box-shadow:0 2px 0 #13285A;padding-bottom:15px;margin-bottom:-17px}
+.dname{font-size:22px;font-weight:600}
+.dinc b{font-weight:600;font-size:30px}
+.dnext b{font-weight:700;font-size:38px}
+.led li{font-size:14px}
+@media(max-width:640px){.doc>*:not(.dwin){margin-inline:32px 16px}.dtabs span{display:none}}
+
+/* cards: flat, hairline, no leaning */
+.tilt,.tilt:hover{transform:none!important}
+.pc,.tm,.faq details{box-shadow:none!important;border:1px solid var(--line)}
