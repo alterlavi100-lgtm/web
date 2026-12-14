@@ -86,6 +86,13 @@ if(G){
    G.from(card,{y:60,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:card,start:'top 85%',once:true}})}
   else onSeen(q,()=>{G.to(W,{opacity:1,duration:.4,stagger:.06,ease:'power1.out'});G.delayedCall(W.length*.06+.2,signIt)})}}
 
+ /* stickers pop onto the page when their section arrives, then drift a little with the scroll */
+ $$('.stk2').forEach(st=>{G.set(st,{scale:0,rotate:-28,autoAlpha:0});
+  onSeen(st,()=>G.to(st,{scale:1,rotate:st.classList.contains('sc')?-8:-6,autoAlpha:1,duration:.9,ease:'back.out(2.4)'}));
+  if(window.ScrollTrigger&&pageScrolls()&&!st.classList.contains('sc'))G.fromTo(st,{y:24},{y:-24,ease:'none',scrollTrigger:{trigger:st.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});
+ /* deadline rings fill to how close each date is; the nearest one keeps a slow pulse */
+ $$('.dc').forEach(c=>onSeen(c,()=>c.classList.add('in')));
+
  /* cards and rows rise in groups */
  const group=(sel,from={y:40})=>{const els=$$(sel);G.set(els,{autoAlpha:0,...from});let q=[],t=0;
   els.forEach(el=>onSeen(el,()=>{q.push(el);clearTimeout(t);t=setTimeout(()=>{G.to(q,{autoAlpha:1,y:0,x:0,rotate:0,scale:1,duration:1,stagger:.08,ease:'expo.out',clearProps:'transform'});q=[]},40)}))};
@@ -114,6 +121,15 @@ if(G){
    /* magnetic buttons */
    $$('.btn,.fab,.bub3').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();M.animate(b,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.3},{type:'spring',stiffness:300,damping:18})});
     b.addEventListener('pointerleave',()=>M.animate(b,{x:0,y:0},{type:'spring',stiffness:220,damping:10}))});
+   /* a soft light follows the pointer on cards; the cards lean toward it */
+   const SPOT='.pc,.tm,.faq details,.quiz,.dc,.npan,.info li';
+   $$(SPOT).forEach(c=>{if(!c.querySelector(':scope>.glow')){const g=document.createElement('i');g.className='glow';g.setAttribute('aria-hidden','true');c.prepend(g);c.classList.add('spot')}});
+   document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left)+'px');c.style.setProperty('--gy',(e.clientY-r.top)+'px')},{passive:true});
+   $$('.pc,.tm').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+   /* dark panels carry a warm glow that follows the pointer */
+   $$('.npanel,.vcard,.rsum').forEach(p=>{const g=document.createElement('i');g.className='ng';g.setAttribute('aria-hidden','true');p.prepend(g);
+    p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})});
    /* tilt for the featured card and the quote */
    $$('.quote').forEach(c=>{c.style.transformStyle='preserve-3d';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
     M.animate(c,{rotateY:px*6,rotateX:-py*6,transformPerspective:1000},{type:'spring',stiffness:200,damping:20})});c.addEventListener('pointerleave',()=>M.animate(c,{rotateY:0,rotateX:0},{type:'spring',stiffness:150,damping:12}))});

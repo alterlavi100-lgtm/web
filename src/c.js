@@ -31,11 +31,26 @@ const onSeen=(el,cb)=>{if(!el)return;const a=seenCbs.get(el);if(a)a.push(cb);els
 
 /* header, progress, drawer */
 {const hdr=$('#hdr'),prog=$('#prog');let ly=scrollY;
- addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('stuck',y>10);hdr.classList.toggle('hide',y>ly&&y>600&&!hdr.contains(document.activeElement));ly=y;
+ addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('stuck',y>10);hdr.classList.toggle('hide',y>ly&&y>600&&!hdr.contains(document.activeElement));hdr.classList.toggle('under',!!sub&&sub.getBoundingClientRect().top<=1&&!hdr.contains(document.activeElement));ly=y;
   prog.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
  const dr=$('#drawer'),bg=$('#burger');const set=o=>{dr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('#dx').focus();else bg.focus()};
  bg.addEventListener('click',()=>set(true));$('#dx').addEventListener('click',()=>set(false));
  dr.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))set(false)});}
+
+/* section menu: the dark pill moves to the link of the section on screen; on a phone the row scrolls to keep it
+   in view */
+const sub=$('#sub');
+{const links=$$('#sub a'),mk=$('#sub .mk'),ul=$('#sub ul');let curA=null;
+ const xOf=a=>a.getBoundingClientRect().left-ul.getBoundingClientRect().left+ul.scrollLeft;
+ const place=(a,now)=>{const to={x:xOf(a),width:a.offsetWidth,opacity:1};
+  if(G&&!now&&!reduce)G.to(mk,{...to,duration:.55,ease:'expo.out'});else Object.assign(mk.style,{transform:`translateX(${to.x}px)`,width:to.width+'px',opacity:1})};
+ const set=a=>{if(a===curA)return;const first=!curA;curA=a;links.forEach(l=>{l.classList.toggle('on',l===a);if(l===a)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+  place(a,first);const left=xOf(a)-(ul.clientWidth-a.offsetWidth)/2;ul.scrollTo({left,behavior:reduce?'auto':'smooth'})};
+ if(G)G.set(mk,{x:0});
+ const secs=links.map(l=>$(l.getAttribute('href'))).filter(Boolean);
+ const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.getAttribute('href')==='#'+e.target.id);if(a)set(a)}})},{rootMargin:'-40% 0px -55% 0px'});
+ secs.forEach(s=>io2.observe(s));
+ addEventListener('resize',()=>curA&&place(curA,true))}
 
 /* belt of topics under the hero */
 {const B=['מע״מ','החזרי מס','דוחות שנתיים','שכר ועובדים','פתיחת עסק','ביטוח לאומי','חברה בע״מ','ייצוג מול הרשויות'];
@@ -60,7 +75,7 @@ sparkDraw();
  const add=(m,d,tag,t,s)=>{let dt=new Date(y,m,d);if(dt<now)dt=new Date(y+1,m,d);L.push([dt,tag,t,s])};
  add(2,31,'מעסיקים','טופסי 106 לעובדים','מסירה לכל עובד על השנה שעברה.');add(6,18,'ביטוח לאומי','126 חציוני','דיווח על ינואר–יוני.');add(11,31,'סוף שנה','סגירת שנה וחיסכון במס','הפקדות לפנסיה ולקרן השתלמות לפני 31.12.');add(4,31,'דוח שנתי','דוח שנתי ליחיד','המועד וההארכות מתפרסמים בכל שנה.');
  L.sort((a,b)=>a[0]-b[0]);
- $('#dl').innerHTML=L.slice(0,6).map(([d,tag,t,s],k)=>{const days=Math.round((d-now)/864e5);return `<li class="dc${k===0?' first':''}"><div class="top"><span class="day num">${d.getDate()}</span><span class="mo">${M[d.getMonth()]}<small>${days<=0?'היום':days===1?'מחר':'בעוד '+days+' ימים'}</small></span></div><span class="t">${tag}</span><h4>${t}</h4><p>${s}</p><a class="rem" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לתזכורת לפני '+t)}"><span class="i"><svg class="ic"><use href="#i-bell"/></svg></span><span>תזכורת בווטסאפ</span></a></li>`}).join('');
+ $('#dl').innerHTML=L.slice(0,6).map(([d,tag,t,s],k)=>{const days=Math.round((d-now)/864e5);return `<li class="dc${k===0?' first':''}"><div class="top"><svg class="cd" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="pr" cx="24" cy="24" r="20" pathLength="1" style="--p:${Math.max(.06,1-Math.min(1,days/75)).toFixed(3)}"/></svg><span class="day num">${d.getDate()}</span><span class="mo">${M[d.getMonth()]}<small>${days<=0?'היום':days===1?'מחר':'בעוד '+days+' ימים'}</small></span></div><span class="t">${tag}</span><h4>${t}</h4><p>${s}</p><a class="rem" target="_blank" rel="noopener" href="${waUrl('היי, אשמח לתזכורת לפני '+t)}"><span class="i"><svg class="ic"><use href="#i-bell"/></svg></span><span>תזכורת בווטסאפ</span></a></li>`}).join('');
  const dl=$('#dl'),step=()=>dl.firstElementChild.getBoundingClientRect().width+16;
  $('#dNext').addEventListener('click',()=>dl.scrollBy({left:-step(),behavior:'smooth'}));$('#dPrev').addEventListener('click',()=>dl.scrollBy({left:step(),behavior:'smooth'}));
 }
@@ -126,6 +141,17 @@ sparkDraw();
  ['יש לכם תואר אקדמי שסיימתם בשנים האחרונות?','סיום תואר או לימודי מקצוע מזכה בנקודות זיכוי.',1],
  ['משכתם כספים מקופת גמל, פיצויים או פנסיה?','משיכה כזו מנוכה לעתים במס גבוה מהנדרש.',2]];
  const box=$('#quiz');let k=0,ans=[];
+ /* the dark card next to the questions counts the yes answers with a rolling number (NumberFlow when it has
+    loaded, plain text until then) and colours one segment per answer */
+ const rN=$('#rN'),segs=$$('#rSeg i');let flow=null;
+ const cheer=b=>{if(!G||reduce)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<12;i++){const e=document.createElement('i');e.className='burst';const coin=i%3===0;e.innerHTML=coin?'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFC83D" stroke="#13285A" stroke-width="1.6"/></svg>':'<svg viewBox="0 0 30 24"><path d="M2.5 13.5c2.2 1.4 4.3 3.6 6.1 7.2C12.6 12 19 5.2 27.5 2" fill="none" stroke="#FF5A3C" stroke-width="4" stroke-linecap="round"/></svg>';
+   Object.assign(e.style,{left:cx-10+'px',top:cy-10+'px'});document.body.append(e);const a=Math.random()*Math.PI*2,dist=60+Math.random()*90;
+   G.to(e,{x:Math.cos(a)*dist,y:Math.sin(a)*dist-40,rotate:(Math.random()-.5)*300,duration:.9,ease:'power3.out'});G.to(e,{y:'+=70',autoAlpha:0,duration:.6,delay:.55,ease:'power1.in',onComplete:()=>e.remove()})}
+  const big=$('.rbig');if(big){const p=document.createElement('span');p.className='plus1';p.textContent='+1';big.style.position='relative';big.append(p);G.fromTo(p,{x:0,y:0,autoAlpha:0,scale:.6},{y:-60,autoAlpha:1,scale:1.1,duration:.5,ease:'back.out(2)'});G.to(p,{y:-100,autoAlpha:0,duration:.6,delay:.6,onComplete:()=>p.remove()})}};
+ const tally=()=>{const n=ans.filter(Boolean).length;if(flow)flow.update(n);else rN.textContent=n;
+  segs.forEach((g,i)=>g.className=i<ans.length?(ans[i]?'y':'n'):'')};
+ if(window.customElements)customElements.whenDefined('number-flow').then(()=>{flow=document.createElement('number-flow');flow.className='num';flow.update(ans.filter(Boolean).length);rN.replaceWith(flow)});
  const bar=()=>`<div class="qbar">${Q.map((_,i)=>`<i class="${i<k?'done':i===k?'on':''}"></i>`).join('')}</div>`;
  const step=()=>{if(k>=Q.length)return result();const [q,h]=Q[k];
   box.innerHTML=`${bar()}<p class="qn">שאלה ${k+1} מתוך ${Q.length}</p><p class="qq">${q}</p><p class="qhint">${h}</p><div class="qa"><button type="button" class="y" data-v="1">כן</button><button type="button" data-v="0">לא</button></div>`;
@@ -135,7 +161,7 @@ sparkDraw();
   const msg=`היי, עשיתי את בדיקת ההחזר באתר. ${yes.length?'עניתי כן על: '+yes.join('; ')+'.':'עניתי לא על כל השאלות.'} אשמח לבדיקה.`;
   box.innerHTML=`${bar()}<div class="qres"><span class="badge2 ${lv[0]}">${lv[1]}</span><h3>${lv[2]}</h3>${yes.length?`<ul>${yes.map(y=>`<li>${y}</li>`).join('')}</ul>`:''}<div class="row"><a class="btn wab" target="_blank" rel="noopener" href="${waUrl(msg)}"><span class="ar"><svg class="ic"><use href="#i-message-circle"/></svg></span>שלחו לנו את התשובות</a><button type="button" class="again">להתחיל מחדש</button></div><p class="fine">בדיקה כללית, לא ייעוץ. התשובה הסופית רק אחרי שעוברים על התיק.</p></div>`;
   if(G){G.from(box.querySelectorAll('.qres>*'),{y:16,autoAlpha:0,duration:.6,stagger:.08,ease:'expo.out'});if(sc>=3)confetti(box)}};
- box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';k++;step();return}if(e.target.closest('.again')){k=0;ans=[];step()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('.qa button');if(b){ans[k]=b.dataset.v==='1';if(ans[k])cheer(b);k++;tally();step();return}if(e.target.closest('.again')){k=0;ans=[];tally();step()}});
  step()}
 
 /* legal dialogs */
