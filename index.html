@@ -2387,7 +2387,7 @@ const q=s=>document.querySelector(s),sec=s=>{const e=q(s);return e&&e.closest('s
 const L=[['film',()=>sec('#film'),()=>q('.fl-b'),0,300,700,26],['work',()=>q('#work'),()=>q('#track .wk'),0,180,520,26],['ba',()=>q('#ba'),()=>q('#cmp'),0,170,560,26],['studio',()=>q('#studio'),()=>q('#stage'),0,210,520,40,1],['price',()=>sec('.pyc'),()=>q('.py-w'),0,160,520,26,1],['about',()=>sec('.about'),()=>q('.about figure'),0,130,480,26]];
 const Z=[['yard',()=>q('#yard'),()=>q('.phw .ph'),450,.42,1,20],['ask',()=>q('#ask'),()=>q('#waS'),570,.56,1.02,34,1]];
 const span=(s,end)=>{const c=getComputedStyle(s),r=s.getBoundingClientRect();return(end?end.getBoundingClientRect().bottom:r.bottom-parseFloat(c.paddingBottom))-r.top-parseFloat(c.paddingTop)};
-let lw=0,lh=0;function fit(force){const W=innerWidth,V=(pb.offsetHeight||innerHeight)-(W<900?document.getElementById('tbar').offsetHeight:0),ph=W<900;if(!force&&W===lw&&Math.abs(V-lh)<40)return;lw=W;lh=V;
+let lw=0,lh=0;function fit(force){const W=innerWidth,V0=(pb.offsetHeight||innerHeight)-(W<900?document.getElementById('tbar').offsetHeight:0),V=(W>innerHeight*1.25&&V0<520&&W<900)?620:V0,ph=W<900;if(!force&&W===lw&&Math.abs(V-lh)<40)return;lw=W;lh=V;
  const hd=q('.hd').offsetHeight;
  for(const[n,S,P,E,mn,mx,gap]of L){if(!ph)continue;const s=S(),p=P();if(!s||!p)continue;let av=V-hd-gap;if(n==='hero')av-=parseFloat(getComputedStyle(s).paddingTop);
   let ex=0;if(n==='services'){const ps=[...document.querySelectorAll('#acc .ab p')].map(e=>e.offsetHeight);ex=Math.max(...ps)-q('.ai.open .ab p').offsetHeight}
@@ -2502,7 +2502,7 @@ d.querySelectorAll('input').forEach(i=>{i.checked=!!S[i.dataset.k];i.addEventLis
 ;(()=>{/* מי אנחנו: מספרים שמתגלגלים למקום, עם טבעת זהב שנסגרת סביבם */
 const box=document.querySelector('.about .nums');if(!box)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cells=[...box.children];cells.forEach((c,ci)=>{const b=c.querySelector('b');if(!b)return;const n=String(b.dataset.count||b.textContent).trim();
-  const s=document.createElement('b');s.className='slot';s.setAttribute('aria-label',n);s.style.setProperty('--ci',ci);
+  const s=document.createElement('b');s.className='slot';s.setAttribute('role','img');s.setAttribute('aria-label',n);s.style.setProperty('--ci',ci);
   [...n].forEach((d,di)=>{const col=document.createElement('span');col.className='col';col.setAttribute('aria-hidden','true');const turns=2+di+ci,seq=[];for(let t=0;t<turns;t++)for(let k=0;k<10;k++)seq.push(k);for(let k=0;k<=+d;k++)seq.push(k);
     col.innerHTML='<u>'+seq.map(k=>'<i>'+k+'</i>').join('')+'</u>';col.dataset.end=seq.length-1;col.style.setProperty('--di',di);s.appendChild(col)});
   const ring=document.createElement('span');ring.className='ring';ring.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="rt"/><circle cx="50" cy="50" r="46" class="rg" pathLength="100"/><circle cx="50" cy="4" r="2.6" class="rd"/></svg>';
@@ -2514,7 +2514,7 @@ new IntersectionObserver((es,o)=>{for(const e of es)if(e.isIntersecting&&e.inter
 try{history.scrollRestoration='manual'}catch(_){}
 const on=()=>!!document.getElementById('intro'),I={top:0,left:0,behavior:'instant'},o={passive:false};
 const stop=e=>{e.preventDefault()},key=e=>{if([' ','PageDown','PageUp','ArrowDown','ArrowUp','End','Home'].includes(e.key))e.preventDefault()},top=()=>{if(scrollY)scrollTo(I)};
-let live=false;const set=()=>{const v=on();document.documentElement.classList.toggle('introOn',v);if(v===live)return;live=v;const f=v?addEventListener:removeEventListener;f('touchmove',stop,o);f('wheel',stop,o);f('keydown',key);f('scroll',top,{passive:true});if(v)scrollTo(I)};
+let live=false;const set=()=>{const v=on();document.documentElement.classList.toggle('introOn',v);if(v===live)return;live=v;const f=v?addEventListener:removeEventListener;f('touchmove',stop,o);f('wheel',stop,o);f('keydown',key);f('scroll',top,{passive:true});if(v)scrollTo(I);else if(location.hash.length>1){/* קישור ישיר לחלק בעמוד: אחרי הפתיח קופצים אליו */let e=null;try{e=document.querySelector(location.hash)}catch(_){}if(e&&e.id!=='top')setTimeout(()=>{const h=document.querySelector('.hd');scrollTo({top:e.getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)+18,behavior:'instant'})},60)}};
 new MutationObserver(set).observe(document.body,{childList:true});set()})();
 ;(()=>{/* רצועת הערים: נעה לפי השעון ולא לפי אנימציית CSS, כך שהיא זזה מהרגע הראשון ולא נעצרת */
 const m=document.getElementById('marq');if(!m||!m.children.length)return;const n=m.children.length/2;
@@ -3107,6 +3107,12 @@ html:has(#intro),html:has(#intro) body,html.introOn,html.introOn body{overflow:h
 .pvTapDot{position:absolute;z-index:3;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#E8B56A;box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(232,181,106,.35),0 4px 12px rgba(0,0,0,.5);display:none;pointer-events:none}.pvTapDot.on{display:block;animation:tapP 1.4s ease-in-out infinite}
 @keyframes tapP{50%{box-shadow:0 0 0 3px #fff,0 0 0 15px rgba(232,181,106,.12),0 4px 12px rgba(0,0,0,.5)}}
 .pvGuide .gd1::before{left:6.5px;top:11px;box-shadow:0 0 0 2px #fff}.pvGuide .gd1::after{display:none}
+
+/* r30: טלפון שוכב (820 עד 899 רוחב): ב"מי אנחנו" הטקסט לא נוגע בתמונה, והתמונה לא יוצאת מהטור שלה */
+@media (min-width:820px) and (max-width:899px){.about{gap:26px!important;padding-inline:18px}.about figure{margin:0!important;width:auto!important;max-width:100%;overflow:hidden;border-radius:16px}.about>div{min-width:0}}
+
+/* r30: טלפונים נמוכים (עד 680 גובה): תנאי תשלום ושאלות נפוצות נכנסים במסך אחד */
+@media (max-height:680px) and (max-width:899px){#price{padding-top:30px!important;padding-bottom:30px!important}#faq{padding-top:32px!important}}
 </style>
 </body>
 </html>
