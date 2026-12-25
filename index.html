@@ -2543,15 +2543,21 @@ const T={tapA:'<i class="gd1"></i>'+(M?'לוחצים':'מקישים')+' איפה
 let at='',tm=0,A=null;const dot=document.createElement('i');dot.className='pvTapDot';st.appendChild(dot);
 function say(k,n){at=k;if(!G)return;clearTimeout(tm);if(!k){G.classList.remove('on');return}G.classList.remove('on');setTimeout(()=>{G.innerHTML='<span>'+T[k]+'</span><b>'+(n||'')+'</b>';G.classList.add('on')},160);if(k==='done')tm=setTimeout(()=>say(''),5200)}
 function step(k){if(at==='adj'&&(k==='move'||k==='size'||k==='pts')){clearTimeout(tm);tm=setTimeout(()=>say('done'),900)}}
-function tapStart(){A=null;dot.classList.remove('on');pv.classList.add('tapping');hooks.pset&&hooks.pset({show:false});say('tapA','1 מתוך 2')}
+function tapStart(){autoId++;A=null;dot.classList.remove('on');pv.classList.add('tapping');hooks.pset&&hooks.pset({show:false});say('tapA','1 מתוך 2')}
 function tapEnd(ax,ay,bx,by){pv.classList.remove('tapping');dot.classList.remove('on');hooks.phHandle('a',ax,ay);hooks.phHandle('b',bx,by);hooks.pset&&hooks.pset({show:true});pv.classList.add('used');setTimeout(()=>{window.__fitW&&window.__fitW();say('adj')},90)}
 window.__pvTap=tapStart;
-function start(){if(window.__pvDemo){window.__pvDemo=0;pv.classList.remove('tapping');hooks.pset&&hooks.pset({show:true});const go=()=>{hooks.phHandle('a',.2,.59);hooks.phHandle('b',.6,.52);window.__fitW&&window.__fitW();say('adj')};setTimeout(go,700);return}tapStart()}
+/* קודם מנסים לזהות לבד איפה הקיר פוגש את הרצפה. רק אם הזיהוי לא מצליח או לוקח יותר מדי זמן, מבקשים שתי הקשות */
+T.auto='<i class="gs"></i>מזהים את הקיר והרצפה בתמונה';T.autoOk='<i class="gv"></i>מצאנו לבד איפה הקיר פוגש את הרצפה. לא מדויק? גוררים, או לוחצים על ״לסמן מחדש״';
+let autoId=0;function start(){const demo=!!window.__pvDemo;window.__pvDemo=0;tapStart();const id=++autoId;
+  const manual=()=>{if(id!==autoId)return;autoId++;if(!pv.classList.contains('tapping')||A)return;if(demo){tapEnd(.2,.59,.6,.52)}else say('tapA','1 מתוך 2')};
+  if(!window.__pvDetect)return manual();say('auto');pv.classList.add('seeking');const to=setTimeout(()=>{pv.classList.remove('seeking');manual()},12000);
+  window.__pvDetect().then(r=>{clearTimeout(to);pv.classList.remove('seeking');if(id!==autoId)return;if(!r||!pv.classList.contains('tapping')||A)return manual();autoId++;pv.classList.remove('tapping');dot.classList.remove('on');hooks.phHandle('a',r.ax,r.ay);hooks.phHandle('b',r.bx,r.by);hooks.pset&&hooks.pset({show:true});
+    setTimeout(()=>{window.__fitAuto?window.__fitAuto(r):window.__fitM&&window.__fitM();say('autoOk');clearTimeout(tm);tm=setTimeout(()=>{if(at==='autoOk')say('')},7000)},90)},()=>{clearTimeout(to);pv.classList.remove('seeking');manual()})}
 const P=new Set;let mode='m',tp=null;
 st.addEventListener('pointerdown',e=>{if(pv.classList.contains('tapping')){e.preventDefault();e.stopPropagation();tp={x:e.clientX,y:e.clientY};return}if(e.target.closest('.pvH')){mode='w';return}P.add(e.pointerId);mode=P.size>=2?'w':'m'},true);
 st.addEventListener('pointermove',e=>{if(pv.classList.contains('tapping')){e.stopPropagation();return}if(!P.has(e.pointerId))return;if(P.size>=2)mode='w';step(P.size>=2?'size':'move');if(mode==='m'&&window.__fitM)window.__fitM()},true);
 st.addEventListener('pointerup',e=>{if(!pv.classList.contains('tapping')||!tp)return;e.preventDefault();e.stopPropagation();const mv=Math.hypot(e.clientX-tp.x,e.clientY-tp.y);tp=null;if(mv>14)return;const r=st.getBoundingClientRect(),sx=cl((e.clientX-r.left)/r.width,.01,.99),sy=cl((e.clientY-r.top)/r.height,.05,.99);
-  if(!A){A=[sx,sy];dot.style.left=sx*100+'%';dot.style.top=sy*100+'%';dot.classList.add('on');say('tapB','2 מתוך 2')}else{if(Math.hypot((sx-A[0])*r.width,(sy-A[1])*r.height)<24)return;tapEnd(A[0],A[1],sx,sy)}},true);
+  if(!A){autoId++;pv.classList.remove('seeking');A=[sx,sy];dot.style.left=sx*100+'%';dot.style.top=sy*100+'%';dot.classList.add('on');say('tapB','2 מתוך 2')}else{if(Math.hypot((sx-A[0])*r.width,(sy-A[1])*r.height)<24)return;tapEnd(A[0],A[1],sx,sy)}},true);
 st.addEventListener('click',e=>{if(pv.classList.contains('tapping')){e.preventDefault();e.stopPropagation()}},true);
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{const had=P.delete(e.pointerId);if(pv.classList.contains('on')&&!pv.classList.contains('tapping')&&(had||mode==='w'))setTimeout(()=>{if(mode==='w')window.__fitW&&window.__fitW();else window.__fitM&&window.__fitM()},50)},true);
 for(const h of pv.querySelectorAll('.pvH'))h.addEventListener('pointerup',()=>{mode='w';step('pts')});
@@ -2583,7 +2589,7 @@ let busy=0;const mk=k=>{const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;h
 /* הנקודות מתכווננות כך שהפרגולה תהיה בגודל האמיתי שלה ביחס לחצר */
 /* קו האופק חייב להיות מעל שתי הנקודות שעל הרצפה. אם מה שנמצא בתמונה סותר את הסימון, מאמינים לסימון */
 function chk(){const r=window.__hzRaw;if(!r||r==="none"||!(r.conf>=.14)||!hooks.pget||!hooks.phHz)return;const p=hooks.pget(),lim=Math.min(p.ay,p.by)-.06,ok=r.hz<lim;if(ok&&!window.__hz){window.__hz=r;hooks.phHz(Math.max(-1.5,Math.min(.72,r.hz)))}else if(!ok&&window.__hz){window.__hz=null;hooks.phHz(null)}}
-function fitM(){chk();if(!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();{const g0=hooks.pget(),k0=g0.h/CAMH;if(!(k0>.6&&k0<1.7))return}for(let i=0;i<4;i++){const g=hooks.pget();if(!(g.h>0))return;const k=g.h/CAMH;if(Math.abs(k-1)<.015)break;mk(Math.max(.5,Math.min(2,k)))}}
+function fitM(force){chk();if(!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();if(force!==true){const g0=hooks.pget(),k0=g0.h/CAMH;if(!(k0>.6&&k0<1.7))return}for(let i=0;i<4;i++){const g=hooks.pget();if(!(g.h>0))return;const k=g.h/CAMH;if(Math.abs(k-1)<.015)break;mk(Math.max(.5,Math.min(2,k)))}}
 function fitW(){chk();if(busy||!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();const g=hooks.pget(),s=document.getElementById('pvW');if(!s||!(g.h>0))return;const cur=+s.value,real=cur*CAMH/g.h;if(real<+s.min*.7||real>+s.max*1.5)return;const v=Math.max(+s.min,Math.min(+s.max,Math.round(real*2)/2));
   if(Math.abs(v-cur)>=.5){busy=1;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));busy=0}fitM()}
 window.__fitM=fitM;
@@ -2594,6 +2600,54 @@ im.addEventListener('load',()=>{window.__hz=null;hooks.phHz&&hooks.phHz(null);se
 const sw=document.getElementById('pvW');let last=sw?+sw.value:4;sw&&sw.addEventListener('pointerdown',()=>{last=+sw.value});
 sw&&sw.addEventListener('input',()=>{const v=+sw.value;if(busy||!window.__hz||!hooks.pget){last=v;return}const k=v/last;last=v;if(!(k>0)||Math.abs(k-1)<.01)return;const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;hooks.phHandle('a',mx+(p.ax-mx)*k,my+(p.ay-my)*k);hooks.phHandle('b',mx+(p.bx-mx)*k,my+(p.by-my)*k);fitM()});
 })();
+;(()=>{/* זיהוי אוטומטי של המקום לפרגולה: מודל קטן שרץ בטלפון עצמו מסמן בתמונה מה קיר ומה רצפה (ריצוף, דשא, אדמה).
+   מהגבול ביניהם יוצא הקו שעליו הפרגולה נשענת. התמונה לא נשלחת לשום מקום. אם משהו נכשל, חוזרים לשתי הקשות */
+const im=document.getElementById('pvImg'),pv=document.getElementById('pv');if(!im||!pv||typeof hooks==='undefined')return;
+const GROUND=new Set([3,6,9,11,13,28,29,46,52,54,94]),STRUCT=new Set([0,1,8,14,18,25,42,48,58]),DOOR=new Set([8,14,58]);const HOUSE=new Set([1,25,48,8,14,58]);
+const base=new URL('a/',document.baseURI).href;let sp=null;
+function session(){if(sp)return sp;sp=new Promise((res,rej)=>{const s=document.createElement('script');s.src=base+'ort.wasm.min.js';s.onerror=()=>rej(new Error('ort'));
+  s.onload=async()=>{try{const o=window.ort;o.env.wasm.wasmPaths=base;o.env.wasm.numThreads=1;try{o.env.wasm.proxy=true}catch(_){}
+      let se;try{se=await o.InferenceSession.create(base+'seg.onnx',{executionProviders:['wasm']})}catch(e){o.env.wasm.proxy=false;se=await o.InferenceSession.create(base+'seg.onnx',{executionProviders:['wasm']})}res(se)}catch(e){rej(e)}};document.head.appendChild(s)});sp.catch(()=>{sp=null});return sp}
+async function labels(img){const se=await session(),S=512,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,S,S);const d=x.getImageData(0,0,S,S).data,n=S*S,f=new Float32Array(3*n);
+  for(let i=0;i<n;i++){f[i]=(d[i*4]/255-.485)/.229;f[n+i]=(d[i*4+1]/255-.456)/.224;f[2*n+i]=(d[i*4+2]/255-.406)/.225}
+  const out=await se.run({[se.inputNames[0]]:new window.ort.Tensor('float32',f,[1,3,S,S])}),t=out[se.outputNames[0]],C=t.dims[1],h=t.dims[2],w=t.dims[3],v=t.data,m=h*w,lab=new Uint8Array(m);
+  for(let i=0;i<m;i++){let b=0,bv=v[i];for(let k=1;k<C;k++){const q=v[k*m+i];if(q>bv){bv=q;b=k}}lab[i]=b}return{lab,w,h}}
+function line({lab,w,h}){const px=[],py=[],dr=[],hs=[];
+  for(let x=0;x<w;x++){let yb=-1;for(let y=h-1;y>=3;y--){if(STRUCT.has(lab[y*w+x])&&STRUCT.has(lab[(y-1)*w+x])&&STRUCT.has(lab[(y-2)*w+x])&&STRUCT.has(lab[(y-3)*w+x])){yb=y;break}}
+    if(yb<0||yb>=h-2)continue;let g=0;for(let y=yb+1;y<Math.min(h,yb+5);y++)if(GROUND.has(lab[y*w+x]))g++;if(!g)continue;let d=0;for(let y=yb;y>Math.max(0,yb-14);y--)if(DOOR.has(lab[y*w+x]))d++;px.push(x);py.push(yb+1);dr.push(d>=4?1:0);hs.push(HOUSE.has(lab[yb*w+x])||HOUSE.has(lab[(yb-2)*w+x])?1:0)}
+  /* בית מסומן אצל המודל כ"בניין" וגדר או חומה כ"קיר". אם יש בתמונה בית, הקו נקבע רק לפי הבית, כדי שהפרגולה לא תימשך אל הגדר */
+  {let c=0;for(const v of hs)c+=v;if(c>=w*.12){let k=0;for(let i=0;i<px.length;i++)if(hs[i]){px[k]=px[i];py[k]=py[i];dr[k]=dr[i];k++}px.length=py.length=dr.length=k}}
+  const n=px.length;if(n<w*.12)return null;let seed=7,best=0,bm=0,bc=0;const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
+  for(let it=0;it<600;it++){const i=Math.floor(rnd()*n),j=Math.floor(rnd()*n);if(Math.abs(px[i]-px[j])<5)continue;const m=(py[j]-py[i])/(px[j]-px[i]);if(Math.abs(m)>.55)continue;const c=py[i]-m*px[i];let s=0;for(let k=0;k<n;k++)if(Math.abs(py[k]-(m*px[k]+c))<1.6)s+=1+dr[k]*.6;if(s>best){best=s;bm=m;bc=c}}
+  if(!best)return null;
+  /* ריבועים פחותים על הנקודות שעל הקו */
+  let sx=0,sy=0,sxx=0,sxy=0,k=0;for(let i=0;i<n;i++)if(Math.abs(py[i]-(bm*px[i]+bc))<1.6){sx+=px[i];sy+=py[i];sxx+=px[i]*px[i];sxy+=px[i]*py[i];k++}
+  const den=k*sxx-sx*sx;if(k>=3&&Math.abs(den)>1e-6){bm=(k*sxy-sx*sy)/den;bc=(sy-bm*sx)/k}
+  const on=[];for(let i=0;i<n;i++)if(Math.abs(py[i]-(bm*px[i]+bc))<1.8)on.push(i);if(on.length<w*.1)return null;
+  /* הרצף הארוך ביותר, עם חורים של עד 4 עמודות */
+  let s=on[0],p=on[0],bs=s,be=p;for(let q=1;q<on.length;q++){const i=on[q];if(px[i]-px[p]>4){if(px[p]-px[s]>px[be]-px[bs]){bs=s;be=p}s=i}p=i}if(px[p]-px[s]>px[be]-px[bs]){bs=s;be=p}
+  let x0=px[bs],x1=px[be]+1;
+  /* רהיטים או עציצים מסתירים חלק מהקו: אם רוב העמודות בין הקצוות כן על הקו, לוקחים את כל הקטע */
+  {const f=px[on[0]],l=px[on[on.length-1]]+1;if(l-f>x1-x0&&on.length>=(l-f)*.45){x0=f;x1=l}}
+  const len=(x1-x0)/w;if(len<.12)return null;
+  /* מרכז: מול דלת או חלון אם יש, אחרת אמצע הקטע */
+  let dc=0,dn=0;for(const i of on)if(px[i]>=x0&&px[i]<x1&&dr[i]){dc+=px[i];dn++}
+  return{x0:x0/w,x1:x1/w,m:bm*w/h,c:bc/h,len,door:dn>=3?(dc/dn+.5)/w:null,n:on.length}}
+function marks(L){const want=Math.min(L.len*.86,.46),half=want/2;let c=L.door!=null?L.door:(L.x0+L.x1)/2;c=Math.max(L.x0+half+.01*0,Math.min(L.x1-half,c));const y=x=>L.m*x+L.c;const ax=c-half,bx=c+half;return{ax,ay:y(ax),bx,by:y(bx),x0:L.x0,x1:L.x1,len:L.len}}
+let cur=null,curSrc='';
+function detect(){const src=im.currentSrc||im.src;if(cur&&curSrc===src)return cur;curSrc=src;const t0=performance.now();
+  cur=(async()=>{if(!im.naturalWidth)return null;const L=line(await labels(im));window.__segRaw=L?Object.assign({ms:Math.round(performance.now()-t0)},L):'none';if(!L)return null;const r=marks(L);if(!(r.ay>.08&&r.by>.08&&r.ay<.97&&r.by<.97))return null;return r})();cur.catch(e=>{window.__segRaw='err '+(e&&e.message||e);cur=null});return cur}
+window.__pvDetect=()=>detect().catch(()=>null);
+/* מתחילים לזהות ברגע שהתמונה נטענת, עוד לפני שסוגרים את ההסבר, כדי שלא יחכו */
+im.addEventListener('load',()=>{if(im.naturalWidth>60)setTimeout(()=>{detect().catch(()=>{})},30)});
+/* מורידים את המודל מראש כשפותחים את הכלי, כדי שהזיהוי יתחיל מיד כשיש תמונה */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-yard]'))setTimeout(()=>{session().catch(()=>{})},300)},true);
+/* אחרי זיהוי: גודל אמיתי, ואם הפרגולה יוצאת רחבה מהקיר שנמצא, מקטינים את הרוחב בחצי מטר עד שהיא נכנסת */
+window.__fitAuto=r=>{window.__fitM&&window.__fitM(true);const s=document.getElementById('pvW');if(!s||!hooks.pget)return;for(let i=0;i<8;i++){const g=hooks.pget(),lo=Math.min(g.ax,g.bx),hi=Math.max(g.ax,g.bx);if(hi-lo<=r.len*1.04||+s.value<=+s.min)break;s.value=+s.value-(+s.step||.5);s.dispatchEvent(new Event('input',{bubbles:true}))}
+  /* גם ברוחב הקטן ביותר היא רחבה מהקיר: סימן שקו האופק שנמצא שגוי. מוותרים עליו ומניחים את הפרגולה על הקטע שזוהה */
+  {const g=hooks.pget();if(Math.abs(g.bx-g.ax)>r.len*1.12){if(window.__hzRaw&&window.__hzRaw!=="none")window.__hzRaw.conf=0;window.__hz=null;hooks.phHz&&hooks.phHz(null);hooks.phHandle('a',r.ax,r.ay);hooks.phHandle('b',r.bx,r.by);hooks.phSync&&hooks.phSync();return}}
+  /* ומחזירים פנימה אם יצאה מקצה הקיר */
+  const g=hooks.pget(),lo=Math.min(g.ax,g.bx),hi=Math.max(g.ax,g.bx);let dx=0;if(lo<r.x0)dx=r.x0-lo;else if(hi>r.x1)dx=r.x1-hi;if(dx&&hi-lo<=r.len*1.04){const sl=(g.by-g.ay)/((g.bx-g.ax)||1e-6);hooks.phHandle('a',g.ax+dx,g.ay+dx*sl);hooks.phHandle('b',g.bx+dx,g.by+dx*sl);hooks.phSync&&hooks.phSync()}}})();
 </script>
 
 <style>
@@ -3113,6 +3167,14 @@ html:has(#intro),html:has(#intro) body,html.introOn,html.introOn body{overflow:h
 
 /* r30: טלפונים נמוכים (עד 680 גובה): תנאי תשלום ושאלות נפוצות נכנסים במסך אחד */
 @media (max-height:680px) and (max-width:899px){#price{padding-top:30px!important;padding-bottom:30px!important}#faq{padding-top:32px!important}}
+
+/* r31: זיהוי אוטומטי בכלי התמונה: עיגול מסתובב בזמן שמחפשים, ופס אור עדין שעובר על התמונה */
+.pvGuide i.gs{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.28);border-top-color:var(--gold,#d8b877);animation:pvSpin .8s linear infinite;flex:none;background:none!important;-webkit-mask:none!important;mask:none!important}
+@keyframes pvSpin{to{transform:rotate(360deg)}}
+.pv.seeking #pvStage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(180deg,transparent 0,rgba(216,184,119,.0) 42%,rgba(216,184,119,.34) 50%,rgba(216,184,119,0) 58%,transparent 100%);background-size:100% 220%;animation:pvScan 1.5s ease-in-out infinite alternate}
+@keyframes pvScan{from{background-position:0 100%}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pv.seeking #pvStage::after{animation:none;opacity:0}}
+.pvGuide i.gs::before,.pvGuide i.gs::after{display:none!important}
 </style>
 </body>
 </html>
