@@ -310,7 +310,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();e
       
       <h2 class="rv split">לראות אותה<br>אצלכם בחצר</h2>
       <p class="sub rv">מצלמים את החצר בטלפון, ומוסיפים לתמונה פרגולה במידות שאתם בוחרים.</p>
-      <ol class="yardS rv" id="yardS"><li>מצלמים את הקיר ואת הרצפה</li><li>מסמנים איפה הפרגולה מתחילה</li><li>בוחרים סוג, צבע ומידות</li></ol>
+      <ol class="yardS rv" id="yardS"><li>מצלמים את הקיר ואת הרצפה</li><li>הפרגולה מתמקמת לבד ליד הקיר</li><li>בוחרים סוג, צבע ומידות</li></ol>
       <div class="yardB rv"><button class="btn" type="button" data-yard>לצלם את החצר<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><small>התמונה לא נשלחת לשום מקום.</small></div>
     </div>
   </div>
@@ -2544,7 +2544,7 @@ let at='',tm=0,A=null;const dot=document.createElement('i');dot.className='pvTap
 function say(k,n){at=k;if(!G)return;clearTimeout(tm);if(!k){G.classList.remove('on');return}G.classList.remove('on');setTimeout(()=>{G.innerHTML='<span>'+T[k]+'</span><b>'+(n||'')+'</b>';G.classList.add('on')},160);if(k==='done')tm=setTimeout(()=>say(''),5200)}
 function step(k){if(at==='adj'&&(k==='move'||k==='size'||k==='pts')){clearTimeout(tm);tm=setTimeout(()=>say('done'),900)}}
 function tapStart(){autoId++;A=null;dot.classList.remove('on');pv.classList.add('tapping');hooks.pset&&hooks.pset({show:false});say('tapA','1 מתוך 2')}
-function tapEnd(ax,ay,bx,by){pv.classList.remove('tapping');dot.classList.remove('on');hooks.phHandle('a',ax,ay);hooks.phHandle('b',bx,by);hooks.pset&&hooks.pset({show:true});pv.classList.add('used');setTimeout(()=>{window.__fitW&&window.__fitW();say('adj')},90)}
+function tapEnd(ax,ay,bx,by){pv.classList.remove('tapping');dot.classList.remove('on');hooks.phHandle('a',ax,ay);hooks.phHandle('b',bx,by);hooks.pset&&hooks.pset({show:true});pv.classList.add('used');setTimeout(()=>{window.__hz=null;window.__fitW&&window.__fitW();say('adj')},90)}
 window.__pvTap=tapStart;
 /* קודם מנסים לזהות לבד איפה הקיר פוגש את הרצפה. רק אם הזיהוי לא מצליח או לוקח יותר מדי זמן, מבקשים שתי הקשות */
 T.auto='<i class="gs"></i>מזהים את הקיר והרצפה בתמונה';T.autoOk='<i class="gv"></i>מצאנו לבד איפה הקיר פוגש את הרצפה. לא מדויק? גוררים, או לוחצים על ״לסמן מחדש״';
@@ -2562,6 +2562,8 @@ st.addEventListener('click',e=>{if(pv.classList.contains('tapping')){e.preventDe
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{const had=P.delete(e.pointerId);if(pv.classList.contains('on')&&!pv.classList.contains('tapping')&&(had||mode==='w'))setTimeout(()=>{if(mode==='w')window.__fitW&&window.__fitW();else window.__fitM&&window.__fitM()},50)},true);
 for(const h of pv.querySelectorAll('.pvH'))h.addEventListener('pointerup',()=>{mode='w';step('pts')});
 const co=$('pvCoach');let was=false;new MutationObserver(()=>{const on=pv.classList.contains('on')&&pv.classList.contains('rdy')&&!(co&&co.classList.contains('on'));if(on&&!was)start();if(!pv.classList.contains('on')){if(at)say('');P.clear();if(pv.classList.contains('tapping'))pv.classList.remove('tapping')}if(!pv.classList.contains('rdy'))was=false;else was=on}).observe(pv,{attributes:true,attributeFilter:['class']});
+/* אין צורך בהסבר לפני שמתחילים: הפרגולה מתמקמת לבד, וההנחיה הקצרה למעלה מספיקה */
+co&&new MutationObserver(()=>{if(co.classList.contains('on')){const x=$('pvCoachX');x&&setTimeout(()=>x.click(),0)}}).observe(co,{attributes:true,attributeFilter:['class']});
 co&&new MutationObserver(()=>{if(!co.classList.contains('on')&&pv.classList.contains('on')&&pv.classList.contains('rdy')&&!was){was=true;start()}}).observe(co,{attributes:true,attributeFilter:['class']});
 $('pvTabs')&&$('pvTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!=='fit'&&!pv.classList.contains('tapping'))say('')});
 const rs=$('pvReset');rs&&rs.addEventListener('click',()=>setTimeout(tapStart,60));
@@ -2578,17 +2580,20 @@ function prep(img){const S=360,k=S/Math.max(img.naturalWidth,img.naturalHeight),
   const srt=Float32Array.from(M).sort(),thr=srt[Math.floor(srt.length*.88)];
   const xs=[],ys=[],dx=[],dy=[],w=[];let tot=0;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X,m=M[i];if(!(m>thr))continue;const ex=-GY[i]/m,ey=GX[i]/m;if(Math.abs(ex)<=.34)continue;xs.push(X);ys.push(y);dx.push(ex);dy.push(ey);w.push(m);tot+=m}
   if(xs.length<150||!tot)return null;if(xs.length>4500){const q=xs.length/4500,pick=(A)=>{const o=[];for(let i=0;i<4500;i++)o.push(A[Math.floor(i*q)]);return o};const X2=pick(xs),Y2=pick(ys),DX=pick(dx),DY=pick(dy),W2=pick(w);xs.length=0;ys.length=0;dx.length=0;dy.length=0;w.length=0;tot=0;for(let i=0;i<4500;i++){xs.push(X2[i]);ys.push(Y2[i]);dx.push(DX[i]);dy.push(DY[i]);w.push(W2[i]);tot+=W2[i]}}return{W,H,xs:Float32Array.from(xs),ys:Float32Array.from(ys),dx:Float32Array.from(dx),dy:Float32Array.from(dy),w:Float32Array.from(w),tot}}
-function horizon(img,done){const id=++run,P=prep(img);if(!P)return done(null);const{W,H,xs,ys,dx,dy,w,tot}=P,n=xs.length,NR=62,NX=141,sc=new Float32Array(NX),minN=.12*W;let best=-1,bh=.46,r=0;
+function horizon(img,done){const id=++run,P=prep(img);if(!P)return done(null);const{W,H,xs,ys,dx,dy,w,tot}=P,n=xs.length,NR=62,NX=141,sc=new Float32Array(NX),minN=.12*W,rows=[];let best=-1,bh=.46,r=0;
   (function step(){if(id!==run)return;const t0=performance.now();
     for(;r<NR&&performance.now()-t0<14;r++){const hy=(-.6+1.22*r/(NR-1))*H;
       for(let v=0;v<NX;v++){const vx=(-3+7*v/(NX-1))*W;let s=0;for(let i=0;i<n;i++){const ux=vx-xs[i],uy=hy-ys[i],l=Math.sqrt(ux*ux+uy*uy);if(l<=minN)continue;const cr=ux*dy[i]-uy*dx[i];if((cr<0?-cr:cr)<.035*(l+1e-6))s+=w[i]}sc[v]=s}
-      let i1=0;for(let v=1;v<NX;v++)if(sc[v]>sc[i1])i1=v;let s2=0;for(let v=0;v<NX;v++)if((v<i1-12||v>i1+12)&&sc[v]>s2)s2=sc[v];const t=sc[i1]+s2;if(t>best){best=t;bh=hy/H}}
-    if(r<NR)setTimeout(step,0);else done({hz:bh,conf:best/tot})})()}
+      let i1=0;for(let v=1;v<NX;v++)if(sc[v]>sc[i1])i1=v;let s2=0;for(let v=0;v<NX;v++)if((v<i1-12||v>i1+12)&&sc[v]>s2)s2=sc[v];const t=sc[i1]+s2;rows.push([hy/H,t/tot]);if(t>best){best=t;bh=hy/H}}
+    if(r<NR)setTimeout(step,0);else done({hz:bh,conf:best/tot,rows})})()}
 /* הרוחב במטרים לפי מה שסומן: מניחים שצילמו מגובה החזה, ומזה ומקו האופק יוצא המרחק האמיתי בין שתי הנקודות */
 let busy=0;const mk=k=>{const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;hooks.phHandle('a',mx+(p.ax-mx)*k,my+(p.ay-my)*k);hooks.phHandle('b',mx+(p.bx-mx)*k,my+(p.by-my)*k);hooks.phSync&&hooks.phSync()};
 /* הנקודות מתכווננות כך שהפרגולה תהיה בגודל האמיתי שלה ביחס לחצר */
 /* קו האופק חייב להיות מעל שתי הנקודות שעל הרצפה. אם מה שנמצא בתמונה סותר את הסימון, מאמינים לסימון */
-function chk(){const r=window.__hzRaw;if(!r||r==="none"||!(r.conf>=.14)||!hooks.pget||!hooks.phHz)return;const p=hooks.pget(),lim=Math.min(p.ay,p.by)-.06,ok=r.hz<lim;if(ok&&!window.__hz){window.__hz=r;hooks.phHz(Math.max(-1.5,Math.min(.72,r.hz)))}else if(!ok&&window.__hz){window.__hz=null;hooks.phHz(null)}}
+/* מכל הגבהים שנבדקו בוחרים את הטוב ביותר שנמצא מעל שתי הנקודות. כך גם כשהניחוש הראשון סותר את הסימון, יש ברוב המקרים קו אופק שמתאים לו */
+function chk(){const r=window.__hzRaw;if(!r||r==="none"||!r.rows||r.dead||!hooks.pget||!hooks.phHz)return;const p=hooks.pget(),lim=Math.min(p.ay,p.by)-.06;/* קו אופק שכבר נבחר נשאר כל עוד הוא מעל הנקודות, כדי שהגודל לא יקפוץ כשמזיזים */if(window.__hz&&window.__hz.hz<lim)return;let bh=null,bs=0;/* העדפה קלה לקו אופק שנותן מרחק צילום סביר (כמה מטרים מהקיר), כדי שהפרגולה לא תצא קטנה מדי או ענקית */
+  const ml=(p.ay+p.by)/2;let bw=0;for(const q of r.rows)if(q[0]<lim&&q[0]>-.45){const d=ml-q[0],w=q[1]*(.55+.45*Math.exp(-Math.pow((d-.17)/.1,2)));if(w>bw){bw=w;bs=q[1];bh=q[0]}}
+  const ok=bh!=null&&bs>=.12;if(ok){if(!window.__hz||Math.abs(window.__hz.hz-bh)>.004){window.__hz={hz:bh,conf:bs};hooks.phHz(Math.max(-1.5,Math.min(.72,bh)))}}else if(window.__hz){window.__hz=null;hooks.phHz(null)}}
 function fitM(force){chk();if(!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();if(force!==true){const g0=hooks.pget(),k0=g0.h/CAMH;if(!(k0>.6&&k0<1.7))return}for(let i=0;i<4;i++){const g=hooks.pget();if(!(g.h>0))return;const k=g.h/CAMH;if(Math.abs(k-1)<.015)break;mk(Math.max(.5,Math.min(2,k)))}}
 function fitW(){chk();if(busy||!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();const g=hooks.pget(),s=document.getElementById('pvW');if(!s||!(g.h>0))return;const cur=+s.value,real=cur*CAMH/g.h;if(real<+s.min*.7||real>+s.max*1.5)return;const v=Math.max(+s.min,Math.min(+s.max,Math.round(real*2)/2));
   if(Math.abs(v-cur)>=.5){busy=1;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));busy=0}fitM()}
@@ -2598,7 +2603,8 @@ im.addEventListener('load',()=>{window.__hz=null;hooks.phHz&&hooks.phHz(null);se
 
 /* כשמזיזים את מחוון הרוחב, שתי הנקודות מתרחקות או מתקרבות בהתאם, כך שהפרגולה גדלה גם בתמונה */
 const sw=document.getElementById('pvW');let last=sw?+sw.value:4;sw&&sw.addEventListener('pointerdown',()=>{last=+sw.value});
-sw&&sw.addEventListener('input',()=>{const v=+sw.value;if(busy||!window.__hz||!hooks.pget){last=v;return}const k=v/last;last=v;if(!(k>0)||Math.abs(k-1)<.01)return;const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;hooks.phHandle('a',mx+(p.ax-mx)*k,my+(p.ay-my)*k);hooks.phHandle('b',mx+(p.bx-mx)*k,my+(p.by-my)*k);fitM()});
+/* שינוי רוחב: הנקודות מתעדכנות כך שהפרגולה תישאר בגודל האמיתי שלה ביחס לחצר */
+sw&&sw.addEventListener('input',()=>{if(busy||!window.__hz||!hooks.pget)return;hooks.phSync&&hooks.phSync();fitM(true)});
 })();
 ;(()=>{/* זיהוי אוטומטי של המקום לפרגולה: מודל קטן שרץ בטלפון עצמו מסמן בתמונה מה קיר ומה רצפה (ריצוף, דשא, אדמה).
    מהגבול ביניהם יוצא הקו שעליו הפרגולה נשענת. התמונה לא נשלחת לשום מקום. אם משהו נכשל, חוזרים לשתי הקשות */
@@ -2643,9 +2649,9 @@ im.addEventListener('load',()=>{if(im.naturalWidth>60)setTimeout(()=>{detect().c
 /* מורידים את המודל מראש כשפותחים את הכלי, כדי שהזיהוי יתחיל מיד כשיש תמונה */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-yard]'))setTimeout(()=>{session().catch(()=>{})},300)},true);
 /* אחרי זיהוי: גודל אמיתי, ואם הפרגולה יוצאת רחבה מהקיר שנמצא, מקטינים את הרוחב בחצי מטר עד שהיא נכנסת */
-window.__fitAuto=r=>{window.__fitM&&window.__fitM(true);const s=document.getElementById('pvW');if(!s||!hooks.pget)return;for(let i=0;i<8;i++){const g=hooks.pget(),lo=Math.min(g.ax,g.bx),hi=Math.max(g.ax,g.bx);if(hi-lo<=r.len*1.04||+s.value<=+s.min)break;s.value=+s.value-(+s.step||.5);s.dispatchEvent(new Event('input',{bubbles:true}))}
+window.__fitAuto=r=>{window.__hz=null;window.__fitM&&window.__fitM(true);const s=document.getElementById('pvW');if(!s||!hooks.pget)return;for(let i=0;i<8;i++){const g=hooks.pget(),lo=Math.min(g.ax,g.bx),hi=Math.max(g.ax,g.bx);if(hi-lo<=r.len*1.04||+s.value<=+s.min)break;s.value=+s.value-(+s.step||.5);s.dispatchEvent(new Event('input',{bubbles:true}))}
   /* גם ברוחב הקטן ביותר היא רחבה מהקיר: סימן שקו האופק שנמצא שגוי. מוותרים עליו ומניחים את הפרגולה על הקטע שזוהה */
-  {const g=hooks.pget();if(Math.abs(g.bx-g.ax)>r.len*1.12){if(window.__hzRaw&&window.__hzRaw!=="none")window.__hzRaw.conf=0;window.__hz=null;hooks.phHz&&hooks.phHz(null);hooks.phHandle('a',r.ax,r.ay);hooks.phHandle('b',r.bx,r.by);hooks.phSync&&hooks.phSync();return}}
+  {const g=hooks.pget();if(Math.abs(g.bx-g.ax)>r.len*1.12){if(window.__hzRaw&&window.__hzRaw!=="none")window.__hzRaw.dead=1;window.__hz=null;hooks.phHz&&hooks.phHz(null);hooks.phHandle('a',r.ax,r.ay);hooks.phHandle('b',r.bx,r.by);hooks.phSync&&hooks.phSync();return}}
   /* ומחזירים פנימה אם יצאה מקצה הקיר */
   const g=hooks.pget(),lo=Math.min(g.ax,g.bx),hi=Math.max(g.ax,g.bx);let dx=0;if(lo<r.x0)dx=r.x0-lo;else if(hi>r.x1)dx=r.x1-hi;if(dx&&hi-lo<=r.len*1.04){const sl=(g.by-g.ay)/((g.bx-g.ax)||1e-6);hooks.phHandle('a',g.ax+dx,g.ay+dx*sl);hooks.phHandle('b',g.bx+dx,g.by+dx*sl);hooks.phSync&&hooks.phSync()}}})();
 </script>
