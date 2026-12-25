@@ -444,8 +444,8 @@ hb.addEventListener('click',()=>{const r=sec.getBoundingClientRect(),t=r.height-
 function draw(p){setCam(ph(p,...Q.fly));if(ready){gl.viewport(0,0,cg.width,cg.height);gl.uniform2f(un.R,cg.width,cg.height);gl.uniform2f(un.O,OX,OY);gl.uniform1f(un.sc,S);gl.uniform1f(un.D,GD);gl.uniform1f(un.cl,ss(ph(p,...Q.clear)));gl.uniform1f(un.tf,ph(p,...Q.frame));gl.uniform1f(un.ts,ph(p,...Q.slats));gl.uniform1f(un.tr,ph(p,...Q.furn));gl.uniform1f(un.tn,ph(p,...Q.night));gl.drawArrays(gl.TRIANGLES,0,3)}
   hint(p);lines(p);let k=0;while(k<5&&p>=CAP[k+1])k++;if(k!==lastCap){lastCap=k;caps.forEach((c,i)=>{c.className=i===k?'on':i<k?'past':'';c.setAttribute('aria-hidden',i!==k)})}pips.forEach((e,i)=>e.style.setProperty('--k',ph(p,CAP[i],CAP[i+1]).toFixed(3)))}
 function size(){const r=box.getBoundingClientRect();if(!r.width)return;W=box.clientWidth;H=box.clientHeight;DPR=Math.min(devicePixelRatio||1,W>600?1.5:2);GD=Math.min(DPR,GQ);cl.width=Math.round(W*DPR);cl.height=Math.round(H*DPR);cg.width=Math.round(W*GD);cg.height=Math.round(H*GD);S=Math.max(W/IW,H/IH);OX=(W-IW*S)/2;OY=(H-IH*S)*.86;draw(cur)}
-const read=()=>{const r=sec.getBoundingClientRect(),t=r.height-innerHeight;goal=still?1:c01((-r.top+innerHeight*.42)/(t+innerHeight*.36))};
-let tl=0,tn=0,ts=0;function tick(n){raf=0;if(!vis)return;const dd=n-tl;tl=n;if(dd<120){tn++;ts+=dd;if(tn>24){if(ts/tn>22&&GQ>1){GQ=Math.max(1,GQ-.25);size()}tn=ts=0}}cur+=(goal-cur)*.16;if(Math.abs(goal-cur)<.0006)cur=goal;draw(cur);if(cur!==goal)raf=requestAnimationFrame(tick)}
+const read=()=>{const r=sec.getBoundingClientRect(),t=r.height-innerHeight;goal=still?1:Math.max(r.top<innerHeight*.82&&r.bottom>innerHeight*.5?.13:0,c01((-r.top+innerHeight*.42)/(t+innerHeight*.36)))};
+let tl=0,tn=0,ts=0;function tick(n){raf=0;if(!vis)return;const dd=n-tl;tl=n;if(dd<120){tn++;ts+=dd;if(tn>24){if(ts/tn>22&&GQ>1){GQ=Math.max(1,GQ-.25);size()}tn=ts=0}}cur+=(goal-cur)*(goal<=.131&&cur<goal?.045:.16);if(Math.abs(goal-cur)<.0006)cur=goal;draw(cur);if(cur!==goal)raf=requestAnimationFrame(tick)}
 const wake=()=>{read();if(!raf&&vis&&goal!==cur)raf=requestAnimationFrame(tick)};
 addEventListener('scroll',wake,{passive:true});new ResizeObserver(size).observe(box);document.fonts&&document.fonts.ready.then(()=>draw(cur));
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){read();if(Math.abs(goal-cur)>.5)cur=goal;draw(cur);wake()}}).observe(sec);
@@ -827,7 +827,7 @@ body.dk-off #dock{opacity:0!important;pointer-events:none!important;transition:o
     <a href="#work" style="--i:1"><span><b>העבודות שלנו</b><small>תמונות והמלצות</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7M7 16V7h9"/></svg></i></a>
     <a href="#studio" style="--i:2"><span><b>תכנון פרגולה</b><small>דגם בתלת־ממד</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7M7 16V7h9"/></svg></i></a>
     <a href="#yard" style="--i:3"><span><b>לראות אצלכם בחצר</b><small>על תמונה שלכם</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7M7 16V7h9"/></svg></i></a>
-    <a href="#price" style="--i:4"><span><b>תשלום ואחריות</b><small>10% בהזמנה, 60% בסיום</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></a>
+    <a href="#price" style="--i:4"><span><b>תשלום ואחריות</b><small>10% בהזמנה, 60% בסיום</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7M7 16V7h9"/></svg></i></a>
     <a href="#faq" style="--i:5"><span><b>שאלות נפוצות</b><small>היתר, גשם, זמנים</small></span><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7M7 16V7h9"/></svg></i></a>
   </div>
   <div class="nvfoot"><button class="btn btn--white" type="button" data-lead>לתיאום מדידה</button><p>כפר סבא והשרון<br>ראשון עד חמישי, 8:00 עד 18:00</p></div>
@@ -996,7 +996,7 @@ const track=$('track'),cards=[...track.children],dots=[...$('dots').children];le
 function setCur(i){if(i===cur)return;cur=i;dots.forEach((d,k)=>d.classList.toggle('on',k===i));cards.forEach((c,k)=>c.classList.toggle('act',k===i));const r=$('rev');r.classList.add('sw');setTimeout(()=>{$('revWho').textContent=REV[i][0];$('revText').textContent=REV[i][1];r.classList.remove('sw')},still?0:220)}
 function nearest(){const c=track.getBoundingClientRect(),m=c.left+c.width/2;let b=0,bd=1e9;cards.forEach((k,i)=>{const r=k.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-m);if(d<bd){bd=d;b=i}});return b}
 let st=0;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>setCur(nearest()),70)},{passive:true});
-const go=d=>{const i=Math.max(0,Math.min(cards.length-1,nearest()+d));const c=track.getBoundingClientRect(),k=cards[i].getBoundingClientRect();track.scrollBy({left:k.left+k.width/2-c.left-c.width/2,behavior:still?'auto':'smooth'})};
+const go=d=>{const i=(nearest()+d+cards.length)%cards.length;const c=track.getBoundingClientRect(),k=cards[i].getBoundingClientRect();track.scrollBy({left:k.left+k.width/2-c.left-c.width/2,behavior:still?'auto':'smooth'})};
 $('next').addEventListener('click',()=>go(1));$('prev').addEventListener('click',()=>go(-1));
 track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
 setCur(0);
@@ -1257,7 +1257,9 @@ const to=(k,slow)=>{goal=k;const d=Math.abs(k-K);if(d<.5){say(at(k));return}an={
 let got=false;const load=()=>{if(got)return;got=true;(async()=>{for(let p=0;p<4;p++){for(let t=0;t<3;t++){try{const x=await fetch('pay'+p+'.json');if(!x.ok)throw 0;const d=await x.json();await Promise.all(Object.keys(d.f).map(k=>new Promise(y=>{const m=new Image();m.onload=()=>{const go=()=>{im[+k]=m;y()};m.decode?m.decode().then(go,go):go()};m.onerror=y;m.src='data:image/webp;base64,'+d.f[k]})));break}catch(_){await new Promise(y=>setTimeout(y,700))}}ready=p+1;shown='';draw()}})()};
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'300% 0px'}).observe(box);
 const stop=()=>{tms.forEach(clearTimeout);tms=[]};let played=false;
-new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis||played||own)return;played=true;if(still){K=goal=END;ui();draw();say(2);return}to(ST[0],1);tms=[setTimeout(()=>{if(!own)to(ST[1],1)},2900),setTimeout(()=>{if(!own)to(ST[2],1)},6300)]},{threshold:.4}).observe(box);
+/* ההדגמה מתחילה רק כשהחלק באמת מול העיניים: רוב התיבה במסך ונשארים עליה רגע. אם עברו הלאה לפני שנגמרה, היא חוזרת להתחלה ותתנגן מחדש */
+let dw=0,done=false;const play=()=>{if(played||own||!vis)return;played=true;if(still){K=goal=END;ui();draw();say(2);done=true;return}to(ST[0],1);tms=[setTimeout(()=>{if(!own)to(ST[1],1)},2900),setTimeout(()=>{if(!own){to(ST[2],1);done=true}},6300)]};
+new IntersectionObserver(es=>{const e=es[es.length-1];vis=e.isIntersecting;const full=e.intersectionRatio>=.7;clearTimeout(dw);if(own)return;if(full&&!played)dw=setTimeout(play,450);else if(!vis&&played&&!done){stop();played=false;an=null;K=goal=0;ui();draw()}},{threshold:[0,.7]}).observe(box);
 bs.forEach((b,i)=>b.addEventListener('click',()=>{own='tap';stop();load();to(ST[i])}));
 inp.addEventListener('input',()=>{own='drag';stop();drag(INV(+inp.value/10))});
 /* המסלול: נוגעים בכל מקום עליו והכדור מגיע לאצבע. על התמונה: גוררים הצידה */
@@ -1632,7 +1634,7 @@ hooks.photo=(on,tv)=>{asmEnd();const wasOn=PH.on;PH.on=on;world.visible=!on;catc
   kick(60)};
 hooks.pset=o=>{if('sun'in o)PH.sun=o.sun;if('furn'in o&&A.dining)A.dining.visible=o.furn;if('show'in o)pivot.visible=o.show;
   if(o.light){const k=o.light;scene.environmentIntensity=.75*k.amb;sun.intensity=3.6*k.sun;catcher.material.opacity=k.sh;sun.color.copy(SUNC).lerp(new THREE.Color(k.tint[0],k.tint[1],k.tint[2]),.3)}kick(60)};
-hooks.phSync=()=>{if(PH.on)phPlace(0)};hooks.phHz=v=>{PH.hzI=v;if(PH.on&&v!=null){PH.auto=false;PH.hz=v;PH.gridT=performance.now()+1600;kick(120)}};hooks.phHandle=(k,sx,sy)=>{if(k==='n'){}else if(k==='a'){PH.ax=sx;PH.ay=sy}else if(k==='b'){PH.bx=sx;PH.by=sy}else{PH.auto=false;phFront(sy)}if(PH.auto&&k!=='n')phAuto();PH.gridT=performance.now()+1600;kick(120)};
+hooks.phSync=()=>{if(PH.on)phPlace(0)};hooks.phHz=v=>{PH.hzI=v;if(PH.on&&v==null&&!PH.auto){PH.auto=true;phAuto();kick(120)}if(PH.on&&v!=null){PH.auto=false;PH.hz=v;PH.gridT=performance.now()+1600;kick(120)}};hooks.phHandle=(k,sx,sy)=>{if(k==='n'){}else if(k==='a'){PH.ax=sx;PH.ay=sy}else if(k==='b'){PH.bx=sx;PH.by=sy}else{PH.auto=false;phFront(sy)}if(PH.auto&&k!=='n')phAuto();PH.gridT=performance.now()+1600;kick(120)};
 hooks.pget=()=>({ax:PH.ax,ay:PH.ay,bx:PH.bx,by:PH.by,fx:PH.fx,fy:PH.fy,hz:PH.hz,h:PH.h,rot,P:PH.P.toArray()});
 /* לבדיקה: איפה על המסך יוצאת נקודה של הפרגולה (במידות שלה: לרוחב, לגובה, ליציאה מהקיר) */
 hooks.pproj=(lx,ly,lz)=>{const zc=WZ+(C.mount===2?.5:.03);pivot.updateMatrixWorld(true);const v=new THREE.Vector3(lx,Y0+ly,zc+lz).applyMatrix4(pivot.matrixWorld).project(cam);return[(v.x+1)/2,(1-v.y)/2]};
@@ -2530,7 +2532,10 @@ const st=$('pvStage'),G=$('pvGuide'),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function scale(k){if(!hooks.pget||!hooks.phHandle)return;const p=hooks.pget(),W=st.clientWidth||1,H=st.clientHeight||1,mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;let vx=(p.bx-p.ax)/2,vy=(p.by-p.ay)/2;const len=Math.hypot(vx*W,vy*H)*2/W,t=cl(len*k,.14,1.5)/len;vx*=t;vy*=t;hooks.phHandle('a',mx-vx,my-vy);hooks.phHandle('b',mx+vx,my+vy);pv.classList.add('used');step('size')}
 function nudge(dx,dy){const p=hooks.pget();hooks.phHandle('a',p.ax+dx,p.ay+dy);hooks.phHandle('b',p.bx+dx,p.by+dy);pv.classList.add('used');step('move')}
 let rep=0;const hold=(b,fn)=>{if(!b)return;const up=()=>{clearInterval(rep);rep=0};b.addEventListener('pointerdown',e=>{e.preventDefault();fn();clearInterval(rep);let n=0;rep=setInterval(()=>{if(++n>3)fn()},70)});for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,up);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
-hold($('pvZp'),()=>scale(1.035));hold($('pvZm'),()=>scale(1/1.035));
+/* כשיודעים את קנה המידה, פלוס ומינוס משנים את הרוחב בחצי מטר והפרגולה גדלה בתמונה בהתאם. בלי קנה מידה הם פשוט מגדילים ומקטינים */
+let zt=0;const zoom=d=>{const s=$('pvW');if(window.__hz&&s){const n=performance.now();if(n-zt<240)return;zt=n;const v=cl(+s.value+d*+(s.step||.5),+s.min,+s.max);if(v!==+s.value){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));pv.classList.add('used');step('size')}}else scale(d>0?1.05:1/1.05)};
+hold($('pvZp'),()=>zoom(1));hold($('pvZm'),()=>zoom(-1));
+for(const i of['pvNu','pvNd','pvNl','pvNr'])$(i)&&$(i).addEventListener('pointerup',()=>setTimeout(()=>window.__fitM&&window.__fitM(),60));
 hold($('pvNu'),()=>nudge(0,-.008));hold($('pvNd'),()=>nudge(0,.008));hold($('pvNl'),()=>nudge(-.008,0));hold($('pvNr'),()=>nudge(.008,0));
 /* מתחילים בשתי הקשות: איפה הפרגולה מתחילה ואיפה היא נגמרת על קו הקיר והרצפה. מזה יוצאים המקום, הזווית והרוחב */
 const M=matchMedia('(hover:hover) and (pointer:fine)').matches;st.addEventListener('wheel',e=>{if(pv.classList.contains('tapping'))return;e.preventDefault();scale(e.deltaY<0?1.03:1/1.03);window.__fitW&&window.__fitW()},{passive:false});
@@ -2576,13 +2581,15 @@ function horizon(img,done){const id=++run,P=prep(img);if(!P)return done(null);co
 /* הרוחב במטרים לפי מה שסומן: מניחים שצילמו מגובה החזה, ומזה ומקו האופק יוצא המרחק האמיתי בין שתי הנקודות */
 let busy=0;const mk=k=>{const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;hooks.phHandle('a',mx+(p.ax-mx)*k,my+(p.ay-my)*k);hooks.phHandle('b',mx+(p.bx-mx)*k,my+(p.by-my)*k);hooks.phSync&&hooks.phSync()};
 /* הנקודות מתכווננות כך שהפרגולה תהיה בגודל האמיתי שלה ביחס לחצר */
-function fitM(){if(!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();{const g0=hooks.pget(),k0=g0.h/CAMH;if(!(k0>.6&&k0<1.7))return}for(let i=0;i<4;i++){const g=hooks.pget();if(!(g.h>0))return;const k=g.h/CAMH;if(Math.abs(k-1)<.015)break;mk(Math.max(.5,Math.min(2,k)))}}
-function fitW(){if(busy||!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();const g=hooks.pget(),s=document.getElementById('pvW');if(!s||!(g.h>0))return;const cur=+s.value,real=cur*CAMH/g.h;if(real<+s.min*.7||real>+s.max*1.5)return;const v=Math.max(+s.min,Math.min(+s.max,Math.round(real*2)/2));
+/* קו האופק חייב להיות מעל שתי הנקודות שעל הרצפה. אם מה שנמצא בתמונה סותר את הסימון, מאמינים לסימון */
+function chk(){const r=window.__hzRaw;if(!r||r==="none"||!(r.conf>=.14)||!hooks.pget||!hooks.phHz)return;const p=hooks.pget(),lim=Math.min(p.ay,p.by)-.06,ok=r.hz<lim;if(ok&&!window.__hz){window.__hz=r;hooks.phHz(Math.max(-1.5,Math.min(.72,r.hz)))}else if(!ok&&window.__hz){window.__hz=null;hooks.phHz(null)}}
+function fitM(){chk();if(!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();{const g0=hooks.pget(),k0=g0.h/CAMH;if(!(k0>.6&&k0<1.7))return}for(let i=0;i<4;i++){const g=hooks.pget();if(!(g.h>0))return;const k=g.h/CAMH;if(Math.abs(k-1)<.015)break;mk(Math.max(.5,Math.min(2,k)))}}
+function fitW(){chk();if(busy||!window.__hz||!hooks.pget||!pv.classList.contains('on')||pv.classList.contains('tapping'))return;hooks.phSync&&hooks.phSync();const g=hooks.pget(),s=document.getElementById('pvW');if(!s||!(g.h>0))return;const cur=+s.value,real=cur*CAMH/g.h;if(real<+s.min*.7||real>+s.max*1.5)return;const v=Math.max(+s.min,Math.min(+s.max,Math.round(real*2)/2));
   if(Math.abs(v-cur)>=.5){busy=1;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));busy=0}fitM()}
 window.__fitM=fitM;
 window.__fitW=fitW;
-im.addEventListener('load',()=>{window.__hz=null;hooks.phHz&&hooks.phHz(null);setTimeout(()=>horizon(im,r=>{window.__hzRaw=r||"none";if(r&&r.conf>=.14&&hooks.phHz){window.__hz=r;hooks.phHz(Math.max(-1.5,Math.min(.72,r.hz)));setTimeout(fitM,80)}else window.__hz=null}),80)});
-for(const id of['pvZp','pvZm'])document.getElementById(id)&&document.getElementById(id).addEventListener('pointerup',()=>setTimeout(fitW,60));
+im.addEventListener('load',()=>{window.__hz=null;hooks.phHz&&hooks.phHz(null);setTimeout(()=>horizon(im,r=>{window.__hzRaw=r||"none";if(r&&r.conf>=.14&&hooks.phHz){window.__hz=null;setTimeout(fitM,80)}else window.__hz=null}),80)});
+
 /* כשמזיזים את מחוון הרוחב, שתי הנקודות מתרחקות או מתקרבות בהתאם, כך שהפרגולה גדלה גם בתמונה */
 const sw=document.getElementById('pvW');let last=sw?+sw.value:4;sw&&sw.addEventListener('pointerdown',()=>{last=+sw.value});
 sw&&sw.addEventListener('input',()=>{const v=+sw.value;if(busy||!window.__hz||!hooks.pget){last=v;return}const k=v/last;last=v;if(!(k>0)||Math.abs(k-1)<.01)return;const p=hooks.pget(),mx=(p.ax+p.bx)/2,my=(p.ay+p.by)/2;hooks.phHandle('a',mx+(p.ax-mx)*k,my+(p.ay-my)*k);hooks.phHandle('b',mx+(p.bx-mx)*k,my+(p.by-my)*k);fitM()});
