@@ -15,17 +15,17 @@ void main(){
   float th2=dot(tg,normalize(normalize(vec3(-2.5,2.6,2.2)-p)+v2)); vS+=pow(max(0.,1.-th2*th2),38.)*.13;
   if(vA<.01) gl_Position=vec4(2.,2.,2.,1.);
 }`;
-const HF = `precision mediump float; varying float vS,vG,vA,vC; uniform float uO; void main(){ vec3 b=mix(vec3(.006,.0055,.005),vec3(.030,.025,.022),vG*vG)*(.45+.75*vC); vec3 c=b+vS*vec3(.62,.60,.58); gl_FragColor=vec4(pow(c,vec3(.4545)),vA*uO); }`;
+const HF = `precision mediump float; varying float vS,vG,vA,vC; uniform float uO; void main(){ vec3 b=mix(vec3(.006,.0055,.005),vec3(.046,.031,.020),vG*vG)*(.45+.75*vC); vec3 c=b+vS*vec3(.66,.58,.50); gl_FragColor=vec4(pow(c,vec3(.4545)),vA*uO); }`;
 const SKIN = `varying vec2 q; uniform vec2 uV; void main(){ q=position.xy*uV; gl_Position=projectionMatrix*modelViewMatrix*vec4(q,0.,1.); }`;
 const SF = `precision highp float; varying vec2 q; uniform vec2 uV; uniform float uP,uN,uO; float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);} void main(){
   float k=clamp(q.x/uV.x+.5,0.,.9999)*uN; float c=uN-1.-floor(k); float y=clamp(q.y/uV.y+.5,0.,1.); if(mod(c,2.)>.5) y=1.-y; float tooth=abs(fract(k*17.)-.5)*.028; float g=uP-(c+y*.84)+tooth; if(g>.0){ float f=1.-smoothstep(.0,.34,g); if(h(floor(q*150.))>f*.55||f<=0.) discard; gl_FragColor=vec4(vec3(.03),1.); return; }
-  float e=exp(g*60.); gl_FragColor=vec4(vec3(.012,.011,.011)+vec3(.55,.09,.05)*e*.5,uO); }`;
+  float e=exp(g*60.); gl_FragColor=vec4(vec3(.012,.011,.011)+vec3(.55,.30,.08)*e*.5,uO); }`;
 const rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77);
 function roundRect(w, h, r) { const s = new T.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; }
 function body(k, top = -.3, bot = -3.3) { const s = new T.Shape(), P = [[.50, top], [.52, -.62], [.43, -1.5], [.45, -2.5], [.38, -3.1]]; s.moveTo(-P[0][0] * k, P[0][1]); s.lineTo(P[0][0] * k, P[0][1]); s.bezierCurveTo(P[1][0] * k, -.62, .47 * k, -1.0, P[2][0] * k, -1.5); s.bezierCurveTo(.40 * k, -2.0, .47 * k, -2.3, P[3][0] * k, -2.6); s.quadraticCurveTo(.43 * k, bot, .16 * k, bot); s.lineTo(-.16 * k, bot); s.quadraticCurveTo(-.43 * k, bot, -P[3][0] * k, -2.6); s.bezierCurveTo(-.47 * k, -2.3, -.40 * k, -2.0, -P[2][0] * k, -1.5); s.bezierCurveTo(-.47 * k, -1.0, -P[1][0] * k, -.62, -P[0][0] * k, P[0][1]); return s; }
 function clipper() {
   const g = new T.Group(), M = (c, r, m = 1, e = 1) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m, envMapIntensity: e });
-  const chrome = M(0xf2f3f6, .13, 1, 1.35), gun = M(0x3b3c41, .26, 1, 1.5), dark = M(0x0c0c0e, .38, .7, 1), steel = M(0xcfd1d6, .22, 1, 1.25), red = new T.MeshBasicMaterial({ color: 0xff4a32 });
+  const chrome = M(0xf2f3f6, .13, 1, 1.35), gun = M(0x3b3c41, .26, 1, 1.5), dark = M(0x0c0c0e, .38, .7, 1), steel = M(0xcfd1d6, .22, 1, 1.25), red = new T.MeshBasicMaterial({ color: 0xffb04d });
   const ex = (s, d, b, m, z = 0) => { const q = new T.Mesh(new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b * .8, bevelOffset: -b * .8, bevelSegments: 5, curveSegments: 14 }), m); q.position.z = z; g.add(q); return q; };
   ex(body(1), .34, .16, gun, -.17); ex(body(.70, -.42, -3.12), .05, .05, chrome, .33); { const q = ex(roundRect(.5, 1.95, .1), .03, .025, dark, .42); q.position.y = -1.86; }
   for (const x of [-1, 1]) { const r = ex(roundRect(.03, 1.7, .012), .02, .012, chrome, .455); r.position.set(x * .2, -1.85, .455); }
@@ -49,12 +49,12 @@ export class Stage {
     this.env(); const N = this.N = small ? 9000 : 17000, G = n => { const b = new T.InstancedBufferGeometry(), S = 5, v = [], ix = []; for (let i = 0; i < S; i++) { v.push(-1, i / (S - 1), 0, 1, i / (S - 1), 0); if (i) { const k = i * 2; ix.push(k - 2, k - 1, k, k - 1, k + 1, k); } } b.setAttribute('position', new T.Float32BufferAttribute(v, 3)); b.setIndex(ix); const R = new Float32Array(n * 4), D = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const x = rnd() * 1.1 - .55, y = rnd() * 1.16 - .5; R.set([x, y, rnd(), rnd()], i * 4); D.set([-Math.PI / 2 + Math.sin(x * 7 + y * 3) * .35 + Math.sin(y * 9) * .2 + (rnd() - .5) * .55, .34 + rnd() * .3, .005 + rnd() * .0042], i * 3); } b.setAttribute('aR', new T.InstancedBufferAttribute(R, 4)); b.setAttribute('aD', new T.InstancedBufferAttribute(D, 3)); b.instanceCount = n; return b; };
     const mk = (fly, n) => { const m = new T.Mesh(G(n), new T.ShaderMaterial({ vertexShader: HAIR, fragmentShader: HF, uniforms: { ...this.U, uFly: { value: fly } }, transparent: true, side: T.DoubleSide, toneMapped: false })); m.frustumCulled = false; this.s.add(m); return m; };
     this.skin = new T.Mesh(new T.PlaneGeometry(1.4, 1.4), new T.ShaderMaterial({ vertexShader: SKIN, fragmentShader: SF, uniforms: this.U, transparent: true, toneMapped: false })); this.skin.frustumCulled = false; this.skin.renderOrder = -1; this.s.add(this.skin); this.hair = mk(0, N); this.fly = mk(1, small ? 1700 : 3200); this.fly.renderOrder = 3;
-    this.k = clipper(); this.k.traverse(o => o.renderOrder = 2); this.s.add(this.k); this.s.add(new T.AmbientLight(0xffffff, .25)); const d = new T.DirectionalLight(0xffffff, 1.6); d.position.set(-2, 3, 4); this.s.add(d); const e = new T.DirectionalLight(0xff5a3c, 1.1); e.position.set(3, -1, 1.5); this.s.add(e);
+    this.k = clipper(); this.k.traverse(o => o.renderOrder = 2); this.s.add(this.k); this.s.add(new T.AmbientLight(0xffffff, .25)); const d = new T.DirectionalLight(0xffffff, 1.6); d.position.set(-2, 3, 4); this.s.add(d); const e = new T.DirectionalLight(0xffa84a, 1.1); e.position.set(3, -1, 1.5); this.s.add(e);
     this.p = 0; this.macro = 0; this.on = 0; this.dt = 0; this.fade = 1;
   }
   env() { // soft boxes in a dark room, for the chrome
-    const s = new T.Scene(), box = (w, h, x, y, z, i, c = 0xffffff) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; s.background = new T.Color(0x070708);
-    box(2.4, 7, -5, 1, 3, 9); box(1, 8, 4.6, 0, 2.6, 6); box(7, 1.4, 0, 5, 3, 8); box(1, 4, -1.4, -.5, 6.5, 2.2); box(5, 1.6, 2, -5, 2, 2.4, 0xff4a30); box(4, 4, 0, 0, -6, .7); const g = new T.PMREMGenerator(this.r); this.s.environment = g.fromScene(s, .025).texture; g.dispose();
+    const s = new T.Scene(), box = (w, h, x, y, z, i, c = 0xffffff) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; s.background = new T.Color(0x0a121c);
+    box(2.4, 7, -5, 1, 3, 9); box(1, 8, 4.6, 0, 2.6, 6); box(7, 1.4, 0, 5, 3, 8); box(1, 4, -1.4, -.5, 6.5, 2.2); box(5, 1.6, 2, -5, 2, 2.4, 0xffa53f); box(4, 4, 0, 0, -6, .7); const g = new T.PMREMGenerator(this.r); this.s.environment = g.fromScene(s, .025).texture; g.dispose();
   }
   /** for phones that struggle: fewer hairs, fewer pixels */
   lite() { this.r.setPixelRatio(.8); this.w = 0; this.size(); this.hair.geometry.instanceCount = this.N * .5 | 0; this.fly.geometry.instanceCount = 500; }
