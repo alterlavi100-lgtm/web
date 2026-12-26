@@ -12,7 +12,7 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
@@ -38,7 +38,7 @@ ic=lambda p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#cases">'+ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>')+'תיקים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
 i=s.index('<nav class="dock" id="dock"');j=s.index('</nav>',i)+6;s=s[:i]+DOCK+s[j:]
 # js
-rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
+rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+open('/home/claude/v2/r5.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
 rep("$$('main .sub, .ck-how","$$('main .sub, .fm-n, .cs small, .ck-how")
 rep("gsap.fromTo(rw[0],{x:-140},{x:140","gsap.fromTo(rw[0],{x:0},{x:0")
 rep("gsap.fromTo(rw[1],{x:140},{x:-140","gsap.fromTo(rw[1],{x:0},{x:0")
@@ -51,6 +51,20 @@ rep('<div class="ring"></div><div class="orb"><i></i><i></i></div>','<svg class=
 rep('<figure class="hp">','<p class="hrate"><span aria-hidden="true">★★★★★</span><b>4.9</b> בגוגל · 127 ביקורות</p>\n  <figure class="hp">')
 rep('<div class="call" id="call" aria-hidden="true">','<div class="bankc" aria-hidden="true"><i>₪</i><span><b dir="ltr">+6,300 ₪</b><small>החזר מס נכנס לחשבון</small></span></div><div class="call" id="call" aria-hidden="true">')
 rep('<p class="proof"><span aria-hidden="true">★★★★★</span> <b>4.9</b> בגוגל, 127 ביקורות<a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a></p>','<p class="proof"><span class="pr"><span aria-hidden="true">★★★★★</span> <b>4.9</b> בגוגל, 127 ביקורות</span><a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a><button class="rep" id="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>לנגן שוב את הפתיח</button></p>')
+# v5: services teasers, faq, chat window, footer
+SV={'החזרי מס':('לשכירים, עד שש שנים אחורה','<circle cx="8" cy="8" r="6"/><path d="M18.090 10.370A6 6 0 1 1 10.340 18"/><path d="M7 6h1v4"/>'),
+ 'דוח שנתי':('לעצמאים ולבעלי שליטה','<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M16 13H8M16 17H8M10 9H8"/>'),
+ 'הנהלת חשבונות':('קבלות מהנייד, סיכום כל רבעון','<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8M12 16H8"/>'),
+ 'פתיחת עסק':('פטור, מורשה או חברה','<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-6h4v6"/>'),
+ 'ייעוץ לפני החלטה':('דירה, בונוס או משיכת קרן','<path d="M9 18h6M10 22h4"/><path d="M15.090 14c.180-.980.650-1.740 1.410-2.500A4.650 4.650 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .230 2.230 1.500 3.500.760.760 1.230 1.520 1.410 2.500"/>')}
+for k,(t,d) in SV.items():
+    rep('<span class="vt">%s</span>'%k,'<span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></i><span class="vtt">%s<small>%s</small></span></span>'%(d,k,t))
+rep('<div class="qa"><button aria-expanded="false">כמה עולה פגישת היכרות?','<div class="qa open"><button aria-expanded="true">כמה עולה פגישת היכרות?')
+i=s.index('<section class="faq" id="faq">');j=s.index('</div></section>',i)
+s=s[:j]+'\n  <div class="faq-x rv"><div><b>יש לכם שאלה אחרת?</b><span>כתבו לדניאל. הוא עונה בעצמו.</span></div><a class="btn b-hl" href="'+wa('היי דניאל, יש לי שאלה.')+'" target="_blank" rel="noopener">לשאול בוואטסאפ</a></div>\n'+s[j:]
+rep('<div class="rw"><div class="row"><div><div class="bub "><b>נועה</b>','<div class="wah" aria-hidden="true"><span class="av">ד</span><div><b>דניאל אלון · רו״ח</b><small>הודעות מלקוחות</small></div><i><u></u></i></div>\n  <div class="rw"><div class="row"><div><div class="bub "><b>נועה</b>')
+rep('  <div class="wrap"><small>הודעות לדוגמה.','  <div class="waf" aria-hidden="true"><span>הודעה</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>\n  <div class="wrap"><small>הודעות לדוגמה.')
+rep('א׳–ה׳, 8:30–18:00<br>','א׳–ה׳, 8:30–18:00<br><span class="opn" id="opn"></span><br>')
 # palette: old yellow / navy literals
 for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
     s=s.replace(a,b)

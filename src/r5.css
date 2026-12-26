@@ -1,0 +1,58 @@
+
+/* ===== v5 ===== */
+/* services: every closed card says what it is before you open it */
+.vi,.vtt small{display:none}
+@media (max-width:1000px){
+ .col .vt{gap:14px;justify-content:flex-start;padding:16px 18px;font-size:22px}
+ .col .vt::after{margin-inline-start:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--wl);font-size:24px;font-weight:400;flex:none;line-height:1}
+ .vi{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:rgba(134,239,180,.09);box-shadow:inset 0 0 0 1px var(--edge);color:var(--hl);flex:none}
+ .vi svg{width:23px;height:23px}
+ .vtt{display:grid;gap:3px;line-height:1.12;text-align:right}
+ .vtt small{display:block;font-family:Assistant,sans-serif;font-weight:500;font-size:14.5px;color:var(--w2);line-height:1.25}
+ .col{transition:flex-grow .6s var(--ease),background .35s,color .35s,transform .25s var(--ease)}
+ .col:not(.on):active{transform:scale(.985)}
+}
+/* questions: numbered, the open one is marked by a line of light, and there is a way to ask something else */
+.faq .g{counter-reset:q}
+.qa{counter-increment:q;position:relative}
+.qa button{justify-content:flex-start;gap:14px}
+.qa button::before{content:counter(q,decimal-leading-zero);font-family:var(--disp);font-weight:700;font-size:14px;color:var(--hl);flex:none;width:22px;opacity:.9}
+.qa .pm{margin-inline-start:auto}
+.qa::before{content:"";position:absolute;right:-12px;top:16px;bottom:16px;width:2px;border-radius:2px;background:var(--hl);box-shadow:0 0 12px var(--glow),0 0 28px var(--glow2);transform:scaleY(0);transition:transform .5s var(--ease)}
+.qa.open::before{transform:none}
+.qa p{padding-inline-start:36px}
+.faq-x{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:34px;padding:22px 24px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 60px -34px #000}
+.faq-x::before{content:"";position:absolute;top:-1px;left:16%;right:16%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--hl),transparent);box-shadow:0 0 14px var(--glow),0 0 36px var(--glow2)}
+.faq-x b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.faq-x span{color:var(--w2);font-size:17px}
+.faq-x .btn{height:54px;flex:1 1 220px;max-width:340px}
+/* client messages: a whole chat window */
+.wah{margin:30px 8px 0;border-radius:26px 26px 0 0;background:#f0f2f5;color:#111b21;display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(11,20,26,.08)}
+.wah .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--hl);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:18px;flex:none}
+.wah b{display:block;font-size:16.5px;line-height:1.2}
+.wah small{display:block;font-size:13.5px;color:#667781;margin:0}
+.wah i{margin-inline-start:auto;display:grid;gap:4px}.wah i::before,.wah i::after,.wah i u{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#54656f}
+.msgs .wah+.rw{border-radius:0;margin-top:0!important;padding-top:22px}
+.msgs .rw+.rw{border-radius:0;padding-bottom:20px}
+.waf{margin:0 8px;border-radius:0 0 26px 26px;background:#f0f2f5;padding:10px 12px 12px;display:flex;gap:8px;align-items:center}
+.waf span{flex:1;height:42px;border-radius:21px;background:#fff;color:#8696a0;display:flex;align-items:center;padding-inline:16px;font-size:15.5px}
+.waf i{width:42px;height:42px;border-radius:50%;background:#00a884;display:grid;place-items:center;flex:none}
+.waf svg{width:20px;height:20px}
+@media (min-width:1001px){.wah,.waf{margin-inline:12px}.wah{margin-top:40px}}
+/* footer: open or closed right now, and a logo that breathes light */
+.opn{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:#fff}
+.opn::before{content:"";width:9px;height:9px;border-radius:50%;background:#8a958f}
+.opn.is::before{background:var(--hl);box-shadow:0 0 0 0 rgba(120,240,170,.6);animation:opn 2s ease-out infinite}
+@keyframes opn{to{box-shadow:0 0 0 10px rgba(120,240,170,0)}}
+.wm{animation:wmb 5s ease-in-out infinite}
+@keyframes wmb{0%,100%{filter:drop-shadow(0 0 0 rgba(120,240,170,0))}50%{filter:drop-shadow(0 0 16px rgba(120,240,170,.45))}}
+footer{position:relative}
+footer>div:not(.fine):not(.ft-c){line-height:1.75}
+/* about: each principle is ticked as it arrives */
+.prin li{position:relative;padding-inline-start:34px}
+.prin li::before{content:"";position:absolute;right:0;top:19px;width:20px;height:20px;border-radius:6px;background:var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306100b' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 14px var(--glow2)}
+.prin li:hover{padding-inline-start:44px}
+/* without scripts or with motion off, nothing stays hidden */
+.no-js .inc-g li,.no-js .fm-a .f-sum{opacity:1;transform:none}.no-js .inc-g .ckb{transform:none}.no-js .fm-a .f-nt{clip-path:none}.no-js .fm-a mark{background-size:100% 80%}.no-js .inc-st{opacity:.9;transform:rotate(-14deg)}
+@media (prefers-reduced-motion:reduce){.inc-st{opacity:.9!important;transform:rotate(-14deg)!important}}
+@media (max-width:380px){.dock a.wa svg{display:none}}
