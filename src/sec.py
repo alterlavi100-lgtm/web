@@ -84,4 +84,25 @@ LT='''
   </div>
 </div></section>
 '''
-LINKS=[('#check','בדיקה מהירה'),('#form','טופס 106'),('#svc','מה אני עושה'),('#process','איך עובדים'),('#cases','תיקים לדוגמה'),('#year','שנה אצלי'),('#about','מי אני'),('#faq','שאלות')]
+LINKS=[('#check','בדיקה מהירה'),('#calc','מחשבון מס'),('#form','טופס 106'),('#svc','מה אני עושה'),('#process','איך עובדים'),('#cases','תיקים לדוגמה'),('#year','שנה אצלי'),('#about','מי אני'),('#faq','שאלות')]
+
+TC='''
+<section class="tc" id="calc"><div class="wrap tc-g">
+  <div><h2>כמה מס שילמתם ביתר?</h2><p class="sub">לא עבדתם שנה מלאה? הזיזו את שני הסרגלים ותראו כמה מס נוכה לכם, וכמה באמת מגיע.</p></div>
+  <div class="tc-card rv" id="tcC">
+    <div class="tc-f"><div class="tc-l"><span>כמה חודשים עבדתם בשנה</span><b id="tcMv">7</b></div>
+      <div class="tc-mo" role="group" aria-label="חודשי עבודה">'''+''.join('<button type="button" aria-label="%d חודשים">%d</button>'%(i,i) for i in range(1,13))+'''</div>
+      <input class="tc-r" id="tcM" type="range" min="1" max="12" step="1" value="7" aria-label="חודשי עבודה בשנה"></div>
+    <div class="tc-f"><div class="tc-l"><span>שכר ברוטו בחודש</span><b id="tcSv">₪18,000</b></div>
+      <input class="tc-r" id="tcS" type="range" min="6000" max="40000" step="500" value="18000" aria-label="שכר ברוטו בחודש"></div>
+    <div class="tc-o" aria-live="polite">
+      <div class="tc-b"><div><span>המס שנוכה מהמשכורות</span><b id="tcW">₪15,200</b></div><i></i></div>
+      <div class="tc-b t2"><div><span>המס על השנה כולה</span><b id="tcA">₪8,058</b></div><i></i></div>
+      <div class="tc-s"><span>החזר משוער</span><b>₪<span id="tcR">7,140</span></b></div>
+      <p class="tc-m" id="tcMsg">המעסיק ניכה מס כאילו תעבדו כל השנה. בפועל עבדתם 7 חודשים, אז חלק מהמס חוזר.</p>
+      <a class="btn b-hl" id="tcWa" href="#" target="_blank" rel="noopener">לשלוח לדניאל לבדיקה</a>
+    </div>
+    <p class="tc-n">הערכה בלבד, לפי מדרגות המס של 2026 ו־2.25 נקודות זיכוי. בלי הכנסות אחרות כמו דמי אבטלה, ובלי זיכויים אישיים. הסכום המדויק נקבע רק אחרי בדיקת המסמכים.</p>
+  </div>
+</div></section>
+'''

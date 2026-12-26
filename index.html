@@ -917,8 +917,46 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
 @media (prefers-reduced-motion:reduce){.inc-st{opacity:.9!important;transform:rotate(-14deg)!important}}
 @media (max-width:380px){.dock a.wa svg{display:none}}
 
+/* ===== v6: the over-paid tax calculator ===== */
+.tc{padding-top:var(--sec);position:relative;isolation:isolate}
+.tc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 0% 50%,rgba(120,240,170,.10),transparent 70%)}
+.tc-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,100px);align-items:center}
+.tc-g>*{min-width:0}
+.tc-card{position:relative;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px #000;padding:clamp(20px,3vw,38px)}
+.tc-card::before{content:"";position:absolute;top:-1px;left:16%;right:16%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--hl),transparent);box-shadow:0 0 14px var(--glow),0 0 36px var(--glow2)}
+.tc-f{display:grid;gap:10px}
+.tc-f+.tc-f{margin-top:20px}
+.tc-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16.5px;color:var(--w2)}
+.tc-l b{font-family:var(--disp);font-weight:900;font-size:clamp(26px,3vw,34px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.tc-mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tc-mo button{height:34px;border-radius:8px;font-size:13px;font-weight:700;color:var(--w3);box-shadow:inset 0 0 0 1.5px var(--wl);transition:background .25s,color .25s,box-shadow .25s,transform .2s var(--ease)}
+.tc-mo button.x{background:var(--acc);color:var(--ink);box-shadow:none}
+.tc-mo button:active{transform:scale(.9)}
+.tc-r{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;cursor:pointer;touch-action:pan-y}
+.tc-r::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to left,var(--hl) var(--p,50%),rgba(255,255,255,.14) var(--p,50%))}
+.tc-r::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to left,var(--hl) var(--p,50%),rgba(255,255,255,.14) var(--p,50%))}
+.tc-r::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--acc);border:3px solid var(--ink);box-shadow:0 0 0 1.5px var(--hl),0 0 18px var(--glow)}
+.tc-r::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#86efb4;border:3px solid #06100b;box-shadow:0 0 0 1.5px #86efb4,0 0 18px rgba(120,240,170,.55)}
+.tc-o{margin-top:22px;padding-top:20px;border-top:1px dashed var(--wl);display:grid;gap:12px}
+.tc-b{display:grid;gap:5px}
+.tc-b div{display:flex;justify-content:space-between;font-size:15px;color:var(--w2)}
+.tc-b div b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.tc-b i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.85);width:var(--w,100%);min-width:6px;transition:width .5s var(--ease)}
+.tc-b.t2 i{background:var(--acc);box-shadow:0 0 16px var(--glow2)}
+.tc-s{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:14px 18px;border-radius:18px;background:rgba(134,239,180,.09);box-shadow:inset 0 0 0 1px var(--edge)}
+.tc-s span{font-size:16px;line-height:1.25;color:var(--w2)}
+.tc-s b{font-family:var(--disp);font-weight:900;font-size:clamp(32px,4vw,46px);line-height:1;color:var(--hl);white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(120,240,170,.4)}
+.tc-m{font-size:15px;color:var(--w2);min-height:44px;line-height:1.45}
+.tc-card .btn{width:100%;margin-top:4px}
+.tc-n{margin-top:14px;font-size:14px;color:var(--w3);line-height:1.5}
+@media (max-width:1000px){.tc{padding-top:64px}.tc-g{grid-template-columns:1fr;gap:24px}.tc-card{padding:20px 16px}}
+@media (max-width:360px){.tc-mo{gap:3px}.tc-mo button{font-size:11.5px;height:30px}}
+.tc-s span{font-size:inherit;color:inherit;line-height:inherit}
+.tc-s>span{font-size:16px;color:var(--w2);line-height:1.25}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה פגישת היכרות?", "acceptedAnswer": {"@type": "Answer", "text": "שום דבר. בפגישה הראשונה מבינים את המצב, ואם יש עבודה, מקבלים הצעת מחיר מסודרת."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנים אחורה. בשיחה קצרה נבדוק אילו שנים רלוונטיות לכם."}}, {"@type": "Question", "name": "כמה עולה דוח שנתי?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בהיקף: כמה מקורות הכנסה יש, והאם יש עסק או נכסים. אחרי שיחת ההיכרות מקבלים מחיר סגור."}}, {"@type": "Question", "name": "אפשר לעבוד איתך בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות שולחים מסמכים בוואטסאפ או במייל, והפגישות נעשות בטלפון או בזום."}}, {"@type": "Question", "name": "אני כבר עובד עם רואה חשבון. אפשר לעבור?", "acceptedAnswer": {"@type": "Answer", "text": "בטח. אני מטפל בהעברת התיק, כולל ייפוי הכוח מול הרשויות."}}, {"@type": "Question", "name": "צריך להביא את כל הניירת לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "לא. מתחילים משיחה. אחריה תקבלו רשימה קצרה של מה שבאמת צריך."}}]}</script>
 </head>
 <body class="no-js">
 <script>document.body.classList.remove('no-js')</script>
@@ -926,11 +964,11 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
 
 <header class="hdr"><div class="bar">
   <a href="#top" class="logo" aria-label="מאזן, לראש העמוד">מאזן</a>
-  <nav class="nav" aria-label="ניווט ראשי"><a href="#check">בדיקה מהירה</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#cases">תיקים לדוגמה</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
+  <nav class="nav" aria-label="ניווט ראשי"><a href="#check">בדיקה מהירה</a><a href="#calc">מחשבון מס</a><a href="#svc">מה אני עושה</a><a href="#cases">תיקים לדוגמה</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
   <a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לקבוע פגישה</a>
   <button class="a11y-b" id="a11yB" aria-label="תפריט נגישות" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.2" r="2.2"/><path d="M20 8.2c-2.6.7-5.3 1-8 1s-5.400-.3-8-1l-.5 2c1.900.5 3.800.8 5.500 1v3.300L7 21l1.900.7 2.600-5.700h1l2.600 5.700L17 21l-2-6.500v-3.300c1.700-.2 3.600-.5 5.500-1z"/></svg></button><a class="hw" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>וואטסאפ</a><i class="prog"></i><button class="burger" id="burger" aria-label="תפריט" aria-expanded="false"><i></i><i></i></button>
 </div></header>
-<nav class="mnav" aria-label="תפריט נייד"><a href="#check">בדיקה מהירה</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#cases">תיקים לדוגמה</a><a href="#year">שנה אצלי</a><a href="#about">מי אני</a><a href="#faq">שאלות</a><a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לקבוע פגישה בוואטסאפ</a></nav>
+<nav class="mnav" aria-label="תפריט נייד"><a href="#check">בדיקה מהירה</a><a href="#calc">מחשבון מס</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#cases">תיקים לדוגמה</a><a href="#year">שנה אצלי</a><a href="#about">מי אני</a><a href="#faq">שאלות</a><a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לקבוע פגישה בוואטסאפ</a></nav>
 
 <main id="top">
 <section class="hero" id="hero"><div class="wrap hg">
@@ -993,6 +1031,25 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
 </div></section>
 <div class="rule" aria-hidden="true"></div>
 
+<section class="tc" id="calc"><div class="wrap tc-g">
+  <div><h2>כמה מס שילמתם ביתר?</h2><p class="sub">לא עבדתם שנה מלאה? הזיזו את שני הסרגלים ותראו כמה מס נוכה לכם, וכמה באמת מגיע.</p></div>
+  <div class="tc-card rv" id="tcC">
+    <div class="tc-f"><div class="tc-l"><span>כמה חודשים עבדתם בשנה</span><b id="tcMv">7</b></div>
+      <div class="tc-mo" role="group" aria-label="חודשי עבודה"><button type="button" aria-label="1 חודשים">1</button><button type="button" aria-label="2 חודשים">2</button><button type="button" aria-label="3 חודשים">3</button><button type="button" aria-label="4 חודשים">4</button><button type="button" aria-label="5 חודשים">5</button><button type="button" aria-label="6 חודשים">6</button><button type="button" aria-label="7 חודשים">7</button><button type="button" aria-label="8 חודשים">8</button><button type="button" aria-label="9 חודשים">9</button><button type="button" aria-label="10 חודשים">10</button><button type="button" aria-label="11 חודשים">11</button><button type="button" aria-label="12 חודשים">12</button></div>
+      <input class="tc-r" id="tcM" type="range" min="1" max="12" step="1" value="7" aria-label="חודשי עבודה בשנה"></div>
+    <div class="tc-f"><div class="tc-l"><span>שכר ברוטו בחודש</span><b id="tcSv">₪18,000</b></div>
+      <input class="tc-r" id="tcS" type="range" min="6000" max="40000" step="500" value="18000" aria-label="שכר ברוטו בחודש"></div>
+    <div class="tc-o" aria-live="polite">
+      <div class="tc-b"><div><span>המס שנוכה מהמשכורות</span><b id="tcW">₪15,200</b></div><i></i></div>
+      <div class="tc-b t2"><div><span>המס על השנה כולה</span><b id="tcA">₪8,058</b></div><i></i></div>
+      <div class="tc-s"><span>החזר משוער</span><b>₪<span id="tcR">7,140</span></b></div>
+      <p class="tc-m" id="tcMsg">המעסיק ניכה מס כאילו תעבדו כל השנה. בפועל עבדתם 7 חודשים, אז חלק מהמס חוזר.</p>
+      <a class="btn b-hl" id="tcWa" href="#" target="_blank" rel="noopener">לשלוח לדניאל לבדיקה</a>
+    </div>
+    <p class="tc-n">הערכה בלבד, לפי מדרגות המס של 2026 ו־2.25 נקודות זיכוי. בלי הכנסות אחרות כמו דמי אבטלה, ובלי זיכויים אישיים. הסכום המדויק נקבע רק אחרי בדיקת המסמכים.</p>
+  </div>
+</div></section>
+<div class="rule" aria-hidden="true"></div>
 <section class="svc" id="svc"><div class="wrap">
   <h2>מה אני עושה בשבילכם.</h2>
   <div class="cols" id="cols"><div class="col on" role="button" tabindex="0" aria-expanded="true"><span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.090 10.370A6 6 0 1 1 10.340 18"/><path d="M7 6h1v4"/></svg></i><span class="vtt">החזרי מס<small>לשכירים, עד שש שנים אחורה</small></span></span><div class="body"><div><h3>החזרי מס</h3><p>לשכירים. בודקים עד שש שנים אחורה ומגישים בקשה על כל שנה.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%9E%D7%92%D7%99%D7%A2%20%D7%9C%D7%99%20%D7%94%D7%97%D7%96%D7%A8%20%D7%9E%D7%A1." target="_blank" rel="noopener">לבדוק אם מגיע לי החזר</a></div><div class="ov" data-k="refund"><small>נקודות זיכוי שלא נוצלו</small><ul><li>תרומה לעמותה</li><li>שנה חלקית ב־2022</li><li>שני מעסיקים ב־2023</li></ul><div class="ov-sum"><span>החזר משוער</span><b>₪<span class="ovc">0</span></b></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M16 13H8M16 17H8M10 9H8"/></svg></i><span class="vtt">דוח שנתי<small>לעצמאים ולבעלי שליטה</small></span></span><div class="body"><div><h3>דוח שנתי</h3><p>לעצמאים ולבעלי שליטה. מכינים, מסבירים כל שורה, ורק אז מגישים.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%A0%D7%AA%20%D7%93%D7%95%D7%97%20%D7%A9%D7%A0%D7%AA%D7%99." target="_blank" rel="noopener">לשאול על דוח שנתי</a></div><div class="ov" data-k="steps"><small>דוח שנתי 2025</small><div class="ov-steps"><i></i><i></i><i></i><i></i></div><div class="ov-row"><span>מסמכים</span><span>בדיקה</span><span>אישור שלכם</span><span>הוגש</span></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8M12 16H8"/></svg></i><span class="vtt">הנהלת חשבונות<small>קבלות מהנייד, סיכום כל רבעון</small></span></span><div class="body"><div><h3>הנהלת חשבונות</h3><p>מצלמים קבלה בנייד ושולחים. פעם ברבעון מקבלים עמוד אחד שמראה איפה העסק עומד.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%20%D7%94%D7%A0%D7%94%D7%9C%D7%AA%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">לשאול על הנהלת חשבונות</a></div><div class="ov" data-k="chart"><small>הכנסות מול הוצאות, 2026</small><svg viewBox="0 0 220 80" class="ov-ch"><path class="g1" pathLength="1" d="M4 66C30 60 40 46 62 48s34-18 56-22 30 6 50-8 30-12 48-14"/><path class="g2" pathLength="1" d="M4 72C30 70 46 66 66 67s34-6 54-8 34 2 50-2 30-4 46-6"/></svg><div class="ov-row"><span><i class="k1"></i>הכנסות</span><span><i class="k2"></i>הוצאות</span></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-6h4v6"/></svg></i><span class="vtt">פתיחת עסק<small>פטור, מורשה או חברה</small></span></span><div class="body"><div><h3>פתיחת עסק</h3><p>פטור, מורשה או חברה? עושים את החישוב יחד ופותחים מול כל הרשויות.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A4%D7%AA%D7%95%D7%97%20%D7%A2%D7%A1%D7%A7%20%D7%95%D7%9C%D7%90%20%D7%91%D7%98%D7%95%D7%97%20%D7%90%D7%99%D7%96%D7%94%20%D7%AA%D7%99%D7%A7%20%D7%9E%D7%AA%D7%90%D7%99%D7%9D%20%D7%9C%D7%99." target="_blank" rel="noopener">לבדוק איזה תיק מתאים לי</a></div><div class="ov" data-k="pick"><small>איזה תיק לפתוח?</small><div class="ov-pick"><span>פטור</span><span>מורשה</span><span>חברה</span><em></em></div><p class="ov-note">לפי מחזור של כ־280 אלף בשנה</p></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt"><i class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M15.090 14c.180-.980.650-1.740 1.410-2.500A4.650 4.650 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .230 2.230 1.500 3.500.760.760 1.230 1.520 1.410 2.500"/></svg></i><span class="vtt">ייעוץ לפני החלטה<small>דירה, בונוס או משיכת קרן</small></span></span><div class="body"><div><h3>ייעוץ לפני החלטה</h3><p>מכירת דירה, בונוס או משיכת קרן. שיחה קצרה לפני, חוסכת הרבה אחרי.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%9E%D7%A1%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%94%D7%97%D7%9C%D7%98%D7%94." target="_blank" rel="noopener">לשאול לפני שמחליטים</a></div><div class="ov" data-k="plan"><small>מס על משיכת קרן</small><div class="ov-bars"><div><span>בלי תכנון</span><i style="--w:1"></i></div><div><span>עם תכנון</span><i style="--w:.38" class="b2"></i></div></div></div></div></div></div>
@@ -1134,7 +1191,7 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
   <div class="ctas"><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a><a class="btn b-line" href="tel:0584673711">058-467-3711</a></div></section>
 <div class="wm" aria-hidden="true"><span>מ</span><span>א</span><span>ז</span><span>ן</span></div>
 <footer>
-  <nav class="ft-n" aria-label="ניווט בסוף הדף"><a href="#check">בדיקה מהירה</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#cases">תיקים לדוגמה</a><a href="#year">שנה אצלי</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
+  <nav class="ft-n" aria-label="ניווט בסוף הדף"><a href="#check">בדיקה מהירה</a><a href="#calc">מחשבון מס</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#cases">תיקים לדוגמה</a><a href="#year">שנה אצלי</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
   <div class="ft-c"><a class="btn b-linew" href="tel:0584673711"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/></svg><span dir="ltr">058-467-3711</span></a><a class="ft-up" href="#top" aria-label="לראש העמוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
   <div><b>מאזן, רו״ח דניאל אלון</b>החזרי מס, דוחות שנתיים, הנהלת חשבונות וייעוץ מס.</div>
   <div><b>משרד</b>רחוב הדוגמה 12, רמת גן<br>א׳–ה׳, 8:30–18:00<br><span class="opn" id="opn"></span><br><a href="https://waze.com/ul?q=%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F" target="_blank" rel="noopener">לנווט עם Waze</a></div>
@@ -1297,6 +1354,20 @@ $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElem
 })();
 (function(){const o=$('#opn');if(!o)return;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value,d=g('weekday'),m=(+g('hour')%24)*60+ +g('minute');
   const open=['Sun','Mon','Tue','Wed','Thu'].includes(d)&&m>=510&&m<1080;o.classList.toggle('is',open);o.textContent=open?'פתוח עכשיו':'סגור עכשיו. אפשר להשאיר הודעה בוואטסאפ';}catch(_){o.remove();}})();
+/* over-paid tax: monthly withholding against the yearly bill, 2026 brackets */
+(function(){const c=$('#tcC');if(!c)return;
+  const B=[[7010,.10],[10060,.14],[19000,.20],[25100,.31],[46690,.35],[60130,.47],[Infinity,.50]],PT=242,PTS=2.25;
+  const tax=(x,k)=>{let t=0,p=0;for(const [cap,r] of B){const c2=cap*k;if(x<=p)break;t+=(Math.min(x,c2)-p)*r;p=c2;}return t;};
+  const rM=$('#tcM'),rS=$('#tcS'),mo=$$('.tc-mo button',c),oM=$('#tcMv'),oS=$('#tcSv'),o1=$('#tcW'),o2=$('#tcA'),oR=$('#tcR'),b2=$('.tc-b.t2',c),msg=$('#tcMsg'),wa=$('#tcWa');
+  const f=n=>Math.round(n).toLocaleString('en-US');let shown=0,raf=0;
+  const tween=to=>{cancelAnimationFrame(raf);if(RM){oR.textContent=f(to);shown=to;return;}const from=shown,t0=performance.now();(function g(t){const p=Math.min(1,(t-t0)/350),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;oR.textContent=f(shown);if(p<1)raf=requestAnimationFrame(g);})(t0);};
+  const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+  const upd=()=>{const M=+rM.value,S=+rS.value,w=M*Math.max(0,tax(S,1)-PTS*PT),a=Math.max(0,tax(S*M,12)-PTS*PT*12),r=Math.max(0,Math.round((w-a)/10)*10);
+    oM.textContent=M;oS.textContent='₪'+f(S);mo.forEach((b,i)=>b.classList.toggle('x',i<M));fill(rM);fill(rS);
+    o1.textContent='₪'+f(w);o2.textContent='₪'+f(a);b2.style.setProperty('--w',(w>0?Math.max(2,a/w*100):0)+'%');tween(r);
+    msg.textContent=M===12?'שנה מלאה אצל מעסיק אחד: מהסיבה הזאת בדרך כלל אין החזר. יש סיבות אחרות, כמו תרומות, לידה או שני מעסיקים.':r===0?'בשכר הזה לא נוכה מס, אז אין מה להחזיר.':'המעסיק ניכה מס כאילו תעבדו כל השנה. בפועל עבדתם '+M+' חודשים, אז חלק מהמס חוזר.';
+    wa.href='https://wa.me/972584673711?text='+encodeURIComponent('היי דניאל, עבדתי '+M+' חודשים בשנה בשכר של '+f(S)+' ₪ ברוטו.'+(r>0?' במחשבון באתר יצא החזר משוער של '+f(r)+' ₪. אפשר לבדוק?':' אפשר לבדוק אם מגיע לי החזר מס?'));};
+  rM.addEventListener('input',upd);rS.addEventListener('input',upd);mo.forEach((b,i)=>b.addEventListener('click',()=>{rM.value=i+1;upd();}));upd();})();
 
 if(!HAS)return;
 gsap.registerPlugin(ScrollTrigger);

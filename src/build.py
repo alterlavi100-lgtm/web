@@ -12,19 +12,19 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
 rep('<i class="prog"></i><button class="burger"',A11+PILL+'<i class="prog"></i><button class="burger"')
 nav=''.join('<a href="%s">%s</a>'%l for l in LINKS)
 old='<a href="#check">בדיקה מהירה</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#about">מי אני</a><a href="#faq">שאלות</a>'
-dnav=''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0] in('#check','#form','#svc','#cases','#about','#faq'))
+dnav=''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0] in('#check','#calc','#svc','#cases','#about','#faq'))
 i=s.index(old);s=s[:i]+dnav+s[i+len(old):]
 rep(old,''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0]!='#process'))
 # sections
 rep('<section class="ck" id="check">',ST+'\n<section class="ck" id="check">')
-rep('<section class="svc" id="svc">',FM+'\n<section class="svc" id="svc">')
+rep('<section class="svc" id="svc">',FM+TC+'<div class="rule" aria-hidden="true"></div>'+'\n<section class="svc" id="svc">')
 rep('<section class="band" aria-hidden="true">',CS+'\n<section class="band" aria-hidden="true">')
 rep('<section class="about" id="about">',YR+'\n<section class="about" id="about">')
 rep('<ul class="prin">',RINGS+'<ul class="prin">')
@@ -38,7 +38,7 @@ ic=lambda p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#cases">'+ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>')+'תיקים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
 i=s.index('<nav class="dock" id="dock"');j=s.index('</nav>',i)+6;s=s[:i]+DOCK+s[j:]
 # js
-rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+open('/home/claude/v2/r5.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
+rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+open('/home/claude/v2/r5.js',encoding='utf8').read()+open('/home/claude/v2/r6.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
 rep("$$('main .sub, .ck-how","$$('main .sub, .fm-n, .cs small, .ck-how")
 rep("gsap.fromTo(rw[0],{x:-140},{x:140","gsap.fromTo(rw[0],{x:0},{x:0")
 rep("gsap.fromTo(rw[1],{x:140},{x:-140","gsap.fromTo(rw[1],{x:0},{x:0")
@@ -65,6 +65,11 @@ s=s[:j]+'\n  <div class="faq-x rv"><div><b>יש לכם שאלה אחרת?</b><sp
 rep('<div class="rw"><div class="row"><div><div class="bub "><b>נועה</b>','<div class="wah" aria-hidden="true"><span class="av">ד</span><div><b>דניאל אלון · רו״ח</b><small>הודעות מלקוחות</small></div><i><u></u></i></div>\n  <div class="rw"><div class="row"><div><div class="bub "><b>נועה</b>')
 rep('  <div class="wrap"><small>הודעות לדוגמה.','  <div class="waf" aria-hidden="true"><span>הודעה</span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>\n  <div class="wrap"><small>הודעות לדוגמה.')
 rep('א׳–ה׳, 8:30–18:00<br>','א׳–ה׳, 8:30–18:00<br><span class="opn" id="opn"></span><br>')
+# faq structured data for search
+import json,html
+qs=re.findall(r'<div class="qa[^"]*"><button aria-expanded="[a-z]+">([^<]+)<span class="pm"></span></button><div class="ans"><div><p>([^<]+)</p>',s)
+assert len(qs)==6,len(qs)
+rep('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]},ensure_ascii=False)+'</script>\n</head>')
 # palette: old yellow / navy literals
 for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
     s=s.replace(a,b)
