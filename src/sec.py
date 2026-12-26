@@ -57,7 +57,7 @@ YR='''
   </div>
 </div></section>
 
-<section class="inc" id="price"><div class="inc-in">
+<section class="inc" id="price"><div class="inc-st" aria-hidden="true">מחיר<br>סגור<small>מראש · בכתב</small></div><div class="inc-in">
   <div><h2>מה כלול במחיר.</h2><p class="sub">המחיר נסגר מראש ובכתב. ככה יודעים מה בפנים ומה לא.</p></div>
   <div class="inc-g rv">
     <div class="inc-y"><h3>כלול</h3><ul><li><i class="ckb"></i>שיחות טלפון ווואטסאפ</li><li><i class="ckb"></i>הדוח השנתי</li><li><i class="ckb"></i>דיווחים שוטפים למע״מ ולמס הכנסה</li><li><i class="ckb"></i>סיכום רבעוני בעמוד אחד</li><li><i class="ckb"></i>מענה למכתבים מהרשויות</li></ul></div>

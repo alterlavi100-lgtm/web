@@ -12,7 +12,7 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
@@ -38,7 +38,7 @@ ic=lambda p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#cases">'+ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>')+'תיקים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
 i=s.index('<nav class="dock" id="dock"');j=s.index('</nav>',i)+6;s=s[:i]+DOCK+s[j:]
 # js
-rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
+rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
 rep("$$('main .sub, .ck-how","$$('main .sub, .fm-n, .cs small, .ck-how")
 rep("gsap.fromTo(rw[0],{x:-140},{x:140","gsap.fromTo(rw[0],{x:0},{x:0")
 rep("gsap.fromTo(rw[1],{x:140},{x:-140","gsap.fromTo(rw[1],{x:0},{x:0")

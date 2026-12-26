@@ -33,12 +33,14 @@
     {w:'מתכננים',l:['הפקדות לפנסיה ולקרן השתלמות לפני 31 בדצמבר','הוצאות ותרומות שכדאי להקדים','פגישת סוף שנה: מה צפוי בשנה הבאה']}];
     const tabs=$$('.yr-tabs button',c),mo=$$('.yr-line li',c),ul=$('#yrUl'),w=$('#yrW'),now=$('#yrNow'),cq=Math.floor(new Date().getMonth()/3);let q=-1,tm=0;
     const set=k=>{if(k===q)return;q=k;c.style.setProperty('--q',k);tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===k));mo.forEach((m,i)=>m.classList.toggle('on',Math.floor(i/3)===k));
-      w.textContent=D[k].w;w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw');now.classList.toggle('on',k===cq);ul.innerHTML=D[k].l.map((t,i)=>'<li style="--d:'+(i*.08)+'s">'+t+'</li>').join('');};
-    const stop=()=>{clearInterval(tm);tm=0;};
-    tabs.forEach((t,i)=>t.addEventListener('click',()=>{stop();set(i);}));mo.forEach((m,i)=>m.addEventListener('click',()=>{stop();set(Math.floor(i/3));}));
-    c.addEventListener('pointerdown',stop,true);set(cq);
-    if(!RM)new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!tm&&q>-2)tm=setInterval(()=>{if(document.documentElement.classList.contains('a-stop'))return;set((q+1)%4);},4200);}else stop();},{threshold:.5}).observe(c);
-    c.addEventListener('pointerdown',()=>{q>-1&&(c.dataset.t=1);},true);})();
+      c.dataset.q='0'+(k+1);w.textContent=D[k].w;w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw');now.classList.toggle('on',k===cq);ul.innerHTML=D[k].l.map((t,i)=>'<li style="--d:'+(i*.08)+'s">'+t+'</li>').join('');};
+    const DUR=4200;let vis=false,idle=0;
+    const stop=()=>{clearTimeout(tm);tm=0;c.classList.remove('auto');};
+    const run=()=>{stop();if(RM||!vis)return;c.classList.remove('auto');void c.offsetWidth;c.classList.add('auto');tm=setTimeout(()=>{if(!document.documentElement.classList.contains('a-stop'))set((q+1)%4);run();},DUR);};
+    const pick=k=>{stop();clearTimeout(idle);set(k);idle=setTimeout(run,9000);};
+    tabs.forEach((t,i)=>t.addEventListener('click',()=>pick(i)));mo.forEach((m,i)=>m.addEventListener('click',()=>pick(Math.floor(i/3))));
+    c.style.setProperty('--dur',DUR+'ms');set(cq);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!tm)run();}else{stop();clearTimeout(idle);}},{threshold:.35}).observe(c);})();
   /* photograph a letter and send it */
   (function(){const s=$('#letter');if(!s)return;const chips=$$('.lt-ch button',s),inp=$('#ltF'),v=$('#ltV'),img=$('#ltI'),snd=$('#ltS'),wa=$('#ltW'),nt=$('#ltN');let kind=chips[0].dataset.k,file=null;
     const msg=()=>'היי דניאל, קיבלתי '+kind+'.'+(file?' מצורף צילום.':' אפשר לשלוח לך צילום?');
