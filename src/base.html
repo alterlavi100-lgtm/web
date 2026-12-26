@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מאזן | רו״ח דניאל אלון, רמת גן</title>
+<meta name="description" content="אתר דוגמה לרואה חשבון: החזרי מס, דוחות שנתיים והנהלת חשבונות.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מאזן | רו״ח דניאל אלון, רמת גן"><meta property="og:description" content="החזרי מס, דוחות שנתיים והנהלת חשבונות. מדברים ישירות עם רואה החשבון.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"מאזן, רו״ח דניאל אלון","telephone":"+972-58-467-3711","address":{"@type":"PostalAddress","streetAddress":"רחוב הדוגמה 12","addressLocality":"רמת גן","addressCountry":"IL"},"openingHours":"Su-Th 08:30-18:00","areaServed":"IL","priceRange":"₪₪"}</script>
+<meta name="theme-color" content="#0b0f1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffd84a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-weight='900' font-family='Arial' fill='%230b0f1e'%3E₪%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0f1e;--ink2:#141a33;--ink3:#232a4d;
+  --hl:#ffd84a;--hl2:#fff0a6;
+  --paper:#f3f4f1;--paper2:#e4e6e0;--white:#fff;
+  --t2:rgba(11,15,30,.72);--t3:rgba(11,15,30,.5);--line:rgba(11,15,30,.14);
+  --w2:rgba(255,255,255,.76);--w3:rgba(255,255,255,.5);--wl:rgba(255,255,255,.14);
+  --mint:#1faa6b;--brass:var(--hl);--brass2:var(--hl2);--ivory2:var(--paper2);
+  --ease:cubic-bezier(.22,1,.36,1);--disp:Rubik,Assistant,sans-serif;
+  --pad:clamp(20px,4.5vw,72px);--sec:clamp(84px,10vw,160px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;-webkit-tap-highlight-color:transparent;scroll-padding-top:90px}
+body{font-family:Assistant,system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--white);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:6px}
+::selection{background:var(--hl);color:var(--ink)}
+.wrap{width:min(1280px,100% - var(--pad)*2);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance}
+h2{font-weight:900;font-size:clamp(40px,5.6vw,88px);line-height:1;letter-spacing:-.03em}
+.sub{font-size:clamp(19px,1.5vw,22px);color:var(--w2);max-width:30em;margin-top:18px}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding-inline:30px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap;transition:transform .2s var(--ease),color .2s}
+.btn:active{transform:scale(.97)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.btn:hover::before{transform:none}
+.b-hl{background:var(--hl);color:var(--ink)}.b-hl::before{background:var(--white)}
+.b-ink{background:var(--ink);color:var(--white)}.b-ink::before{background:var(--ink3)}
+.b-linew{box-shadow:inset 0 0 0 2px var(--wl)}.b-linew::before{background:var(--white)}.b-linew:hover{color:var(--ink)}
+
+#pre{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;transition:opacity .6s}
+#pre.out{opacity:0;pointer-events:none}
+#pre b{font-family:var(--disp);font-weight:900;font-size:60px;position:relative;padding:0 .18em;z-index:0;transition:color .3s .35s}
+#pre b::before{content:"";position:absolute;inset:12% 0;background:var(--hl);z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease) .1s}
+#pre.go b{color:var(--ink)}#pre.go b::before{transform:none}
+.no-js #pre{display:none}
+
+.hdr{position:fixed;top:14px;inset-inline:0;z-index:100;pointer-events:none}
+.hdr .bar{pointer-events:auto;width:min(1280px,100% - 28px);margin-inline:auto;height:66px;display:flex;align-items:center;gap:26px;padding-inline:10px 26px;border-radius:999px;background:rgba(20,26,51,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--wl)}
+.logo{font-family:var(--disp);font-weight:900;font-size:27px;line-height:1;position:relative;padding:2px 8px;z-index:0;color:var(--ink)}
+.logo::before{content:"";position:absolute;inset:12% 0 6%;background:var(--hl);z-index:-1}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:17px;color:var(--w2);transition:color .2s,background .2s}
+.nav a:hover{color:var(--white);background:var(--wl)}
+.hdr .btn{height:46px;padding-inline:22px;font-size:16.5px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--hl);position:relative;margin-inline-start:auto}
+.burger i{position:absolute;right:14px;width:18px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:26px}
+.menu .burger i:first-child{top:22px;transform:rotate(45deg)}.menu .burger i:last-child{top:22px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--ink2);padding:120px 26px 40px;display:flex;flex-direction:column;transform:translateY(-102%);transition:transform .5s var(--ease);visibility:hidden}
+.menu .mnav{transform:none;visibility:visible}
+.mnav a:not(.btn){font-family:var(--disp);font-weight:900;font-size:42px;line-height:1.35}
+.mnav .btn{margin-top:auto}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:110px 60px;overflow:hidden;background:radial-gradient(90% 80% at 22% 50%,#1d2658 0%,#0b0f1e 65%)}
+.hg{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,90px);align-items:center}
+.hp{position:relative;justify-self:center;width:min(100%,430px)}
+.hp .ring{position:absolute;inset:-7% -10% 3% -10%;border-radius:50%;border:2px solid rgba(255,216,74,.5);transform:scale(.8);opacity:0}
+.ready .hp .ring{transform:none;opacity:1;transition:transform 1.2s var(--ease) .5s,opacity .8s .5s}
+.hp .arch{position:relative;aspect-ratio:.8;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--ink2);clip-path:inset(100% 0 0 0 round 999px 999px 30px 30px)}
+.ready .hp .arch{clip-path:inset(0 0 0 0 round 999px 999px 30px 30px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .15s}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.2)}
+.ready .hp img{transform:scale(1.04);transition:transform 1.8s var(--ease) .15s}
+.call{position:absolute;bottom:9%;right:-9%;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 12px;border-radius:999px;background:var(--white);color:var(--ink);box-shadow:0 24px 50px -18px rgba(0,0,0,.7);opacity:0;transform:translateY(20px)}
+.ready .call{opacity:1;transform:none;transition:opacity .5s 1.5s,transform .7s var(--ease) 1.5s}
+.call .ic{width:44px;height:44px;border-radius:50%;background:var(--hl);display:grid;place-items:center;flex:none}
+.call .ic svg{width:20px;height:20px}
+.call.ringing .ic{animation:rg .8s ease-in-out infinite}
+@keyframes rg{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(-16deg)}30%,60%{transform:rotate(16deg)}75%{transform:rotate(0)}}
+.call b{display:block;font-family:var(--disp);font-size:17px;line-height:1.15}
+.call small{font-size:14.5px;color:var(--t2);font-variant-numeric:tabular-nums}
+.hero .in{max-width:none}
+.place{font-weight:600;font-size:18px;color:var(--w2)}
+h1{font-weight:900;font-size:clamp(46px,7vw,118px);line-height:.94;letter-spacing:-.04em;margin-top:16px}
+h1 span{display:block}
+h1 .l2{width:fit-content;white-space:nowrap;position:relative}
+.hl{color:var(--ink);background:linear-gradient(var(--hl),var(--hl)) no-repeat 100% 50%/0% 100%;padding-inline:.1em;margin-inline:-.1em}
+.lead{font-size:clamp(20px,1.7vw,25px);max-width:23em;margin-top:26px;color:var(--w2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .in>*{opacity:0;transform:translateY(22px)}
+.ready .hero .in>*{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.ready .hero .in>*:nth-child(2){transition-delay:.08s}.ready .hero .in>*:nth-child(3){transition-delay:.18s}.ready .hero .in>*:nth-child(4){transition-delay:.26s}
+.lab{position:absolute;top:0;left:0;font-family:var(--disp);font-weight:700;font-size:clamp(12px,1.15vw,17px);line-height:1.15;text-align:center;width:max-content;max-width:9em;color:var(--w2);opacity:0;will-change:transform,opacity;pointer-events:none}
+.pen{position:absolute;top:0;left:0;width:0;height:0;z-index:5;pointer-events:none;opacity:0;transform-origin:0 0}
+.pen svg{position:absolute;left:-20px;top:-130px;width:40px;height:130px;transform-origin:20px 130px;transform:rotate(30deg) scale(var(--ps,1.2));filter:drop-shadow(-6px 10px 8px rgba(0,0,0,.45))}
+
+/* services: expanding columns */
+.svc{padding-block:var(--sec)}
+.cols{display:flex;gap:10px;height:min(600px,74vh);margin-top:clamp(36px,5vw,64px)}
+.col{flex:1 1 0;min-width:0;border-radius:28px;background:var(--ink2);position:relative;overflow:hidden;cursor:pointer;transition:flex-grow .6s var(--ease),background .35s,color .35s;box-shadow:inset 0 0 0 1px var(--wl)}
+.col.on{flex-grow:6;background:var(--hl);color:var(--ink);cursor:default;box-shadow:none}
+.col .vt{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-family:var(--disp);font-weight:800;font-size:clamp(22px,2vw,30px);white-space:nowrap;transition:opacity .25s}
+.col .n{position:absolute;top:22px;inset-inline:0;text-align:center;font-family:var(--disp);font-weight:700;color:var(--w3);font-size:16px;transition:opacity .2s}
+.col.on .vt,.col.on .n{opacity:0}
+.col .body{position:absolute;inset:0;width:min(900px,calc(100vw - var(--pad)*2 - 4*80px));padding:clamp(26px,3.4vw,54px);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.col.on .body{opacity:1;visibility:visible;transition:opacity .4s .3s,visibility 0s}
+.col h3{font-weight:900;font-size:clamp(36px,4.4vw,70px);line-height:1;letter-spacing:-.03em}
+.col p{font-size:clamp(18px,1.5vw,22px);margin-top:16px;max-width:20em;color:var(--t2)}
+.col .btn{margin-top:26px}
+.ov{width:min(380px,100%);background:var(--white);color:var(--ink);border-radius:20px;padding:24px 26px;box-shadow:0 34px 60px -30px rgba(11,15,30,.6);font-size:18px;justify-self:center}
+.ov small{display:block;font-size:15px;font-weight:700;color:var(--t2);margin-bottom:14px}
+.ov ul{list-style:none;display:grid;gap:10px}
+.ov li{display:flex;align-items:center;gap:10px;font-weight:600}
+.ov li::before{content:"";width:20px;height:20px;border-radius:5px;flex:none;background:var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0f1e' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.ov-sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.ov-sum b{font-family:var(--disp);font-weight:900;font-size:34px;font-variant-numeric:tabular-nums}
+.ov-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ov-steps i{height:12px;border-radius:6px;background:var(--paper2);position:relative;overflow:hidden}
+.ov-steps i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--f,0));transform-origin:right}
+.ov-row{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--t2)}
+.ov-row i{display:inline-block;width:10px;height:4px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+.k1{background:#d4b106}.k2{background:var(--ink)}
+.ov-ch{width:100%;overflow:visible}
+.ov-ch path{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--d,1)}
+.ov-ch .g1{stroke:#d4b106}.ov-ch .g2{stroke:var(--ink);stroke-width:2.5}
+.ov-pick{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:var(--paper2)}
+.ov-pick span{position:relative;z-index:1;text-align:center;font-weight:700;padding:10px 0;transition:color .3s}
+.ov-pick span.sel{color:var(--white)}
+.ov-pick em{position:absolute;top:4px;bottom:4px;right:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--ink);transform:translateX(calc(var(--x,0) * -100%))}
+.ov-note{font-size:15px!important;color:var(--t2);margin-top:12px!important}
+.ov-bars{display:grid;gap:14px}
+.ov-bars span{display:block;font-size:15px;color:var(--t2);margin-bottom:4px}
+.ov-bars i{display:block;height:18px;border-radius:9px;background:var(--ink);transform:scaleX(calc(var(--w) * var(--g,0)));transform-origin:right}
+.ov-bars i.b2{background:#d4b106}
+
+/* ---------- phone story ---------- */
+.how{position:relative}
+.how-pin{height:100svh;display:flex;align-items:center;overflow:hidden}
+.how-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.how-h{margin-top:16px}
+.caps{list-style:none;margin-top:44px;display:grid;gap:4px}
+.caps li{display:grid;grid-template-columns:3px 1fr;gap:20px;padding:14px 0;opacity:.5;transition:opacity .5s}
+.caps li.on{opacity:1}
+.caps li i{display:block;background:var(--line);border-radius:3px;overflow:hidden;position:relative}
+.caps li em{position:absolute;inset:0;background:var(--brass);transform:scaleY(var(--p,0));transform-origin:top}
+.caps b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(21px,1.8vw,27px)}
+.caps span{display:block;color:var(--t2);margin-top:4px}
+.stage{position:relative;height:min(720px,86svh);display:grid;place-items:center;perspective:1400px}
+.glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,164,100,.35),transparent 62%);filter:blur(10px)}
+.phone{position:relative;width:min(340px,72vw);aspect-ratio:9/19.3;border-radius:52px;padding:11px;background:linear-gradient(145deg,#2a3352,#0b1430 40%,#1a2344);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 0 0 1px rgba(11,20,48,.6),0 60px 120px -40px rgba(11,20,48,.7),0 30px 60px -30px rgba(11,20,48,.5);transform-style:preserve-3d;will-change:transform}
+.phone::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:64px;border-radius:0 3px 3px 0;background:#1a2344}
+.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#efeae2;display:flex;flex-direction:column;font-family:Assistant}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,transparent 28%);mix-blend-mode:screen}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;background:#f6f5f3;direction:ltr}
+.isl{width:86px;height:25px;border-radius:20px;background:#000}
+.sb .ic{display:flex;gap:3px;align-items:flex-end}.sb .ic i{width:3px;background:#111;border-radius:1px}.sb .ic i:nth-child(1){height:5px}.sb .ic i:nth-child(2){height:8px}.sb .ic i:nth-child(3){height:11px}
+.wa-h{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#f6f5f3;border-bottom:1px solid rgba(0,0,0,.06)}
+.wa-h .av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--brass2);display:grid;place-items:center;font-weight:700;font-size:15px}
+.wa-h b{display:block;font-size:14px;line-height:1.2}.wa-h small{font-size:11.5px;color:#667781}
+.chat{flex:1;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;justify-content:flex-end;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.day{align-self:center;font-size:11px;background:#fff;padding:3px 10px;border-radius:8px;color:#667781;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg{position:relative;max-width:82%;border-radius:10px;padding:7px 9px 16px;font-size:12.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg time{position:absolute;bottom:3px;left:8px;font-size:9.5px;color:#667781}
+.msg.out{align-self:flex-end;background:#d9fdd3;border-top-left-radius:2px}
+.msg.out time{left:auto;right:8px}
+.msg.in{align-self:flex-start;background:#fff;border-top-right-radius:2px}
+.msg.out:not(.txt){display:flex;align-items:center;gap:8px;min-width:170px}
+.msg .pdf{width:30px;height:36px;border-radius:4px;background:#e24c3f;color:#fff;font-size:8.5px;font-weight:800;display:grid;place-items:center;flex:none}
+.msg .pdf.img{background:#3b82c4}
+.msg b{display:block;font-size:12.5px}.msg small{font-size:10.5px;color:#667781}
+.msg.calc{min-width:170px}
+.msg.calc b{font-family:var(--disp);font-size:26px;font-weight:800;color:var(--ink);margin-top:2px}
+.msg.calc .bars{display:flex;gap:5px;align-items:flex-end;height:34px;margin-top:6px}
+.msg.calc .bars i{flex:1;height:calc(var(--h)*100%);background:var(--brass);border-radius:3px 3px 0 0;transform:scaleY(0);transform-origin:bottom}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ab;animation:tp 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-in{display:flex;align-items:center;gap:8px;padding:8px 10px 22px;background:#f6f5f3}
+.wa-in span{flex:1;height:34px;border-radius:18px;background:#fff;font-size:12.5px;color:#8696a0;display:flex;align-items:center;padding-inline:14px}
+.wa-in i{width:34px;height:34px;border-radius:50%;background:#25d366}
+.note{position:absolute;top:50px;right:10px;left:10px;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;background:rgba(250,250,250,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -14px rgba(0,0,0,.4)}
+.note .bk{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--brass2);display:grid;place-items:center;font-weight:800;flex:none}
+.note b{display:block;font-size:12.5px}.note small{font-size:11px;color:#667781}
+.note strong{margin-inline-start:auto;font-family:var(--disp);font-size:17px;color:var(--mint)}
+.dim{position:absolute;inset:0;background:rgba(11,20,48,.35);z-index:2;opacity:0;pointer-events:none}
+.doc{position:absolute;width:150px;padding:14px 14px 12px;border-radius:6px;background:#fffdf8;box-shadow:0 30px 50px -24px rgba(11,20,48,.5),0 2px 6px rgba(11,20,48,.08);transform:rotate(var(--r));z-index:2;font-size:12px}
+.doc .dk{display:block;width:26px;height:5px;border-radius:3px;background:var(--brass);margin-bottom:9px}
+.doc b{display:block;font-family:var(--disp);font-size:15px}
+.doc span{display:block;color:var(--t3);font-size:11.5px}
+.doc em{display:block;height:5px;border-radius:3px;background:var(--ivory2);margin-top:7px}
+.doc em.s{width:60%}
+.coins{position:absolute;inset:0;pointer-events:none;z-index:4}
+.coins i{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4e2b8,var(--brass) 60%,#9c7a3c);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+@media (max-width:1080px){
+ .how-pin{align-items:flex-start;padding-top:78px;position:relative}
+ .how-g{grid-template-columns:1fr;gap:10px}
+ .how-copy{display:contents}
+ .how-copy .idx,.how-h{display:none}
+ .stage{order:1;height:calc(100svh - 210px);min-height:380px}
+ .phone{width:auto;height:min(calc(100svh - 250px),520px)}
+ .caps{position:fixed;position:absolute;left:20px;right:20px;bottom:max(18px,env(safe-area-inset-bottom));margin:0;height:96px}
+ .caps li{position:absolute;inset:0;opacity:0;grid-template-columns:1fr;text-align:center;padding:10px 6px 0;transition:opacity .4s}
+ .caps li.on{opacity:1}
+ .caps li i{position:absolute;top:0;left:30%;right:30%;height:3px;display:block}
+ .caps li em{transform:scaleX(var(--p,0));transform-origin:right}
+ .doc{width:116px;padding:10px 10px 9px;font-size:11px}
+ .doc b{font-size:13px}
+ .d1{right:-2%!important;top:2%!important}.d2{left:-3%!important;top:14%!important}.d3{right:-3%!important;bottom:8%!important}.d4{left:-2%!important;bottom:2%!important}
+}
+
+
+.how{background:var(--paper);color:var(--ink);border-radius:36px;margin-inline:12px}
+.caps li em{background:var(--ink)}
+
+/* about */
+.about{padding-block:var(--sec)}
+.about .g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,7vw,120px);align-items:center}
+.portrait{position:relative;width:min(100%,420px);justify-self:center}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:999px 999px 28px 28px;background:var(--hl);transform:translate(-16px,16px)}
+.portrait img{position:relative;aspect-ratio:.8;width:100%;height:auto;object-fit:cover;object-position:50% 10%;border-radius:999px 999px 28px 28px}
+.about .p1{font-family:var(--disp);font-weight:700;font-size:clamp(24px,2.3vw,34px);line-height:1.32;margin-top:28px;letter-spacing:-.01em}
+.about .p2{color:var(--w2);margin-top:18px;max-width:30em}
+.prin{list-style:none;margin-top:34px;border-top:2px solid var(--white)}
+.prin li{padding:16px 0;border-bottom:1px solid var(--wl);font-weight:700;font-size:21px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.prin li span{font-weight:400;color:var(--w2);font-size:18px;text-align:left}
+.sign{display:flex;align-items:center;gap:18px;margin-top:30px}
+.sign svg{width:160px}.sign path{fill:none;stroke:var(--hl);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-in-out}
+.sign.on path{stroke-dashoffset:0}
+.sign p{font-size:16px;color:var(--w2);line-height:1.35}.sign b{display:block;color:var(--white);font-size:18px}
+
+/* messages: two rows drifting in opposite directions */
+.msgs{padding-block:0 var(--sec);overflow:hidden}
+.row{display:flex;width:max-content;gap:18px;margin-top:18px;animation:mq 70s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:84s}
+.msgs:hover .row{animation-play-state:paused}
+.row>div{display:flex;gap:18px;flex:none}
+@keyframes mq{to{transform:translateX(50%)}}
+.bub{flex:none;width:min(360px,78vw);background:var(--ink2);box-shadow:inset 0 0 0 1px var(--wl);border-radius:20px 4px 20px 20px;padding:16px 18px 30px;position:relative;font-size:19px;line-height:1.45}
+.bub b{display:block;font-size:15px;color:var(--hl);margin-bottom:2px}
+.bub time{position:absolute;bottom:9px;left:16px;font-size:12.5px;color:var(--w3);direction:ltr}
+.bub.y{background:var(--hl);color:var(--ink);box-shadow:none}.bub.y b{color:var(--ink)}.bub.y time{color:var(--t2)}
+.msgs small{display:block;margin-top:22px;color:var(--w3);font-size:15px}
+
+.faq{padding-block:0 var(--sec)}
+.faq .g{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:50px;border-top:2px solid var(--white)}
+.qa{border-bottom:1px solid var(--wl)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;text-align:right;font-family:var(--disp);font-weight:700;font-size:21px}
+.qa .pm{width:38px;height:38px;border-radius:50%;flex:none;position:relative;box-shadow:inset 0 0 0 1.5px var(--wl);transition:background .25s}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.qa .pm::after{transform:rotate(90deg)}
+.qa.open .pm{background:var(--hl);color:var(--ink);box-shadow:none}.qa.open .pm::after{transform:none}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa p{padding:0 0 24px;color:var(--w2);max-width:30em}
+
+.final{margin:0 12px;border-radius:36px;padding:clamp(70px,9vw,140px) var(--pad);text-align:center;background:var(--hl);color:var(--ink)}
+.final h2{font-size:clamp(46px,8vw,130px)}
+.final .sub{margin-inline:auto;color:var(--t2)}
+.final .ctas{justify-content:center;margin-top:38px}
+.final .b-line{box-shadow:inset 0 0 0 2px var(--ink)}.final .b-line::before{background:var(--ink)}.final .b-line:hover{color:var(--white)}
+footer{width:min(1280px,100% - var(--pad)*2);margin-inline:auto;padding:36px 0 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;font-size:17px;color:var(--w2)}
+footer b{display:block;color:var(--white);font-family:var(--disp);margin-bottom:6px}
+footer a{display:inline-block;padding-block:3px}footer a:hover{color:var(--hl)}
+footer .fine{grid-column:1/-1;border-top:1px solid var(--wl);padding-top:18px;font-size:15px;color:var(--w3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.proof{margin-top:22px;font-size:16.5px;color:var(--w2);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.proof span{color:var(--hl);letter-spacing:2px;font-size:15px}.proof b{color:var(--white)}
+.proof a{flex-basis:100%;color:var(--white);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hl);pointer-events:auto}
+.ready .hero .in>*:nth-child(5){transition-delay:.34s}
+
+/* quick check: the visitor marks what applies, WhatsApp gets the list */
+.ck{position:relative;background:var(--paper);color:var(--ink);border-radius:36px;margin:12px 12px 0;padding:clamp(54px,7vw,110px) var(--pad);user-select:none;-webkit-user-select:none;overflow:hidden}
+.ck-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,100px);align-items:center;width:min(1180px,100%);margin-inline:auto}
+.ck h2{font-size:clamp(38px,4.8vw,74px)}
+.ck-how{margin-top:18px;color:var(--t2);font-size:clamp(18px,1.4vw,21px);max-width:21em}
+.ck-lines{display:grid;gap:clamp(6px,1.2vw,14px)}
+.ck-ln{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.3vw,34px);line-height:1.3;cursor:pointer;touch-action:pan-y;padding-block:5px;letter-spacing:-.01em}
+.ck-tx{position:relative;z-index:0;padding-inline:2px}
+.ck-mk{position:absolute;top:6%;bottom:2%;left:calc(100% + 6px);right:-6px;background:var(--hl);z-index:-1;border-radius:3px 9px 4px 10px;transform:rotate(-.6deg);transition:left .5s var(--ease),right .5s var(--ease)}
+.ck-ln.drag .ck-mk{transition:none}
+.ck-ln.on .ck-mk{left:-6px;right:-6px}
+.ck-ln:nth-child(even) .ck-mk{transform:rotate(.5deg);border-radius:8px 3px 9px 4px}
+.ck-send{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ck-send p{font-size:17px;line-height:1.25;color:var(--t2)}
+.ck-send b{display:inline-block;font-family:var(--disp);font-size:26px;color:var(--ink);min-width:.7em;text-align:center}
+.ck-send b.pop{animation:ckpop .35s var(--ease)}
+@keyframes ckpop{40%{transform:scale(1.5)}}
+.ck-send .btn{opacity:.3;pointer-events:none}
+.ck-send.ok .btn{opacity:1;pointer-events:auto}
+.ck-note{margin-top:14px;font-size:15px;color:var(--t3)}
+.pk{transition:opacity .2s}.pk.vis{opacity:1!important}
+.pk svg{transform:rotate(28deg) scale(1.15)}
+
+/* accessibility menu + statements */
+.a11y-b{position:fixed;left:14px;bottom:18px;z-index:96;width:48px;height:48px;border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.6)}
+.a11y-b svg{width:26px;height:26px}
+.a11y-p{position:fixed;left:14px;bottom:76px;z-index:97;width:min(300px,calc(100vw - 28px));background:var(--white);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);display:none}
+.a11y-p.open{display:block}
+.a11y-p b{font-family:var(--disp);font-size:19px}
+.a11y-p button{display:flex;justify-content:space-between;align-items:center;width:100%;height:48px;padding-inline:14px;margin-top:8px;border-radius:12px;background:var(--paper);font-weight:600;font-size:16.5px;text-align:right}
+.a11y-p button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.a11y-p button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+.a11y-p button[aria-pressed=true] i{background:var(--hl);box-shadow:none}
+.a11y-p a{display:inline-block;margin-top:12px;font-size:15px;text-decoration:underline}
+html.a-big{font-size:118%}html.a-big body{font-size:21.5px}
+html.a-con{--w2:#fff;--w3:rgba(255,255,255,.85);--t2:#0b0f1e;--t3:rgba(11,15,30,.85);--wl:rgba(255,255,255,.5)}
+html.a-lnk a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+html.a-stop *,html.a-stop *::before,html.a-stop *::after{animation-play-state:paused!important}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 28px));max-height:84vh;color:var(--ink);background:var(--white);margin:auto}
+dialog::backdrop{background:rgba(5,8,18,.72)}
+.dg{padding:28px 26px;font-size:17px;line-height:1.55}
+.dg h3{font-size:26px;margin-bottom:10px}.dg p{margin-top:10px;color:var(--t2)}
+.dg .btn{margin-top:20px;height:50px}
+@media (max-width:1000px){
+ .ck{border-radius:26px;margin:8px 8px 0;padding:44px 22px 36px}
+ .ck-g{grid-template-columns:1fr;gap:22px}
+ .ck-r{display:contents}
+ .ck-send{order:3;margin-top:8px}.ck-note{order:4;margin-top:0}
+ .ck-send .btn{flex:1 1 auto}
+ .a11y-b{bottom:auto;top:84px;left:10px;width:44px;height:44px}
+ .a11y-p{bottom:auto;top:136px;left:10px}
+}
+
+/* motion layer */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
+.w>span{display:inline-block;will-change:transform}
+.hdr .bar{position:relative;overflow:hidden}
+.prog{position:absolute;bottom:0;inset-inline:0;height:3px;background:var(--hl);transform:scaleX(0);transform-origin:right}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px circle at var(--gx,24%) var(--gy,45%),rgba(255,216,74,.14),transparent 62%);pointer-events:none}
+.hg{position:relative;z-index:1}
+.orb{position:absolute;inset:-7% -10% 3% -10%;animation:spin 16s linear infinite;opacity:0}
+.ready .orb{opacity:1;transition:opacity .8s 1.4s}
+.orb i{position:absolute;top:-6px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--hl);box-shadow:0 0 18px 2px rgba(255,216,74,.7)}
+.orb i+i{top:auto;bottom:-4px;width:7px;height:7px;margin-left:-3px;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.call{animation:fl 5s ease-in-out 2.4s infinite}
+@keyframes fl{50%{translate:0 -9px}}
+.cols.auto .col.on::after{content:"";position:absolute;bottom:0;inset-inline:0;height:5px;background:var(--ink);transform-origin:right;animation:pg 5s linear both}
+@keyframes pg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ov{will-change:transform}
+.band{padding-top:var(--sec);overflow:hidden}
+.bl{display:flex;gap:.45em;width:max-content;font-family:var(--disp);font-weight:900;font-size:clamp(34px,6.6vw,104px);line-height:1.15;letter-spacing:-.03em;white-space:nowrap;will-change:transform}
+.bl .o{color:transparent;-webkit-text-stroke:2px var(--hl)}
+.rw{will-change:transform}
+.wm{display:flex;justify-content:center;direction:rtl;overflow:hidden;font-family:var(--disp);font-weight:900;font-size:31vw;line-height:.82;letter-spacing:-.04em;margin-top:clamp(40px,6vw,90px);color:transparent;-webkit-text-stroke:2px rgba(255,216,74,.55);padding-bottom:.06em}
+.wm span{display:block;will-change:transform}
+
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;bottom:4px;inset-inline:14px;height:2px;background:var(--hl);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:none;transform-origin:right}
+.bub{transition:transform .3s var(--ease)}
+.bub:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.portrait{overflow:visible}
+.prin li{transition:padding .3s var(--ease),color .3s}
+.prin li:hover{padding-inline-start:14px;color:var(--hl)}
+.qa button{transition:color .25s,padding .3s var(--ease)}
+.qa button:hover{color:var(--hl);padding-inline-start:10px}
+footer a{transition:color .2s,transform .3s var(--ease)}
+footer a:hover{transform:translateX(-6px)}
+.dock{display:none}
+
+@media (max-width:1000px){
+ body{font-size:18px}
+ .nav,.hdr .btn{display:none}.burger{display:block}
+ .hdr .bar{height:60px;padding-inline:7px 20px}
+ .hero{padding-block:96px 40px}
+ .hg{grid-template-columns:1fr;gap:30px}
+ .hp{width:min(72%,300px);order:-1}
+ .call{right:-14%;bottom:6%;padding:8px 16px 8px 9px}.call .ic{width:38px;height:38px}
+ h1{font-size:clamp(44px,12.6vw,60px)}
+ .lead{font-size:17.5px;margin-top:14px}
+ .ctas{margin-top:20px}.ctas .btn{height:54px;padding-inline:18px;font-size:16.5px;flex:1 1 auto}
+ .cols{flex-direction:column;height:auto}
+ .col{flex:none!important}
+ .col .n{display:none}
+ .col .vt{position:static;writing-mode:horizontal-tb;width:auto;padding:22px 24px;font-size:26px;opacity:1!important;display:flex;justify-content:space-between;align-items:center}
+ .col .vt::after{content:"+";font-weight:500;font-size:30px;line-height:1}
+ .col.on .vt{display:none}
+ .col .body{position:static;width:auto;display:none;grid-template-columns:1fr;gap:22px;padding:26px 24px;opacity:1;visibility:visible}
+ .col.on .body{display:grid}
+ .how{border-radius:26px;margin-inline:8px}
+ .about .g{grid-template-columns:1fr;gap:44px}
+ .portrait{width:min(60%,240px)}
+ .portrait::before{transform:translate(-9px,9px)}
+ .bl .o{-webkit-text-stroke-width:1.2px}
+ .band{padding-top:64px}
+ .about{padding-top:64px}
+ .prin li{flex-direction:column;gap:2px}.prin li span{text-align:right}
+ .faq .g{grid-template-columns:1fr}
+ .final{margin:0 8px;border-radius:26px}
+ footer{grid-template-columns:1fr;padding-bottom:100px}
+ .dock{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:95;padding:7px;border-radius:999px;background:var(--ink2);box-shadow:inset 0 0 0 1px var(--wl),0 18px 40px -14px rgba(0,0,0,.7);transform:translateY(170%);transition:transform .45s var(--ease)}
+ .dock.in{transform:none}
+ body.in-how .dock{transform:translateY(170%)}
+ .dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;font-weight:700;font-size:17px}
+ .dock a svg{width:19px;height:19px}
+ .dock a.wa{background:var(--hl);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<div id="pre" aria-hidden="true"><b>מאזן</b></div>
+
+<header class="hdr"><div class="bar">
+  <a href="#top" class="logo" aria-label="מאזן, לראש העמוד">מאזן</a>
+  <nav class="nav" aria-label="ניווט ראשי"><a href="#check">בדיקה מהירה</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
+  <a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לקבוע פגישה</a>
+  <i class="prog"></i><button class="burger" id="burger" aria-label="תפריט" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<nav class="mnav" aria-label="תפריט נייד"><a href="#check">בדיקה מהירה</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#about">מי אני</a><a href="#faq">שאלות</a><a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לקבוע פגישה בוואטסאפ</a></nav>
+
+<main id="top">
+<section class="hero" id="hero"><div class="wrap hg">
+  <div class="in">
+    <p class="place">רו״ח דניאל אלון, רמת גן</p>
+    <h1><span>רואה חשבון</span><span class="l2" id="l2"><span class="pen" aria-hidden="true"><svg viewBox="0 0 40 130"><rect x="10" y="3" width="20" height="14" rx="3" fill="#0c1020" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="4" y="14" width="32" height="84" rx="7" fill="#0c1020" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="4" y="40" width="32" height="22" fill="#ffe24a"/><rect x="9" y="97" width="22" height="16" rx="2" fill="#3a3f55"/><path d="M11 112h18l-3 18H14z" fill="#ffe24a" stroke="#0c1020" stroke-width="1"/></svg></span><span class="hl" id="h1hl">שעונה לטלפון.</span></span></h1>
+    <p class="lead">החזרי מס, דוחות שנתיים והנהלת חשבונות. מדברים איתי ישירות, ואני מסביר כל מספר עד שהוא ברור.</p>
+    <div class="ctas"><a class="btn b-hl" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לכתוב לדניאל בוואטסאפ</a><a class="btn b-linew" href="tel:0584673711" dir="ltr">058-467-3711</a></div>
+    <p class="proof"><span aria-hidden="true">★★★★★</span> <b>4.9</b> בגוגל, 127 ביקורות<a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a></p>
+  </div>
+  <figure class="hp"><div class="ring"></div><div class="orb"><i></i><i></i></div><div class="arch"><img src="img/portrait.webp" alt="רו״ח דניאל אלון במשרד" width="705" height="864" fetchpriority="high"></div>
+    <div class="call" id="call" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.2 0-2.5-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1A11.4 11.4 0 0 1 8.5 4c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg></span><span><b id="callT">שיחה נכנסת</b><small id="callS">לקוחה חדשה</small></span></div>
+  </figure>
+</div></section>
+
+<section class="ck" id="check"><div class="ck-g">
+  <div class="ck-r">
+    <div><h2>מה מכל זה נשמע כמו שלכם?</h2>
+    <p class="ck-how">סמנו בטוש את מה שנכון לגביכם. הרשימה נשלחת לדניאל בוואטסאפ, והוא חוזר אליכם עם תשובה.</p></div>
+    <div class="ck-send" id="ckSend"><a class="btn b-ink" id="ckWa" href="#" target="_blank" rel="noopener">לשלוח לדניאל בוואטסאפ</a><p>סימנתם <b id="ckN">0</b> <span id="ckT"></span></p></div>
+    <p class="ck-note">האתר לא שומר כלום. מה שסימנתם עובר רק להודעה שאתם שולחים.</p>
+  </div>
+  <div class="ck-lines" id="ckLines">
+    <p class="ck-ln"><span class="ck-tx">החלפתי עבודה באמצע השנה<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">לא הגשתי דוח כבר כמה שנים<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">פתחתי עסק ואני לא בטוח מה צריך<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">קיבלתי מכתב ממס הכנסה<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">מכרתי דירה, או שאני עומד למכור<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">נולד לנו ילד השנה<i class="ck-mk"></i></span></p>
+    <p class="ck-ln"><span class="ck-tx">אני משלם לרואה חשבון ולא מבין על מה<i class="ck-mk"></i></span></p>
+  </div>
+</div><span class="pen pk" aria-hidden="true"><svg viewBox="0 0 40 130"><rect x="10" y="3" width="20" height="14" rx="3" fill="#0c1020" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="4" y="14" width="32" height="84" rx="7" fill="#0c1020" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="4" y="40" width="32" height="22" fill="#ffe24a"/><rect x="9" y="97" width="22" height="16" rx="2" fill="#3a3f55"/><path d="M11 112h18l-3 18H14z" fill="#ffe24a" stroke="#0c1020" stroke-width="1"/></svg></span></section>
+
+<section class="svc" id="svc"><div class="wrap">
+  <h2>מה אני עושה בשבילכם.</h2>
+  <div class="cols" id="cols"><div class="col on" role="button" tabindex="0" aria-expanded="true"><span class="vt">החזרי מס</span><div class="body"><div><h3>החזרי מס</h3><p>לשכירים. בודקים עד שש שנים אחורה ומגישים בקשה על כל שנה.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%9E%D7%92%D7%99%D7%A2%20%D7%9C%D7%99%20%D7%94%D7%97%D7%96%D7%A8%20%D7%9E%D7%A1." target="_blank" rel="noopener">לבדוק אם מגיע לי החזר</a></div><div class="ov" data-k="refund"><small>נקודות זיכוי שלא נוצלו</small><ul><li>תרומה לעמותה</li><li>שנה חלקית ב־2022</li><li>שני מעסיקים ב־2023</li></ul><div class="ov-sum"><span>החזר משוער</span><b>₪<span class="ovc">0</span></b></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt">דוח שנתי</span><div class="body"><div><h3>דוח שנתי</h3><p>לעצמאים ולבעלי שליטה. מכינים, מסבירים כל שורה, ורק אז מגישים.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9B%D7%A0%D7%AA%20%D7%93%D7%95%D7%97%20%D7%A9%D7%A0%D7%AA%D7%99." target="_blank" rel="noopener">לשאול על דוח שנתי</a></div><div class="ov" data-k="steps"><small>דוח שנתי 2025</small><div class="ov-steps"><i></i><i></i><i></i><i></i></div><div class="ov-row"><span>מסמכים</span><span>בדיקה</span><span>אישור שלכם</span><span>הוגש</span></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt">הנהלת חשבונות</span><div class="body"><div><h3>הנהלת חשבונות</h3><p>מצלמים קבלה בנייד ושולחים. פעם ברבעון מקבלים עמוד אחד שמראה איפה העסק עומד.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%20%D7%94%D7%A0%D7%94%D7%9C%D7%AA%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%95%D7%AA%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">לשאול על הנהלת חשבונות</a></div><div class="ov" data-k="chart"><small>הכנסות מול הוצאות, 2026</small><svg viewBox="0 0 220 80" class="ov-ch"><path class="g1" pathLength="1" d="M4 66C30 60 40 46 62 48s34-18 56-22 30 6 50-8 30-12 48-14"/><path class="g2" pathLength="1" d="M4 72C30 70 46 66 66 67s34-6 54-8 34 2 50-2 30-4 46-6"/></svg><div class="ov-row"><span><i class="k1"></i>הכנסות</span><span><i class="k2"></i>הוצאות</span></div></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt">פתיחת עסק</span><div class="body"><div><h3>פתיחת עסק</h3><p>פטור, מורשה או חברה? עושים את החישוב יחד ופותחים מול כל הרשויות.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A4%D7%AA%D7%95%D7%97%20%D7%A2%D7%A1%D7%A7%20%D7%95%D7%9C%D7%90%20%D7%91%D7%98%D7%95%D7%97%20%D7%90%D7%99%D7%96%D7%94%20%D7%AA%D7%99%D7%A7%20%D7%9E%D7%AA%D7%90%D7%99%D7%9D%20%D7%9C%D7%99." target="_blank" rel="noopener">לבדוק איזה תיק מתאים לי</a></div><div class="ov" data-k="pick"><small>איזה תיק לפתוח?</small><div class="ov-pick"><span>פטור</span><span>מורשה</span><span>חברה</span><em></em></div><p class="ov-note">לפי מחזור של כ־280 אלף בשנה</p></div></div></div><div class="col" role="button" tabindex="0" aria-expanded="false"><span class="vt">ייעוץ לפני החלטה</span><div class="body"><div><h3>ייעוץ לפני החלטה</h3><p>מכירת דירה, בונוס או משיכת קרן. שיחה קצרה לפני, חוסכת הרבה אחרי.</p><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%9E%D7%A1%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%94%D7%97%D7%9C%D7%98%D7%94." target="_blank" rel="noopener">לשאול לפני שמחליטים</a></div><div class="ov" data-k="plan"><small>מס על משיכת קרן</small><div class="ov-bars"><div><span>בלי תכנון</span><i style="--w:1"></i></div><div><span>עם תכנון</span><i style="--w:.38" class="b2"></i></div></div></div></div></div></div>
+</div></section>
+
+<!-- 05 HOW (phone story) -->
+<section class="how" id="process">
+  <div class="how-pin" id="howPin">
+    <div class="wrap how-g">
+      <div class="how-copy">
+        
+        <h2 class="how-h">ככה זה עובד.</h2>
+        <ol class="caps" id="caps">
+          <li class="on"><i><em></em></i><div><b>שולחים צילום בוואטסאפ</b><span>טופס 106, קבלות, תלושים. מהנייד, בלי לסרוק.</span></div></li>
+          <li><i><em></em></i><div><b>דניאל בודק ומסביר</b><span>עובר על כל מסמך ומסביר במילים פשוטות.</span></div></li>
+          <li><i><em></em></i><div><b>הכסף נכנס לחשבון</b><span>מגישים, עוקבים, ומעדכנים אתכם עד הסוף.</span></div></li>
+        </ol>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="doc d1" style="right:2%;top:8%;--r:-8deg"><i class="dk"></i><b>טופס 106</b><span>2024 · מעסיק ראשי</span><em></em><em></em><em class="s"></em></div>
+        <div class="doc d2" style="left:0%;top:20%;--r:7deg"><i class="dk"></i><b>קבלה על תרומה</b><span>סעיף 46</span><em></em><em></em><em class="s"></em></div>
+        <div class="doc d3" style="right:6%;bottom:12%;--r:5deg"><i class="dk"></i><b>תלוש שכר</b><span>דצמבר</span><em></em><em></em><em class="s"></em></div>
+        <div class="doc d4" style="left:6%;bottom:6%;--r:-6deg"><i class="dk"></i><b>טופס 106</b><span>2023 · מעסיק שני</span><em></em><em></em><em class="s"></em></div>
+        <div class="glow"></div>
+        <div class="phone" id="phone">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="isl"></span><span class="ic"><i></i><i></i><i></i></span></div>
+            <div class="wa-h"><span class="av">ד</span><div><b>דניאל אלון · רו״ח</b><small id="waStatus">מחובר/ת</small></div></div>
+            <div class="chat" id="chat">
+              <div class="day">היום</div>
+              <div class="msg out f1"><span class="pdf">PDF</span><div><b>טופס 106 · 2024</b><small>1 עמוד · 180KB</small></div><time>09:12</time></div>
+              <div class="msg out f2"><span class="pdf">PDF</span><div><b>קבלה על תרומה</b><small>1 עמוד · 96KB</small></div><time>09:12</time></div>
+              <div class="msg out f3"><span class="pdf img">JPG</span><div><b>תלוש דצמבר</b><small>תמונה</small></div><time>09:13</time></div>
+              <div class="msg out f4"><span class="pdf">PDF</span><div><b>טופס 106 · 2023</b><small>1 עמוד · 172KB</small></div><time>09:13</time></div>
+              <div class="msg out txt f5">עבדתי בשני מקומות ב־2023. מגיע לי משהו?<time>09:14</time></div>
+              <div class="typing" id="typing"><i></i><i></i><i></i></div>
+              <div class="msg in txt r1">קיבלתי הכל. ב־2023 נוכה לך מס ביתר בשני המקומות, ויש גם זיכוי על התרומה.<time>11:02</time></div>
+              <div class="msg in calc r2"><small>החזר משוער · 2023</small><b>₪<span id="est">0</span></b><div class="bars"><i style="--h:.45"></i><i style="--h:.7"></i><i style="--h:.55"></i><i style="--h:1"></i></div><time>11:03</time></div>
+              <div class="msg in txt r3">אגיש השבוע ואעדכן אותך.<time>11:03</time></div>
+            </div>
+            <div class="wa-in"><span>הודעה</span><i></i></div>
+            <div class="note" id="bank"><span class="bk">₪</span><div><b>בנק · זיכוי בחשבון</b><small>החזר מס מרשות המסים</small></div><strong>+6,300</strong></div>
+            <div class="dim" id="dim"></div>
+          </div>
+        </div>
+        <div class="coins" id="coins"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band" aria-hidden="true"><div class="bl" id="b1"><span>פחות ניירת.</span><span class="o">יותר שקט.</span><span>פחות ניירת.</span><span class="o">יותר שקט.</span><span>פחות ניירת.</span><span class="o">יותר שקט.</span><span>פחות ניירת.</span><span class="o">יותר שקט.</span></div><div class="bl" id="b2"><span>שאלה אחת.</span><span class="o">תשובה ברורה.</span><span>שאלה אחת.</span><span class="o">תשובה ברורה.</span><span>שאלה אחת.</span><span class="o">תשובה ברורה.</span><span>שאלה אחת.</span><span class="o">תשובה ברורה.</span></div></section>
+
+<section class="about" id="about"><div class="wrap g">
+  <figure class="portrait"><img src="img/portrait.webp" alt="רו״ח דניאל אלון במשרד" loading="lazy" width="705" height="864"></figure>
+  <div>
+    <h2>נעים מאוד, דניאל.</h2>
+    <p class="p1">עשר שנים עבדתי במשרד גדול בתל אביב. שם הבנתי שלקוח שלא מכיר את רואה החשבון שלו גם לא מבין על מה הוא חותם.</p>
+    <p class="p2">אז פתחתי משרד קטן, שבו מדברים איתי ישירות. היום רוב מי שמגיע אליי מגיע מהמלצה, ונשאר.</p>
+    <ul class="prin"><li>אותו רואה חשבון כל שנה<span>לא מעבירים אתכם מפקיד לפקיד</span></li><li>מחיר סגור מראש<span>יודעים כמה זה עולה לפני שמתחילים</span></li><li>מסבירים כל שורה<span>לא חותמים על דוח שלא הבנתם</span></li></ul>
+    <div class="sign io2"><svg viewBox="0 0 220 70" aria-hidden="true"><path pathLength="1" d="M8 48c10-2 18-14 24-26 3-6 6-10 8-8 3 3-5 22-3 30 2 7 9-6 13-12s8-6 8 0-4 12 1 12 10-14 16-16 4 10 9 10 9-12 14-12-2 13 4 13c8 0 10-16 18-18 5-1 2 12 8 12 7 0 9-10 15-10M60 60c40-4 90-6 150-10"/></svg><p><b>דניאל אלון</b>רואה חשבון, חבר לשכת רואי החשבון</p></div>
+  </div>
+</div></section>
+
+<section class="msgs" id="msgs">
+  <div class="wrap"><h2>מה לקוחות כותבים לי.</h2></div>
+  <div class="rw" style="margin-top:32px"><div class="row"><div><div class="bub "><b>נועה</b>דניאל תודה!! הכסף נכנס היום לחשבון 🙏<time>10:42</time></div><div class="bub y"><b>אבי</b>6,300 ₪ על שנים שחשבתי שאין בהן כלום. לא האמנתי<time>21:48</time></div><div class="bub "><b>אורי</b>סוף סוף אני מבין מה כתוב בדוח. תודה על הסבלנות<time>18:05</time></div><div class="bub "><b>יוסי</b>פתחנו את החברה. בלי החישוב שלך הייתי נשאר עוסק עוד שנה<time>09:30</time></div><div class="bub "><b>נועה</b>דניאל תודה!! הכסף נכנס היום לחשבון 🙏<time>10:42</time></div><div class="bub y"><b>אבי</b>6,300 ₪ על שנים שחשבתי שאין בהן כלום. לא האמנתי<time>21:48</time></div><div class="bub "><b>אורי</b>סוף סוף אני מבין מה כתוב בדוח. תודה על הסבלנות<time>18:05</time></div><div class="bub "><b>יוסי</b>פתחנו את החברה. בלי החישוב שלך הייתי נשאר עוסק עוד שנה<time>09:30</time></div></div><div aria-hidden="true"><div class="bub "><b>נועה</b>דניאל תודה!! הכסף נכנס היום לחשבון 🙏<time>10:42</time></div><div class="bub y"><b>אבי</b>6,300 ₪ על שנים שחשבתי שאין בהן כלום. לא האמנתי<time>21:48</time></div><div class="bub "><b>אורי</b>סוף סוף אני מבין מה כתוב בדוח. תודה על הסבלנות<time>18:05</time></div><div class="bub "><b>יוסי</b>פתחנו את החברה. בלי החישוב שלך הייתי נשאר עוסק עוד שנה<time>09:30</time></div><div class="bub "><b>נועה</b>דניאל תודה!! הכסף נכנס היום לחשבון 🙏<time>10:42</time></div><div class="bub y"><b>אבי</b>6,300 ₪ על שנים שחשבתי שאין בהן כלום. לא האמנתי<time>21:48</time></div><div class="bub "><b>אורי</b>סוף סוף אני מבין מה כתוב בדוח. תודה על הסבלנות<time>18:05</time></div><div class="bub "><b>יוסי</b>פתחנו את החברה. בלי החישוב שלך הייתי נשאר עוסק עוד שנה<time>09:30</time></div></div></div></div>
+  <div class="rw"><div class="row r2"><div><div class="bub "><b>שירה</b>הבן שלי השתחרר, נתתי לו את המספר שלך. הוא כבר הגיש<time>16:02</time></div><div class="bub y"><b>מיכל</b>תודה על התשובה ביום שישי, לא ציפיתי<time>12:17</time></div><div class="bub "><b>תמר</b>קיבלתי את הסיכום הרבעוני. עמוד אחד ואני יודעת איפה אני עומדת<time>08:55</time></div><div class="bub "><b>דוד</b>תודה על השיחה. הכל הרבה יותר ברור עכשיו<time>19:20</time></div><div class="bub "><b>שירה</b>הבן שלי השתחרר, נתתי לו את המספר שלך. הוא כבר הגיש<time>16:02</time></div><div class="bub y"><b>מיכל</b>תודה על התשובה ביום שישי, לא ציפיתי<time>12:17</time></div><div class="bub "><b>תמר</b>קיבלתי את הסיכום הרבעוני. עמוד אחד ואני יודעת איפה אני עומדת<time>08:55</time></div><div class="bub "><b>דוד</b>תודה על השיחה. הכל הרבה יותר ברור עכשיו<time>19:20</time></div></div><div aria-hidden="true"><div class="bub "><b>שירה</b>הבן שלי השתחרר, נתתי לו את המספר שלך. הוא כבר הגיש<time>16:02</time></div><div class="bub y"><b>מיכל</b>תודה על התשובה ביום שישי, לא ציפיתי<time>12:17</time></div><div class="bub "><b>תמר</b>קיבלתי את הסיכום הרבעוני. עמוד אחד ואני יודעת איפה אני עומדת<time>08:55</time></div><div class="bub "><b>דוד</b>תודה על השיחה. הכל הרבה יותר ברור עכשיו<time>19:20</time></div><div class="bub "><b>שירה</b>הבן שלי השתחרר, נתתי לו את המספר שלך. הוא כבר הגיש<time>16:02</time></div><div class="bub y"><b>מיכל</b>תודה על התשובה ביום שישי, לא ציפיתי<time>12:17</time></div><div class="bub "><b>תמר</b>קיבלתי את הסיכום הרבעוני. עמוד אחד ואני יודעת איפה אני עומדת<time>08:55</time></div><div class="bub "><b>דוד</b>תודה על השיחה. הכל הרבה יותר ברור עכשיו<time>19:20</time></div></div></div></div>
+  <div class="wrap"><small>הודעות לדוגמה. באתר האמיתי יופיעו צילומי מסך של לקוחות, באישורם.</small></div>
+</section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <h2>שאלות לפני שמתחילים.</h2>
+  <div class="g">
+    <div>
+      <div class="qa"><button aria-expanded="false">כמה עולה פגישת היכרות?<span class="pm"></span></button><div class="ans"><div><p>שום דבר. בפגישה הראשונה מבינים את המצב, ואם יש עבודה, מקבלים הצעת מחיר מסודרת.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">כמה שנים אחורה אפשר לבקש החזר מס?<span class="pm"></span></button><div class="ans"><div><p>בדרך כלל עד שש שנים אחורה. בשיחה קצרה נבדוק אילו שנים רלוונטיות לכם.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">כמה עולה דוח שנתי?<span class="pm"></span></button><div class="ans"><div><p>זה תלוי בהיקף: כמה מקורות הכנסה יש, והאם יש עסק או נכסים. אחרי שיחת ההיכרות מקבלים מחיר סגור.</p></div></div></div>
+    </div>
+    <div>
+      <div class="qa"><button aria-expanded="false">אפשר לעבוד איתך בלי להגיע למשרד?<span class="pm"></span></button><div class="ans"><div><p>כן. רוב הלקוחות שולחים מסמכים בוואטסאפ או במייל, והפגישות נעשות בטלפון או בזום.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">אני כבר עובד עם רואה חשבון. אפשר לעבור?<span class="pm"></span></button><div class="ans"><div><p>בטח. אני מטפל בהעברת התיק, כולל ייפוי הכוח מול הרשויות.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">צריך להביא את כל הניירת לפגישה הראשונה?<span class="pm"></span></button><div class="ans"><div><p>לא. מתחילים משיחה. אחריה תקבלו רשימה קצרה של מה שבאמת צריך.</p></div></div></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="final"><h2>יש לכם שאלה על מס? תשאלו.</h2><p class="sub">שיחה של 20 דקות, בלי התחייבות.</p>
+  <div class="ctas"><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a><a class="btn b-line" href="tel:0584673711">058-467-3711</a></div></section>
+<div class="wm" aria-hidden="true"><span>מ</span><span>א</span><span>ז</span><span>ן</span></div>
+<footer>
+  <div><b>מאזן, רו״ח דניאל אלון</b>החזרי מס, דוחות שנתיים, הנהלת חשבונות וייעוץ מס.</div>
+  <div><b>משרד</b>רחוב הדוגמה 12, רמת גן<br>א׳–ה׳, 8:30–18:00<br><a href="https://waze.com/ul?q=%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F" target="_blank" rel="noopener">לנווט עם Waze</a></div>
+  <div><b>יצירת קשר</b><a href="tel:0584673711" dir="ltr">058-467-3711</a><br><a href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">וואטסאפ</a></div>
+  <div class="fine"><span>© 2026 מאזן. אתר דוגמה, השמות והנתונים להמחשה.</span><span><a href="#" data-dlg="dA">הצהרת נגישות</a>   <a href="#" data-dlg="dP">מדיניות פרטיות</a></span></div>
+</footer>
+<nav class="dock" id="dock" aria-label="יצירת קשר"><a href="tel:0584673711"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>להתקשר</a><a class="wa" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">וואטסאפ</a></nav>
+
+<button class="a11y-b" id="a11yB" aria-label="תפריט נגישות" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.2" r="2.2"/><path d="M20 8.2c-2.6.7-5.3 1-8 1s-5.400-.3-8-1l-.5 2c1.900.5 3.800.8 5.500 1v3.300L7 21l1.900.7 2.600-5.700h1l2.600 5.700L17 21l-2-6.500v-3.300c1.700-.2 3.600-.5 5.500-1z"/></svg></button>
+<div class="a11y-p" id="a11yP" role="dialog" aria-label="התאמות נגישות"><b>התאמות נגישות</b>
+  <button data-c="a-big" aria-pressed="false">טקסט גדול יותר<i></i></button><button data-c="a-con" aria-pressed="false">ניגודיות גבוהה<i></i></button><button data-c="a-lnk" aria-pressed="false">קו מתחת לקישורים<i></i></button><button data-c="a-stop" aria-pressed="false">לעצור תנועה<i></i></button>
+  <a href="#" data-dlg="dA">הצהרת נגישות</a></div>
+<dialog id="dA"><div class="dg"><h3>הצהרת נגישות</h3><p>האתר נבנה לפי תקן ישראלי 5568 והנחיות WCAG ברמה AA: ניווט מלא במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות, ותפריט התאמות (טקסט גדול, ניגודיות, עצירת תנועה).</p><p>נתקלתם בבעיה? כתבו או התקשרו לדניאל אלון, 058-467-3711, ונטפל בה.</p><p>המשרד: רחוב הדוגמה 12, רמת גן. יש חניית נכים וכניסה בלי מדרגות.</p><p>נוסח לדוגמה. לפני עלייה לאוויר צריך לעדכן אותו לפי המשרד האמיתי.</p><button class="btn b-ink" data-close>לסגור</button></div></dialog>
+<dialog id="dP"><div class="dg"><h3>מדיניות פרטיות</h3><p>האתר לא אוסף ולא שומר מידע אישי. אין בו טפסים ואין בו הרשמה.</p><p>כשאתם לוחצים על וואטסאפ או על מספר הטלפון, הפנייה עוברת ישירות מהמכשיר שלכם אל המשרד. מה שסימנתם בבדיקה המהירה נכנס רק להודעה שאתם בוחרים לשלוח.</p><p>נוסח לדוגמה.</p><button class="btn b-ink" data-close>לסגור</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const lenis=null,HAS=!!window.gsap;
+/* load */
+const pre=$('#pre');
+function hero(){const t=$('#h1hl'),pen=$('#l2 .pen');if(RM||!HAS){t.style.backgroundSize='100% 100%';return;}
+  const c=pen.offsetParent.getBoundingClientRect(),r=t.getBoundingClientRect(),sx=r.right-c.left+4,ex=r.left-c.left-2,y=r.top-c.top+r.height*.62,o={p:0};
+  gsap.set(pen,{x:sx+70,y:y-90,opacity:0});
+  gsap.timeline().to(pen,{opacity:1,duration:.15},0).to(pen,{x:sx,duration:.46,ease:'power2.inOut'},0).to(pen,{y:y-120,rotation:-10,duration:.23,ease:'power2.out'},0).to(pen,{y:y,rotation:0,duration:.23,ease:'power2.in'},.23)
+   .to(pen,{scaleY:.86,scaleX:1.1,duration:.07}).to(pen,{scaleY:1,scaleX:1,duration:.18,ease:'power2.out'})
+   .to(pen,{x:ex,duration:.62,ease:'power2.inOut'},'>-0.05').to(o,{p:1,duration:.62,ease:'power2.inOut',onUpdate:()=>t.style.backgroundSize=(o.p*100)+'% 100%'},'<')
+   .to(pen,{y:y-18,x:ex-16,rotation:8,duration:.3,ease:'power2.out'}).to(pen,{opacity:0,y:y-60,duration:.5,ease:'power2.out'},'+=1.2');}
+const start=()=>{pre.classList.add('out');document.body.classList.add('ready');window.__t0=performance.now();setTimeout(hero,RM?0:650);setTimeout(()=>pre.remove(),900);};
+if(RM)start();else{requestAnimationFrame(()=>pre.classList.add('go'));setTimeout(start,950);}
+(function(){const c=$('#call'),T=$('#callT'),S=$('#callS');if(!c)return;const who=['לקוחה חדשה','אורי, נגר','מיכל, מעצבת'];let k=0,iv;
+  const run=()=>{clearInterval(iv);T.textContent='שיחה נכנסת';S.textContent=who[k++%who.length];c.classList.add('ringing');
+    setTimeout(()=>{c.classList.remove('ringing');T.textContent='דניאל ענה';let s=0;S.textContent='00:00';iv=setInterval(()=>{s++;S.textContent='00:'+String(s).padStart(2,'0');if(s>=9)clearInterval(iv);},1000);},RM?0:2400);};
+  setTimeout(run,RM?0:2600);if(!RM)setInterval(run,14000);})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -22% 0px'});
+$$('.io2').forEach(e=>io.observe(e));
+$('#burger').addEventListener('click',()=>{const o=document.body.classList.toggle('menu');$('#burger').setAttribute('aria-expanded',o);});
+$$('.mnav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu');$('#burger').setAttribute('aria-expanded','false');}));
+$$('a[href^="#"]:not([data-dlg])').forEach(l=>l.addEventListener('click',e=>{if(l.getAttribute('href')==='#')return;const t=$(l.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}));
+/* little documents */
+function ovPlay(o){if(!o)return;const k=o.dataset.k;
+  if(RM||!HAS){$$('.ov-steps i',o).forEach(x=>x.style.setProperty('--f',1));$$('path',o).forEach(x=>x.style.setProperty('--d',0));$$('.ov-bars i',o).forEach(x=>x.style.setProperty('--g',1));const c=$('.ovc',o);if(c)c.textContent='4,800';return;}
+  if(k==='refund'){gsap.fromTo($$('li',o),{x:18,opacity:0},{x:0,opacity:1,stagger:.2,duration:.5,delay:.35,ease:'power3.out'});const c=$('.ovc',o),v={n:0};gsap.to(v,{n:4800,duration:1.3,delay:.9,ease:'power2.out',onUpdate:()=>c.textContent=Math.round(v.n).toLocaleString('en-US')});}
+  if(k==='steps')$$('.ov-steps i',o).forEach((x,i)=>gsap.fromTo(x,{'--f':0},{'--f':1,duration:.45,delay:.5+i*.4,ease:'power2.inOut'}));
+  if(k==='chart')gsap.fromTo($$('path',o),{'--d':1},{'--d':0,duration:1.5,stagger:.2,delay:.4,ease:'power2.inOut'});
+  if(k==='pick'){const sp=$$('.ov-pick span',o),em=$('.ov-pick em',o);[0,2,1].forEach((x,i)=>gsap.to(em,{'--x':x,duration:.5,delay:.5+i*.7,ease:'power3.inOut',onStart:()=>sp.forEach((a,j)=>a.classList.toggle('sel',j===x))}));}
+  if(k==='plan')gsap.fromTo($$('.ov-bars i',o),{'--g':0},{'--g':1,duration:1,stagger:.35,delay:.4,ease:'power3.out'});}
+/* services: the column you point at opens */
+(function(){const cols=$$('#cols .col');let seen=false;
+  const box=$('#cols');let tm=0;const stop=()=>{clearInterval(tm);tm=0;box.classList.remove('auto');};
+  const open=c=>{if(c.classList.contains('on'))return;cols.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-expanded',x===c);});ovPlay($('.ov',c));if(HAS&&!RM){gsap.fromTo($$('.body>div:first-child>*',c),{y:34,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out',stagger:.09,delay:.28,clearProps:'transform,opacity'});gsap.fromTo($('.ov',c),{y:50,opacity:0,scale:.92},{y:0,opacity:1,scale:1,duration:.8,ease:'power3.out',delay:.3});}if(innerWidth<=1000)setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),50);};
+  cols.forEach(c=>{c.addEventListener('click',()=>{stop();open(c);});c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){stop();open(c);}});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});});
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();ovPlay($('.col.on .ov'));if(!RM&&innerWidth>1000){box.classList.add('auto');tm=setInterval(()=>{const r=box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const i=cols.findIndex(x=>x.classList.contains('on'));open(cols[(i+1)%cols.length]);},5000);}}},{threshold:.4}).observe($('#cols'));})();
+
+/* quick check with the marker */
+(function(){const box=$('#check'),pen=$('.pk',box),cnt=$('#ckN'),send=$('#ckSend'),lines=$$('.ck-ln',box);let touched=false;
+  box.addEventListener('pointerdown',()=>{touched=true;},true);
+  const upd=()=>{const on=lines.filter(l=>l.classList.contains('on'));cnt.textContent=on.length;cnt.classList.remove('pop');void cnt.offsetWidth;cnt.classList.add('pop');
+    send.classList.toggle('ok',on.length>0);$('#ckT').textContent=on.length===0?'שורות. גררו אצבע על שורה, או געו בה':on.length===1?'דבר אחד לבדוק':'דברים לבדוק';
+    $('#ckWa').href='https://wa.me/972584673711?text='+encodeURIComponent('היי דניאל, סימנתי באתר:\n'+on.map(l=>'• '+l.textContent.trim()).join('\n'));};
+  const penTo=e=>{const r=box.getBoundingClientRect();pen.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px)';};
+  lines.forEach(l=>{const tx=$('.ck-tx',l),mk=$('.ck-mk',l);let d=null;
+    l.addEventListener('pointerdown',e=>{const r=tx.getBoundingClientRect();d={x0:e.clientX,min:e.clientX,max:e.clientX,r,was:l.classList.contains('on'),moved:false};try{l.setPointerCapture(e.pointerId);}catch(_){}penTo(e);pen.classList.add('vis');});
+    l.addEventListener('pointermove',e=>{if(!d){if(e.pointerType==='mouse'){penTo(e);pen.classList.add('vis');}return;}penTo(e);
+      if(!d.moved&&Math.abs(e.clientX-d.x0)<8)return;d.moved=true;if(d.was)return;l.classList.add('drag');
+      d.min=Math.max(d.r.left-6,Math.min(d.min,e.clientX));d.max=Math.min(d.r.right+6,Math.max(d.max,e.clientX));
+      mk.style.left=(d.min-d.r.left)+'px';mk.style.right=(d.r.right-d.max)+'px';});
+    const end=()=>{if(!d)return;const cov=(d.max-d.min)/d.r.width;l.classList.remove('drag');mk.style.left=mk.style.right='';
+      if(!d.moved)l.classList.toggle('on');else if(!d.was&&cov>.45){l.classList.add('on');navigator.vibrate&&navigator.vibrate(12);}
+      l.setAttribute('aria-checked',l.classList.contains('on'));d=null;pen.classList.remove('vis');upd();};
+    l.addEventListener('pointerup',end);l.addEventListener('pointercancel',end);l.addEventListener('pointerleave',()=>{if(!d)pen.classList.remove('vis');});
+    l.tabIndex=0;l.setAttribute('role','checkbox');l.setAttribute('aria-checked','false');
+    l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.classList.toggle('on');l.setAttribute('aria-checked',l.classList.contains('on'));upd();}});});
+  upd();
+  /* the first time the section is on screen, the marker shows the gesture on one line and takes it back */
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(RM||touched)return;const l=lines[0],mk=$('.ck-mk',l);
+    setTimeout(()=>{if(touched)return;const r=$('.ck-tx',l).getBoundingClientRect(),b=box.getBoundingClientRect(),y=r.top-b.top+r.height*.7;
+      pen.style.transition='opacity .2s,transform .8s cubic-bezier(.6,0,.3,1)';pen.style.transform='translate('+(r.right-b.left+50)+'px,'+(y-60)+'px)';pen.classList.add('vis');
+      setTimeout(()=>{pen.style.transform='translate('+(r.right-b.left+4)+'px,'+y+'px)';},60);
+      setTimeout(()=>{if(touched)return;mk.style.transitionDuration='.8s';l.classList.add('on');pen.style.transform='translate('+(r.left-b.left-4)+'px,'+y+'px)';},800);
+      setTimeout(()=>{pen.classList.remove('vis');pen.style.transition='';mk.style.transitionDuration='';},1800);
+      setTimeout(()=>{if(!touched)l.classList.remove('on');},3000);},500);},{threshold:.45}).observe($('#ckLines'));})();
+/* accessibility menu and statements */
+(function(){const b=$('#a11yB'),p=$('#a11yP');b.addEventListener('click',()=>{const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  $$('button',p).forEach(x=>x.addEventListener('click',()=>{const on=document.documentElement.classList.toggle(x.dataset.c);x.setAttribute('aria-pressed',on);
+    if(x.dataset.c==='a-stop'&&window.gsap)gsap.globalTimeline.timeScale(on?1000:1);if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),80);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){p.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+  $$('[data-dlg]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();p.classList.remove('open');$('#'+a.dataset.dlg).showModal();}));
+  $$('dialog').forEach(d=>{$('[data-close]',d).addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});});})();
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),450);}));
+(function(){const d=$('#dock');new IntersectionObserver(es=>es.forEach(e=>d.classList.toggle('in',!e.isIntersecting))).observe($('#hero'));})();
+if(!HAS)return;
+gsap.registerPlugin(ScrollTrigger);
+/* phone story: pinned scrollytelling (scrub) */
+(function(){
+  const outs=$$('#chat .msg.out'),ins=$$('#chat .msg.in'),typing=$('#typing'),caps=$$('#caps li'),docs=$$('.doc');
+  const all=[...outs,typing,...ins];gsap.set(all,{display:'none'});
+  gsap.set('#bank',{yPercent:-160,opacity:0});
+  const coins=$('#coins');for(let i=0;i<14;i++){const c=document.createElement('i');coins.appendChild(c);}
+  const cs=$$('#coins i');gsap.set(cs,{opacity:0,scale:0});
+  const est={v:0};
+  ScrollTrigger.create({trigger:'#howPin',start:'top 60%',end:()=>'+='+innerHeight*(innerWidth>1080?3.6:3),onToggle:x=>document.body.classList.toggle('in-how',x.isActive)});
+  const setCap=(k,p)=>{caps.forEach((c,i)=>{c.classList.toggle('on',i===k);c.style.setProperty('--p',i<k?1:i===k?p:0);});};
+  if(RM){gsap.set(all,{display:'flex'});gsap.set(typing,{display:'none'});$('#est').textContent='6,300';gsap.set('#bank',{yPercent:0,opacity:1});return;}
+  const show=el=>({display:el.classList.contains('txt')||el.classList.contains('calc')?'block':'flex'});
+  const T=gsap.timeline({defaults:{ease:'power2.out'},scrollTrigger:{trigger:'#howPin',refreshPriority:1,start:'top top',end:()=>'+='+innerHeight*(innerWidth>1080?3.2:2.6),pin:true,scrub:.7,anticipatePin:1,invalidateOnRefresh:true,
+    onUpdate:s=>{const p=s.progress;const k=p<.42?0:p<.7?1:2;const lp=k===0?p/.42:k===1?(p-.42)/.28:(p-.7)/.3;setCap(k,Math.min(1,lp));}}});
+  T.fromTo('#phone',{rotateY:-22,rotateX:8,y:60,scale:.92},{rotateY:-8,rotateX:2,y:0,scale:1,duration:1,ease:'power2.out'},0)
+   .from(docs,{opacity:0,scale:.7,y:40,stagger:.15,duration:.6},0);
+  // phase 1: each document flies into the phone, becomes a sent file
+  const pr=()=>$('#phone').getBoundingClientRect();
+  docs.forEach((d,i)=>{
+    const t=1+i*.75;
+    T.to(d,{x:()=>{const a=d.getBoundingClientRect(),b=pr();return (b.left+b.width/2)-(a.left+a.width/2)-gsap.getProperty(d,'x')*0;},
+            y:()=>{const a=d.getBoundingClientRect(),b=pr();return (b.top+b.height*.62)-(a.top+a.height/2);},
+            scale:.15,rotate:0,opacity:0,duration:.7,ease:'power2.out'},t)
+     .set(outs[i],show(outs[i]),t+.62)
+     .fromTo(outs[i],{opacity:0,y:14,scale:.94},{opacity:1,y:0,scale:1,duration:.3},t+.62);
+  });
+  T.set(outs[4],{display:'block'},4.2).fromTo(outs[4],{opacity:0,y:14},{opacity:1,y:0,duration:.3},4.2);
+  // phase 2: Daniel types, answers, estimate grows
+  T.to('#phone',{rotateY:0,rotateX:0,duration:1.2,ease:'none'},4.4)
+   .set(typing,{display:'flex'},4.7).fromTo(typing,{opacity:0},{opacity:1,duration:.2},4.7)
+   .add(()=>{$('#waStatus').textContent='מקליד/ה...';},4.7)
+   .set(typing,{display:'none'},5.5).add(()=>{$('#waStatus').textContent='מחובר/ת';},5.5)
+   .set(ins[0],{display:'block'},5.5).fromTo(ins[0],{opacity:0,y:14},{opacity:1,y:0,duration:.3},5.5)
+   .set(ins[1],{display:'block'},6.1).fromTo(ins[1],{opacity:0,y:14},{opacity:1,y:0,duration:.3},6.1)
+   .to(est,{v:6300,duration:.9,ease:'power1.out',onUpdate:()=>{$('#est').textContent=Math.round(est.v).toLocaleString('en-US');}},6.2)
+   .to('.msg.calc .bars i',{scaleY:1,stagger:.12,duration:.5},6.3)
+   .set(ins[2],{display:'block'},7.1).fromTo(ins[2],{opacity:0,y:14},{opacity:1,y:0,duration:.3},7.1);
+  // phase 3: bank notification drops, coins burst, phone turns to the reader
+  T.to('#dim',{opacity:1,duration:.4},8)
+   .to('#bank',{yPercent:0,opacity:1,duration:.6,ease:'power3.out'},8.1)
+   .to('#phone',{rotateY:10,rotateX:-3,scale:1.04,duration:1.4,ease:'none'},8)
+   .to(cs,{opacity:1,scale:()=>.6+Math.random()*.8,x:()=>gsap.utils.random(-260,260),y:()=>gsap.utils.random(-300,200),rotate:()=>gsap.utils.random(-180,180),duration:1,stagger:.02,ease:'power3.out'},8.3)
+   .to(cs,{opacity:0,y:'+=80',duration:.6,stagger:.02,ease:'power2.out'},9.3)
+   .to({},{duration:.4});
+})();
+
+
+
+if(!RM){
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* headings: every word rises out of its own line */
+  $$('main h2, .final h2').filter(h=>!h.closest('.how')).forEach(h=>{
+    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>'<span class="w"><span>'+w+'</span></span>').join(' ');
+    gsap.from($$('.w>span',h),{yPercent:115,rotate:4,duration:1,ease:'power4.out',stagger:.07,scrollTrigger:{trigger:h,start:'top 88%',once:true}});});
+  /* reading progress in the header */
+  gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  /* hero: light follows the pointer, layers separate on scroll */
+  const he=$('#hero');
+  if(fine){he.addEventListener('pointermove',e=>{const r=he.getBoundingClientRect();he.style.setProperty('--gx',(e.clientX-r.left)+'px');he.style.setProperty('--gy',(e.clientY-r.top)+'px');
+      const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;gsap.to('.hp .arch',{x:dx*-22,y:dy*-16,duration:.9,ease:'power3.out'});gsap.to('.hp .ring',{x:dx*26,y:dy*18,duration:1.1,ease:'power3.out',overwrite:'auto'});});}
+  gsap.to('.hero .in',{y:-90,opacity:.15,ease:'none',scrollTrigger:{trigger:he,start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hp',{y:110,scale:.93,ease:'none',scrollTrigger:{trigger:he,start:'top top',end:'bottom top',scrub:true}});
+  /* services: columns rise one after the other; the open document leans toward the pointer */
+  gsap.from('#cols .col',{y:110,opacity:0,duration:1,ease:'power4.out',stagger:.09,clearProps:'transform,opacity',scrollTrigger:{trigger:'#cols',start:'top 82%',once:true}});
+  if(fine){const cb=$('#cols');cb.addEventListener('pointermove',e=>{const o=$('.col.on .ov',cb);if(!o)return;const r=o.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;
+      gsap.to(o,{rotateY:Math.max(-1,Math.min(1,dx))*12,rotateX:Math.max(-1,Math.min(1,dy))*-10,transformPerspective:900,duration:.5,ease:'power3.out'});});
+    cb.addEventListener('pointerleave',()=>gsap.to($$('.ov',cb),{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'}));}
+  /* band: two lines pulled in opposite directions by the scroll */
+  gsap.fromTo('#b1',{x:'-4vw'},{x:'34vw',ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:.4}});
+  gsap.fromTo('#b2',{x:'40vw'},{x:'2vw',ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:.4}});
+  /* about */
+  gsap.fromTo('.portrait',{clipPath:'inset(100% -10% -10% -10%)'},{clipPath:'inset(0% -10% -10% -10%)',duration:1.3,ease:'power4.inOut',scrollTrigger:{trigger:'.portrait',start:'top 78%',once:true}});
+  gsap.fromTo('.portrait',{y:innerWidth>1000?50:14},{y:innerWidth>1000?-50:-14,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:true}});
+  const p1=$('.about .p1');p1.innerHTML=p1.textContent.trim().split(/\s+/).map(w=>'<span class="pw">'+w+'</span>').join(' ');
+  gsap.fromTo($$('.pw',p1),{opacity:.22},{opacity:1,ease:'none',stagger:.12,scrollTrigger:{trigger:p1,start:'top 82%',end:'bottom 52%',scrub:.3}});
+  gsap.from('.prin li',{x:60,opacity:0,duration:.9,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'.prin',start:'top 85%',once:true}});
+  /* messages: rows slide against each other with the scroll */
+  const rw=$$('.rw');
+  gsap.fromTo(rw[0],{x:-140},{x:140,ease:'none',scrollTrigger:{trigger:'.msgs',start:'top bottom',end:'bottom top',scrub:.5}});
+  gsap.fromTo(rw[1],{x:140},{x:-140,ease:'none',scrollTrigger:{trigger:'.msgs',start:'top bottom',end:'bottom top',scrub:.5}});
+  gsap.from('.rw',{y:70,opacity:0,duration:1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.rw',start:'top 88%',once:true}});
+  /* faq */
+  gsap.from('.qa',{y:36,opacity:0,duration:.8,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'.faq .g',start:'top 84%',once:true}});
+  /* final: the yellow panel grows to full width */
+  gsap.fromTo('.final',{scale:.86,borderRadius:90},{scale:1,borderRadius:innerWidth>1000?36:26,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'top 30%',scrub:.3}});
+  gsap.from('.final .sub, .final .ctas',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'.final h2',start:'top 70%',once:true}});
+  gsap.from('.wm span',{yPercent:105,duration:1.2,ease:'power4.out',stagger:.09,scrollTrigger:{trigger:'.wm',start:'top 96%',once:true}});
+  /* buttons lean toward the pointer */
+  if(fine)$$('.hero .btn, .final .btn, .hdr .btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.4,duration:.35,ease:'power3.out'});});
+    b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.5,ease:'power3.out'}));});
+  /* hero: letters of the first line rise one by one, the lead comes in word by word */
+  const l1=$('h1>span');l1.innerHTML=[...l1.textContent].map(c=>c===' '?' ':'<span class="w"><span>'+c+'</span></span>').join('');
+  gsap.from($$('.w>span',l1),{yPercent:120,duration:.9,ease:'power4.out',stagger:.045,delay:1});
+  const ld=$('.lead');ld.innerHTML=ld.textContent.trim().split(/\s+/).map(w=>'<span class="pw">'+w+'</span>').join(' ');
+  gsap.from($$('.pw',ld),{opacity:0,y:14,duration:.5,ease:'power2.out',stagger:.035,delay:1.5});
+  /* every paragraph, caption and footer block comes in as it enters the screen */
+  $$('main .sub, .ck-how, .ck-send, .ck-note, .about .p2, .sign, .msgs small, .how p, .how li, footer>div').filter(e=>!e.closest('.how-pin')).forEach(e=>gsap.from(e,{y:30,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 92%',once:true}}));
+  gsap.fromTo('.portrait img',{scale:1.3},{scale:1,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:'.portrait',start:'top 78%',once:true}});
+  /* message bubbles lift under the pointer */
+  gsap.from('.ck-ln',{x:70,opacity:0,duration:.9,ease:'power3.out',stagger:.07,scrollTrigger:{trigger:'#ckLines',start:'top 84%',once:true}});
+  gsap.fromTo('.ck',{scale:.94},{scale:1,ease:'none',scrollTrigger:{trigger:'.ck',start:'top bottom',end:'top 45%',scrub:.3}});
+  ScrollTrigger.sort();
+}
+addEventListener('load',()=>ScrollTrigger.refresh());
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

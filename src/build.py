@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+import re,sys
+sys.path.insert(0,'/home/claude/v2')
+from sec import *
+src=open('/home/claude/v2/base.html',encoding='utf8').read()
+s=src
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)>=1,('missing',a[:60])
+    if n: assert s.count(a)==n,(s.count(a),a[:60])
+    s=s.replace(a,b)
+# fonts
+rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
+# css
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+# header pill + menus
+PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
+i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
+rep('<i class="prog"></i><button class="burger"',A11+PILL+'<i class="prog"></i><button class="burger"')
+nav=''.join('<a href="%s">%s</a>'%l for l in LINKS)
+old='<a href="#check">בדיקה מהירה</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#about">מי אני</a><a href="#faq">שאלות</a>'
+dnav=''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0] in('#check','#form','#svc','#cases','#about','#faq'))
+i=s.index(old);s=s[:i]+dnav+s[i+len(old):]
+rep(old,''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0]!='#process'))
+# sections
+rep('<section class="ck" id="check">',ST+'\n<section class="ck" id="check">')
+rep('<section class="svc" id="svc">',FM+'\n<section class="svc" id="svc">')
+rep('<section class="band" aria-hidden="true">',CS+'\n<section class="band" aria-hidden="true">')
+rep('<section class="about" id="about">',YR+'\n<section class="about" id="about">')
+rep('<ul class="prin">',RINGS+'<ul class="prin">')
+rep('<section class="faq" id="faq">',LT+'\n<section class="faq" id="faq">')
+# footer
+PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/></svg>'
+FT='<footer>\n  <nav class="ft-n" aria-label="ניווט בסוף הדף">'+''.join('<a href="%s">%s</a>'%l for l in LINKS)+'</nav>\n  <div class="ft-c"><a class="btn b-linew" href="tel:0584673711">'+PH+'<span dir="ltr">058-467-3711</span></a><a class="ft-up" href="#top" aria-label="לראש העמוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>'
+rep('<footer>',FT)
+# bottom bar
+ic=lambda p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'
+DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#cases">'+ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>')+'תיקים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
+i=s.index('<nav class="dock" id="dock"');j=s.index('</nav>',i)+6;s=s[:i]+DOCK+s[j:]
+# js
+rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
+rep("$$('main .sub, .ck-how","$$('main .sub, .fm-n, .cs small, .ck-how")
+rep("gsap.fromTo(rw[0],{x:-140},{x:140","gsap.fromTo(rw[0],{x:0},{x:0")
+rep("gsap.fromTo(rw[1],{x:140},{x:-140","gsap.fromTo(rw[1],{x:0},{x:0")
+rep('<div class="rw" style="margin-top:32px">','<div class="rw">')
+# opening + hero
+rep('<div id="pre" aria-hidden="true"><b>מאזן</b></div>','<div id="pre" aria-hidden="true"><i class="pt"></i><i class="pb"></i><div class="pc"><b><span style="--i:0">מ</span><span style="--i:1">א</span><span style="--i:2">ז</span><span style="--i:3">ן</span></b><i class="pl"><u></u><u></u></i><small>רואה חשבון · רמת גן</small></div></div>')
+rep("setTimeout(()=>pre.remove(),900)","setTimeout(()=>{pre.style.display='none';},900)")
+rep("setTimeout(start,950)","setTimeout(start,2150)")
+rep('<div class="ring"></div><div class="orb"><i></i><i></i></div>','<svg class="ledarch" id="ledA" aria-hidden="true"><path class="la1" pathLength="1"/><path class="la2" pathLength="1"/></svg>')
+rep('<figure class="hp">','<p class="hrate"><span aria-hidden="true">★★★★★</span><b>4.9</b> בגוגל · 127 ביקורות</p>\n  <figure class="hp">')
+rep('<div class="call" id="call" aria-hidden="true">','<div class="bankc" aria-hidden="true"><i>₪</i><span><b dir="ltr">+6,300 ₪</b><small>החזר מס נכנס לחשבון</small></span></div><div class="call" id="call" aria-hidden="true">')
+rep('<p class="proof"><span aria-hidden="true">★★★★★</span> <b>4.9</b> בגוגל, 127 ביקורות<a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a></p>','<p class="proof"><span class="pr"><span aria-hidden="true">★★★★★</span> <b>4.9</b> בגוגל, 127 ביקורות</span><a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a><button class="rep" id="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>לנגן שוב את הפתיח</button></p>')
+# palette: old yellow / navy literals
+for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
+    s=s.replace(a,b)
+s=s.replace('אתר דוגמה, השמות והנתונים להמחשה.','אתר דוגמה. השמות, המספרים, התיקים וההודעות להמחשה בלבד.')
+open('/home/claude/web/index.html','w',encoding='utf8').write(s)
+print(len(src),'->',len(s))

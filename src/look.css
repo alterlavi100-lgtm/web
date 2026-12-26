@@ -1,0 +1,166 @@
+
+/* ===== v3 look: deep green-black, mint light lines, cream paper ===== */
+:root{--ink:#06100b;--ink2:#0d1913;--ink3:#1b2d23;--hl:#86efb4;--hl2:#d3fbe3;--paper:#f3f1e8;--paper2:#e3e0d4;
+ --glow:rgba(120,240,170,.55);--glow2:rgba(120,240,170,.2);--card:linear-gradient(160deg,#13261c,#0a1510);--acc:linear-gradient(180deg,#dcfce9 0%,#86efb4 46%,#4fc588 100%);--edge:rgba(134,239,180,.34)}
+.b-hl{background:var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 30px -12px var(--glow)}
+.led,.rule{height:2px;background:linear-gradient(90deg,transparent,var(--hl) 30%,#eafff3 50%,var(--hl) 70%,transparent);box-shadow:0 0 14px var(--glow),0 0 40px var(--glow2);border-radius:2px}
+.rule{width:min(760px,100% - var(--pad)*2);opacity:.75}
+.hdr .bar{background:rgba(10,21,16,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 40px -20px #000}
+.prog{box-shadow:0 0 12px var(--glow)}
+.mnav{background:linear-gradient(180deg,#0d1913,#06100b)}
+.logo::before{background:var(--acc)}
+
+/* hero: the portrait stands in an arch lit by a line of light */
+.hero{background:radial-gradient(70% 46% at 50% 26%,#163726 0%,rgba(6,16,11,0) 100%),var(--ink)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 43px,rgba(134,239,180,.07) 43px 44px);-webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent);mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent)}
+.orb{display:none}
+.hp .ring{inset:-11px -11px 0 -11px;border-radius:999px 999px 0 0;border:2px solid var(--hl);border-bottom:0;box-shadow:0 0 16px var(--glow),inset 0 0 16px var(--glow2),0 0 70px var(--glow2);-webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%);transform:none;opacity:0}
+.ready .hp .ring{opacity:1;transition:opacity 1.4s 1s}
+.hp .arch{border-radius:999px 999px 0 0;clip-path:inset(100% 0 0 0 round 999px 999px 0 0)}
+.ready .hp .arch{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}
+.hp .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:48%;background:linear-gradient(transparent,rgba(6,16,11,.82) 62%,var(--ink))}
+.hp .arch::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(200deg,rgba(134,239,180,.16),transparent 40%);mix-blend-mode:soft-light;pointer-events:none}
+.hp img{filter:saturate(.92) contrast(1.04) brightness(.94)}
+.call{z-index:3;box-shadow:0 24px 50px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.5)}
+.call .ic{background:var(--acc)}
+.hl{background-image:linear-gradient(180deg,#b7f7d3,#86efb4)}
+
+/* cards with depth and a lit top edge */
+.st ul,.yr-card{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px #000;position:relative}
+.st ul::before,.yr-card::before,.final::after{content:"";position:absolute;top:-1px;left:16%;right:16%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--hl),transparent);box-shadow:0 0 14px var(--glow),0 0 36px var(--glow2)}
+.col{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.col.on{background:linear-gradient(160deg,#18392a,#0b1811);color:#fff;box-shadow:inset 0 0 0 1px var(--edge),0 0 60px -20px var(--glow)}
+.col.on p{color:var(--w2)}
+.col .b-ink,.final .b-ink{background:var(--acc);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 30px -12px var(--glow)}
+.col .b-ink::before,.final .b-ink::before{background:#fff}
+.cols.auto .col.on::after{background:var(--hl);box-shadow:0 0 12px var(--glow)}
+.bub{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.bub.y{background:var(--acc);color:var(--ink)}
+.portrait::before{background:none;border:2px solid var(--hl);box-shadow:0 0 16px var(--glow),inset 0 0 16px var(--glow2),0 0 60px var(--glow2)}
+.final{position:relative;background:radial-gradient(70% 90% at 50% 0%,#1b4530 0%,rgba(13,25,19,0) 70%),var(--ink2);color:#fff;box-shadow:inset 0 0 0 1px var(--edge),0 0 90px -30px var(--glow)}
+.final .sub{color:var(--w2)}
+.final .b-line{box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}.final .b-line::before{background:#fff}.final .b-line:hover{color:var(--ink)}
+.cs-c::before{background:var(--acc)}
+.cs-ar{box-shadow:0 10px 24px -10px #000}
+.yr-tabs button[aria-selected=true],.ft-up{background:var(--acc)}
+.fm-b{box-shadow:0 40px 80px -40px #000,0 0 0 1px rgba(255,255,255,.08),0 0 80px -30px var(--glow)}
+.fm-h i{background:var(--acc)}
+.a11y-b{box-shadow:0 10px 26px -8px #000}
+.glow{background:radial-gradient(circle,rgba(120,240,170,.3),transparent 62%)}
+.phone{background:linear-gradient(145deg,#2b3a32,#0b1611 40%,#1a2a22)}
+.phone::before{background:#1a2a22}
+@media (max-width:1000px){
+ .hero{padding-block:86px 44px;align-items:flex-start}
+ .hg{gap:0}
+ .hp{width:min(84%,350px);order:-1}
+ .hp .arch{aspect-ratio:auto;height:min(47svh,430px)}
+ .hp img{object-position:50% 6%}
+ .hero .in{position:relative;z-index:2;margin-top:-64px}
+ .call{right:-6%;bottom:30%}
+ .dock{background:rgba(10,21,16,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px -14px #000}
+ .dock a.wa{background:var(--acc);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+}
+/* accessibility button lives in the header, so it never sits on content */
+.a11y-b{position:static;width:42px;height:42px;flex:none;background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24)}
+.a11y-b svg{width:22px;height:22px}
+.a11y-p{left:max(14px,calc(50% - 640px));bottom:auto;top:92px}
+.lt-env{background:linear-gradient(180deg,#15291f,#0a1610);box-shadow:0 30px 50px -24px rgba(11,15,30,.6),inset 0 0 0 1px rgba(134,239,180,.22)}
+.lt-env::before{background:linear-gradient(to top right,transparent 49.4%,rgba(255,255,255,.1) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.4%,rgba(255,255,255,.1) 50%,transparent 50.6%)}
+.lt-env::after{top:0;left:0;width:100%;height:60%;margin:0;border-radius:0;background:linear-gradient(180deg,#22442f,#132a1e);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media (max-width:1000px){
+ .a11y-b{margin-inline-start:auto;width:42px;height:42px}
+ .hw{margin-inline-start:0}
+ .a11y-p{top:84px;left:10px}
+}
+@media (max-width:370px){.hw{width:42px;padding-inline:0;justify-content:center;font-size:0;gap:0}.hdr .bar{gap:7px}}
+/* hero photo melts into the page instead of ending on an edge */
+.hp .arch{-webkit-mask-image:linear-gradient(#000 56%,transparent 97%);mask-image:linear-gradient(#000 56%,transparent 97%)}
+.hp .arch::after{height:40%;background:linear-gradient(transparent,rgba(6,16,11,.55))}
+.fm-g>*,.yr-g>*,.inc-in>*,.lt-g>*,.inc-g>*{min-width:0}
+.yr-line ol{grid-template-columns:repeat(12,minmax(0,1fr))}
+.yr-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){
+ .hp .arch{height:min(44svh,430px)}
+ .call{bottom:15%}
+}
+@media (max-width:400px){.ctas .btn{padding-inline:13px;font-size:15.5px}.yr-tabs button{font-size:12.5px;height:42px}.yr-card{padding:18px 14px}}
+
+/* what clients write: real WhatsApp bubbles on a chat wallpaper, moving at reading pace */
+.msgs .rw{background:#0b141a;padding:20px 0 6px}
+.msgs .wrap+.rw{border-top:1px solid rgba(255,255,255,.07);margin-top:32px!important;padding-top:26px}
+.msgs .rw+.rw{padding:6px 0 26px;border-bottom:1px solid rgba(255,255,255,.07)}
+.msgs .rw{background-image:radial-gradient(rgba(255,255,255,.035) 1.2px,transparent 1.3px),radial-gradient(rgba(255,255,255,.025) 1px,transparent 1.1px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px;background-color:#0b141a}
+.row{gap:22px;margin-top:0;animation-duration:34s;align-items:flex-start}
+.row.r2{animation-duration:41s}
+.row>div{gap:22px;align-items:flex-start}
+.bub,.bub.y{width:auto;max-width:min(330px,76vw);min-width:150px;background:#202c33;color:#e9edef;box-shadow:0 1px .5px rgba(0,0,0,.5);border-radius:0 9px 9px 9px;padding:6px 10px 22px 12px;font-size:16.5px;line-height:1.38;font-family:-apple-system,'Segoe UI',Assistant,sans-serif}
+.bub::before{content:"";position:absolute;top:0;right:-8px;width:8px;height:13px;background:#202c33;clip-path:polygon(0 0,100% 0,0 100%)}
+.bub b,.bub.y b{font-size:14px;font-weight:600;margin-bottom:1px;color:#53bdeb}
+.bub:nth-child(4n+2) b{color:#06cf9c}.bub:nth-child(4n+3) b{color:#fc9775}.bub:nth-child(4n) b{color:#c89fff}
+.bub time,.bub.y time{bottom:4px;left:9px;font-size:11.5px;color:#8696a0}
+.bub:hover{transform:translateY(-4px)}
+.cs-r span{font-size:inherit;color:inherit}
+.cs-r>span{font-size:14.5px;color:var(--w2)}
+@media (max-width:1000px){.hero{min-height:0;padding-bottom:54px}.yr-ul{min-height:150px}}
+
+/* opening: the name rises over a beam of light that finds its balance, then the page opens from the middle */
+#pre{background:none;transition:none}
+#pre .pt,#pre .pb{position:absolute;left:0;right:0;height:50.3%;background:var(--ink);transition:transform .85s cubic-bezier(.7,0,.2,1)}
+#pre .pt{top:0;background:linear-gradient(180deg,#06100b,#0c1f15)}#pre .pb{bottom:0;background:linear-gradient(0deg,#06100b,#0c1f15)}
+#pre.out{opacity:1}#pre.out .pt{transform:translateY(-101%)}#pre.out .pb{transform:translateY(101%)}
+#pre .pc{position:relative;z-index:1;display:grid;justify-items:center;gap:16px;transition:opacity .3s}
+#pre.out .pc{opacity:0}
+#pre b{padding:0 .05em .08em;display:flex;gap:.03em;color:#fff;font-size:clamp(58px,17vw,96px);line-height:1;overflow:hidden;transition:none}
+#pre b::before{display:none}#pre.go b{color:#fff}
+#pre b span{display:block;transform:translateY(112%)}
+#pre.go b span{transform:none;transition:transform .75s var(--ease) calc(.2s + var(--i)*.08s)}
+#pre .pl{display:block;position:relative;width:min(230px,58vw);height:2px;border-radius:2px;background:linear-gradient(90deg,var(--hl),#f2fff8 50%,var(--hl));box-shadow:0 0 14px var(--glow),0 0 44px var(--glow2);scale:0 1}
+#pre.go .pl{animation:plin .55s var(--ease) .1s forwards,pltilt 1.25s ease-in-out .7s}
+@keyframes plin{to{scale:1 1}}
+@keyframes pltilt{0%,100%{rotate:0deg}22%{rotate:-7deg}52%{rotate:5deg}78%{rotate:-2deg}}
+#pre .pl u{position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--hl);box-shadow:0 0 14px var(--glow)}
+#pre .pl u:first-child{left:-5px}#pre .pl u:last-child{right:-5px}
+#pre small{font-size:14.5px;letter-spacing:.14em;color:var(--w2);opacity:0}
+#pre.go small{opacity:1;transition:opacity .6s 1.05s}
+
+/* hero: the arch is a strip of light that switches on, with a point of light travelling along it */
+.hrate{display:none}
+.hp .ring{display:none}
+.ledarch{position:absolute;inset:-11px -11px 0 -11px;width:calc(100% + 22px);height:calc(100% + 11px);overflow:visible;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent 95%);mask-image:linear-gradient(#000 55%,transparent 95%)}
+.ledarch path{fill:none;stroke-linecap:round}
+.la1{stroke:var(--hl);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px var(--hl)) drop-shadow(0 0 20px rgba(120,240,170,.55))}
+.ready .la1{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.6,0,.2,1) .45s}
+.la2{stroke:#f4fff9;stroke-width:3;stroke-dasharray:.06 .94;stroke-dashoffset:1.06;opacity:0;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px var(--hl))}
+.ready .la2{opacity:1;transition:opacity .5s 2.3s;animation:ledrun 5s linear 2.3s infinite}
+@keyframes ledrun{to{stroke-dashoffset:.06}}
+.hp::after{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:22%;background:radial-gradient(50% 50% at 50% 50%,rgba(120,240,170,.22),transparent 70%);filter:blur(14px);pointer-events:none;z-index:-1}
+.bankc{position:absolute;z-index:3;left:-5%;top:46%;display:flex;align-items:center;gap:10px;padding-block:9px;padding-inline:10px 16px;border-radius:16px;background:rgba(10,22,16,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--edge),0 20px 40px -16px #000;color:#fff;opacity:0;transform:translateY(16px)}
+.ready .bankc{opacity:1;transform:none;transition:opacity .5s 2.7s,transform .7s var(--ease) 2.7s;animation:fl 6s ease-in-out 3.6s infinite}
+.bankc i{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;flex:none}
+.bankc b{display:block;font-family:var(--disp);font-size:16px;line-height:1.15;color:var(--hl)}
+.bankc small{display:block;font-size:12.5px;line-height:1.2;color:var(--w2)}
+.rep{display:inline-flex;align-items:center;gap:7px;flex-basis:100%;font-size:14.5px;color:var(--w3);margin-top:4px;padding-block:6px}
+.rep svg{width:16px;height:16px}
+.rep:hover{color:#fff}
+@media (max-width:1000px){
+ .hero{padding-top:88px}
+ .hrate{display:flex;order:-2;justify-content:center;align-items:center;gap:8px;font-size:15px;color:var(--w2);margin-bottom:24px;opacity:0}
+ .ready .hrate{opacity:1;transition:opacity .8s .3s}
+ .hrate span{color:var(--hl);letter-spacing:2px;font-size:14px}.hrate b{color:#fff}
+ .proof .pr{display:none}
+ .proof{margin-top:16px}
+ .hp .arch{height:min(42svh,400px)}
+}
+@media (max-width:1000px){.call{bottom:25%}}
+/* client messages, as WhatsApp shows them */
+.msgs .rw,.msgs .rw+.rw{background-color:#efeae2;background-image:radial-gradient(rgba(11,20,26,.05) 1.2px,transparent 1.3px),radial-gradient(rgba(11,20,26,.035) 1px,transparent 1.1px);border:0;margin-inline:8px;overflow:hidden}
+.msgs .wrap+.rw{border-radius:26px 26px 0 0;padding-top:26px}
+.msgs .rw+.rw{border-radius:0 0 26px 26px;padding-bottom:28px}
+.bub,.bub.y{background:#fff;color:#111b21;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.bub::before{background:#fff}
+.bub b,.bub.y b{color:#1f7aec}
+.bub:nth-child(4n+2) b{color:#008069}.bub:nth-child(4n+3) b{color:#d2552f}.bub:nth-child(4n) b{color:#8b46c9}
+.bub time,.bub.y time{color:#667781}
+@media (max-width:1000px){.hero{padding-bottom:34px}}
+@media (min-width:1001px){.msgs .rw,.msgs .rw+.rw{margin-inline:12px}}
+.msgs .wrap+.rw{margin-top:30px!important}
