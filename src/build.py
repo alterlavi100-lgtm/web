@@ -12,7 +12,7 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+open('/home/claude/v2/r7.css',encoding='utf8').read()+open('/home/claude/v2/r8.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+open('/home/claude/v2/r7.css',encoding='utf8').read()+open('/home/claude/v2/r8.css',encoding='utf8').read()+open('/home/claude/v2/r9.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
@@ -23,8 +23,8 @@ dnav=''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0] in('#check','#calc',
 i=s.index(old);s=s[:i]+dnav+s[i+len(old):]
 rep(old,''.join('<a href="%s">%s</a>'%l for l in LINKS if l[0]!='#process'))
 # sections
-rep('<section class="ck" id="check">',ST+'\n<section class="ck" id="check">')
-rep('<section class="svc" id="svc">',FM+TC+'<div class="rule" aria-hidden="true"></div>'+'\n<section class="svc" id="svc">')
+rep('<section class="ck" id="check">',ST+TC+'\n<section class="ck" id="check">')
+rep('<section class="svc" id="svc">',FM+'\n<section class="svc" id="svc">')
 rep('<section class="band" aria-hidden="true">',CS+'\n<section class="band" aria-hidden="true">')
 rep('<section class="about" id="about">',YR+'\n<section class="about" id="about">')
 rep('<ul class="prin">',RINGS+'<ul class="prin">')
@@ -87,6 +87,14 @@ i=s.index('<div class="sign io2">');j=s.index('</div>',s.index('</p>',i))+6
 s=s[:j]+'<ul class="cred rv">'+''.join('<li>'+BADGE+t+'</li>' for t in ['רואה חשבון מוסמך','חבר לשכת רואי החשבון','מייצג רשום ברשות המסים'])+'</ul>'+s[j:]
 i=s.index('<section class="final">');j=s.index('</section>',i)
 s=s[:j]+'\n  <ol class="nx rv"><li><span><b>כותבים בוואטסאפ</b>שורה אחת מספיקה</span></li><li><span><b>דניאל חוזר אליכם</b>בתוך יום עבודה</span></li><li><span><b>שיחת היכרות</b>20 דקות, בלי עלות</span></li></ol>'+s[j:]
+# v10: research pass
+rep('<a href="#check">או לבדוק בחצי דקה מה רלוונטי לכם</a>','<a href="#calc">או לחשב בחצי דקה כמה מס שילמתם ביתר</a>')
+rep('family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;700;800;900','family=Assistant:wght@400;600;700&family=Rubik:wght@700;800;900')
+rep('<title>מאזן | רו״ח דניאל אלון, רמת גן</title>','<title>רואה חשבון ברמת גן: החזרי מס ודוחות שנתיים | מאזן</title>')
+rep('<meta name="description" content="אתר דוגמה לרואה חשבון: החזרי מס, דוחות שנתיים והנהלת חשבונות.">','<meta name="description" content="רו״ח דניאל אלון, רמת גן. החזרי מס לשכירים, דוחות שנתיים, הנהלת חשבונות ופתיחת עסק. מחיר סגור מראש, תשובה בתוך יום עבודה. אתר דוגמה.">\n<link rel="preload" as="image" href="img/portrait.webp" fetchpriority="high"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
+rep("setTimeout(start,2150)","setTimeout(start,1900)")
+rep('<p class="inc-f">דוגמה. כל משרד קובע מה כלול אצלו.</p>\n  </div>','<p class="inc-f">דוגמה. כל משרד קובע מה כלול אצלו.</p>\n  </div>\n  <div class="inc-x"><div class="prc rv"><h3>מחירון</h3><dl><div><dt>החזר מס לשכירים</dt><dd>15% מההחזר<small>אין החזר, אין תשלום</small></dd></div><div><dt>עוסק פטור</dt><dd>מ־190 ₪ לחודש</dd></div><div><dt>עוסק מורשה</dt><dd>מ־490 ₪ לחודש</dd></div><div><dt>חברה בע״מ</dt><dd>מ־1,400 ₪ לחודש</dd></div></dl><p>מחירים לדוגמה, לפני מע״מ. כל משרד מזין את שלו.</p></div><div class="plg rv"><h3>שלוש התחייבויות, בכתב</h3><ol><li><div><b>המחיר לא משתנה באמצע השנה</b><span>מה שסגרנו הוא מה שמשלמים.</span></div></li><li><div><b>תשובה בתוך יום עבודה</b><span>בטלפון או בוואטסאפ, ממני.</span></div></li><li><div><b>טעות שלי, התיקון עליי</b><span>בלי חיוב נוסף ובלי ויכוח.</span></div></li></ol></div></div>')
+rep('היום רוב מי שמגיע אליי מגיע מהמלצה, ונשאר.</p>','היום רוב מי שמגיע אליי מגיע מהמלצה, ונשאר.</p>\n    <p class="p3">מחוץ למשרד אני אבא לשתי בנות, ורץ בפארק הלאומי לפני שהיום מתחיל.</p>')
 # palette: old yellow / navy literals
 for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
     s=s.replace(a,b)

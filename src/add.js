@@ -57,4 +57,4 @@
     addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});upd();})();
 })();
 (function(){const s=$('#ledA');if(s){const set=()=>{const w=s.clientWidth,h=s.clientHeight;if(!w)return;s.setAttribute('viewBox','0 0 '+w+' '+h);const r=w/2-1.5,d='M1.5,'+h+' V'+(r+1.5)+' A'+r+','+r+' 0 0 1 '+(w-1.5)+','+(r+1.5)+' V'+h;$$('path',s).forEach(p=>p.setAttribute('d',d));};set();addEventListener('resize',set);addEventListener('load',set);}
-  const rp=$('#replay');if(rp)rp.addEventListener('click',()=>{const pre=$('#pre');if(RM||!pre)return;scrollTo(0,0);pre.classList.remove('go','out');pre.style.display='';void pre.offsetWidth;pre.classList.add('go');setTimeout(()=>pre.classList.add('out'),2150);setTimeout(()=>{pre.style.display='none';},3050);});})();
+  const rp=$('#replay');if(rp)rp.addEventListener('click',()=>{const pre=$('#pre');if(RM||!pre)return;scrollTo(0,0);pre.classList.remove('go','out');pre.style.display='';void pre.offsetWidth;pre.classList.add('go');setTimeout(()=>pre.classList.add('out'),1900);setTimeout(()=>{pre.style.display='none';},2800);});})();
