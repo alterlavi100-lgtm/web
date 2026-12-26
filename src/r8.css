@@ -1,0 +1,22 @@
+
+/* ===== v8 ===== */
+/* a fine grain over everything, so the dark never looks like flat plastic */
+body::after{content:"";position:fixed;inset:0;z-index:88;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* who the office works with: a strip that is already moving when you reach it */
+.who{margin-top:30px;overflow:hidden;position:relative;padding-block:16px;border-block:1px solid rgba(255,255,255,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.who-t{display:flex;width:max-content;animation:mq 30s linear infinite}
+.who-t>div{display:flex;flex:none}
+.who span{display:inline-flex;align-items:center;gap:22px;padding-inline-start:22px;font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.2vw,28px);white-space:nowrap}
+.who span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--hl);box-shadow:0 0 12px var(--glow);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* credentials, named and visible */
+.cred{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cred li{display:inline-flex;align-items:center;gap:8px;height:42px;padding-inline:12px 16px;border-radius:999px;background:rgba(134,239,180,.07);box-shadow:inset 0 0 0 1px var(--edge);font-weight:600;font-size:15.5px}
+.cred svg{width:18px;height:18px;color:var(--hl);flex:none}
+/* the last panel says exactly what happens after you write */
+.nx{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(820px,100%);margin:34px auto 0;text-align:right;counter-reset:n}
+.nx li{counter-increment:n;position:relative;padding:16px 16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font-size:16.5px;line-height:1.35;color:var(--w2);display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.nx li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:16px}
+.nx b{display:block;color:#fff;font-size:17px}
+@media (max-width:1000px){.who{margin-top:22px}.nx{grid-template-columns:1fr;gap:8px;margin-top:26px}.cred li{font-size:14.5px;height:40px}}
+@media (max-width:1000px){.prin li{align-items:stretch;text-align:right}}

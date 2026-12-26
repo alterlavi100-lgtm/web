@@ -12,7 +12,7 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+open('/home/claude/v2/r7.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+open('/home/claude/v2/r7.css',encoding='utf8').read()+open('/home/claude/v2/r8.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
@@ -78,6 +78,15 @@ rep('<span>טופס 106, קבלות, תלושים. מהנייד, בלי לסרו
 rep('<p class="sub">שיחה של 20 דקות, בלי התחייבות.</p>','<p class="sub">שיחה של 20 דקות, בלי התחייבות.</p><p><span class="opn"></span></p>')
 # v8: share image
 rep('<meta name="theme-color"','<meta property="og:image" content="https://web-git-maazan-v2-alterlavi100-2079.vercel.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"')
+# v9: who strip, credentials, next steps
+WHO=['שכירים','עצמאים','חברות בע״מ','פרילנסרים','משכירי דירות','עמותות','עסקים משפחתיים']
+row=''.join('<span>%s</span>'%w for w in WHO)
+rep('<section class="ck" id="check">','<div class="who"><p class="sr">המשרד עובד עם שכירים, עצמאים, חברות בע״מ, פרילנסרים, משכירי דירות, עמותות ועסקים משפחתיים.</p><div class="who-t" aria-hidden="true"><div>'+row+row+'</div><div>'+row+row+'</div></div></div>\n<section class="ck" id="check">')
+BADGE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.400 2.200 3.200-.4.900 3.100 2.800 1.600-1.300 3 1.300 3-2.800 1.600-.900 3.100-3.200-.4L12 21l-2.400-2.200-3.200.4-.900-3.100-2.800-1.600 1.300-3-1.300-3 2.800-1.600.900-3.100 3.200.4Z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>'
+i=s.index('<div class="sign io2">');j=s.index('</div>',s.index('</p>',i))+6
+s=s[:j]+'<ul class="cred rv">'+''.join('<li>'+BADGE+t+'</li>' for t in ['רואה חשבון מוסמך','חבר לשכת רואי החשבון','מייצג רשום ברשות המסים'])+'</ul>'+s[j:]
+i=s.index('<section class="final">');j=s.index('</section>',i)
+s=s[:j]+'\n  <ol class="nx rv"><li><span><b>כותבים בוואטסאפ</b>שורה אחת מספיקה</span></li><li><span><b>דניאל חוזר אליכם</b>בתוך יום עבודה</span></li><li><span><b>שיחת היכרות</b>20 דקות, בלי עלות</span></li></ol>'+s[j:]
 # palette: old yellow / navy literals
 for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
     s=s.replace(a,b)

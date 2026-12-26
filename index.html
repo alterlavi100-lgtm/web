@@ -996,6 +996,28 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
  .caps li.on .hh{margin-top:6px}
 }
 
+/* ===== v8 ===== */
+/* a fine grain over everything, so the dark never looks like flat plastic */
+body::after{content:"";position:fixed;inset:0;z-index:88;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* who the office works with: a strip that is already moving when you reach it */
+.who{margin-top:30px;overflow:hidden;position:relative;padding-block:16px;border-block:1px solid rgba(255,255,255,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.who-t{display:flex;width:max-content;animation:mq 30s linear infinite}
+.who-t>div{display:flex;flex:none}
+.who span{display:inline-flex;align-items:center;gap:22px;padding-inline-start:22px;font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.2vw,28px);white-space:nowrap}
+.who span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--hl);box-shadow:0 0 12px var(--glow);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* credentials, named and visible */
+.cred{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cred li{display:inline-flex;align-items:center;gap:8px;height:42px;padding-inline:12px 16px;border-radius:999px;background:rgba(134,239,180,.07);box-shadow:inset 0 0 0 1px var(--edge);font-weight:600;font-size:15.5px}
+.cred svg{width:18px;height:18px;color:var(--hl);flex:none}
+/* the last panel says exactly what happens after you write */
+.nx{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(820px,100%);margin:34px auto 0;text-align:right;counter-reset:n}
+.nx li{counter-increment:n;position:relative;padding:16px 16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font-size:16.5px;line-height:1.35;color:var(--w2);display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.nx li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:16px}
+.nx b{display:block;color:#fff;font-size:17px}
+@media (max-width:1000px){.who{margin-top:22px}.nx{grid-template-columns:1fr;gap:8px;margin-top:26px}.cred li{font-size:14.5px;height:40px}}
+@media (max-width:1000px){.prin li{align-items:stretch;text-align:right}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה פגישת היכרות?", "acceptedAnswer": {"@type": "Answer", "text": "שום דבר. בפגישה הראשונה מבינים את המצב, ואם יש עבודה, מקבלים הצעת מחיר מסודרת."}}, {"@type": "Question", "name": "כמה שנים אחורה אפשר לבקש החזר מס?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל עד שש שנים אחורה. בשיחה קצרה נבדוק אילו שנים רלוונטיות לכם."}}, {"@type": "Question", "name": "כמה עולה דוח שנתי?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בהיקף: כמה מקורות הכנסה יש, והאם יש עסק או נכסים. אחרי שיחת ההיכרות מקבלים מחיר סגור."}}, {"@type": "Question", "name": "אפשר לעבוד איתך בלי להגיע למשרד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רוב הלקוחות שולחים מסמכים בוואטסאפ או במייל, והפגישות נעשות בטלפון או בזום."}}, {"@type": "Question", "name": "אני כבר עובד עם רואה חשבון. אפשר לעבור?", "acceptedAnswer": {"@type": "Answer", "text": "בטח. אני מטפל בהעברת התיק, כולל ייפוי הכוח מול הרשויות."}}, {"@type": "Question", "name": "צריך להביא את כל הניירת לפגישה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "לא. מתחילים משיחה. אחריה תקבלו רשימה קצרה של מה שבאמת צריך."}}]}</script>
@@ -1034,6 +1056,7 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>יום אחד</b><span class="l">ויש לכם תשובה</span></li>
 </ul></section>
 
+<div class="who"><p class="sr">המשרד עובד עם שכירים, עצמאים, חברות בע״מ, פרילנסרים, משכירי דירות, עמותות ועסקים משפחתיים.</p><div class="who-t" aria-hidden="true"><div><span>שכירים</span><span>עצמאים</span><span>חברות בע״מ</span><span>פרילנסרים</span><span>משכירי דירות</span><span>עמותות</span><span>עסקים משפחתיים</span><span>שכירים</span><span>עצמאים</span><span>חברות בע״מ</span><span>פרילנסרים</span><span>משכירי דירות</span><span>עמותות</span><span>עסקים משפחתיים</span></div><div><span>שכירים</span><span>עצמאים</span><span>חברות בע״מ</span><span>פרילנסרים</span><span>משכירי דירות</span><span>עמותות</span><span>עסקים משפחתיים</span><span>שכירים</span><span>עצמאים</span><span>חברות בע״מ</span><span>פרילנסרים</span><span>משכירי דירות</span><span>עמותות</span><span>עסקים משפחתיים</span></div></div></div>
 <section class="ck" id="check"><div class="ck-g">
   <div class="ck-r">
     <div><h2>מה מכל זה נשמע כמו שלכם?</h2>
@@ -1183,7 +1206,7 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
     <p class="p1">עשר שנים עבדתי במשרד גדול בתל אביב. שם הבנתי שלקוח שלא מכיר את רואה החשבון שלו גם לא מבין על מה הוא חותם.</p>
     <p class="p2">אז פתחתי משרד קטן, שבו מדברים איתי ישירות. היום רוב מי שמגיע אליי מגיע מהמלצה, ונשאר.</p>
     <div class="rings"><div class="ring3" style="--f:0.8"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" pathLength="1"/></svg><b><span><span data-n="16">16</span></span></b></div><span>שנים במקצוע</span></div><div class="ring3" style="--f:0.92"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" pathLength="1"/></svg><b><span><span data-n="92">92</span>%</span></b></div><span>מהלקוחות נשארים גם בשנה הבאה</span></div><div class="ring3" style="--f:1"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" pathLength="1"/></svg><b><span><span data-n="1">1</span></span></b></div><span>רואה חשבון על התיק שלכם</span></div></div><ul class="prin"><li>אותו רואה חשבון כל שנה<span>לא מעבירים אתכם מפקיד לפקיד</span></li><li>מחיר סגור מראש<span>יודעים כמה זה עולה לפני שמתחילים</span></li><li>מסבירים כל שורה<span>לא חותמים על דוח שלא הבנתם</span></li></ul>
-    <div class="sign io2"><svg viewBox="0 0 220 70" aria-hidden="true"><path pathLength="1" d="M8 48c10-2 18-14 24-26 3-6 6-10 8-8 3 3-5 22-3 30 2 7 9-6 13-12s8-6 8 0-4 12 1 12 10-14 16-16 4 10 9 10 9-12 14-12-2 13 4 13c8 0 10-16 18-18 5-1 2 12 8 12 7 0 9-10 15-10M60 60c40-4 90-6 150-10"/></svg><p><b>דניאל אלון</b>רואה חשבון, חבר לשכת רואי החשבון</p></div>
+    <div class="sign io2"><svg viewBox="0 0 220 70" aria-hidden="true"><path pathLength="1" d="M8 48c10-2 18-14 24-26 3-6 6-10 8-8 3 3-5 22-3 30 2 7 9-6 13-12s8-6 8 0-4 12 1 12 10-14 16-16 4 10 9 10 9-12 14-12-2 13 4 13c8 0 10-16 18-18 5-1 2 12 8 12 7 0 9-10 15-10M60 60c40-4 90-6 150-10"/></svg><p><b>דניאל אלון</b>רואה חשבון, חבר לשכת רואי החשבון</p></div><ul class="cred rv"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.400 2.200 3.200-.4.900 3.100 2.800 1.600-1.300 3 1.300 3-2.800 1.600-.900 3.100-3.200-.4L12 21l-2.400-2.200-3.200.4-.900-3.100-2.800-1.600 1.300-3-1.300-3 2.800-1.600.900-3.100 3.200.4Z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>רואה חשבון מוסמך</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.400 2.200 3.200-.4.900 3.100 2.800 1.600-1.300 3 1.300 3-2.800 1.600-.900 3.100-3.200-.4L12 21l-2.400-2.200-3.200.4-.900-3.100-2.800-1.600 1.300-3-1.300-3 2.800-1.600.900-3.100 3.200.4Z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>חבר לשכת רואי החשבון</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.400 2.200 3.200-.4.900 3.100 2.800 1.600-1.300 3 1.300 3-2.800 1.600-.900 3.100-3.200-.4L12 21l-2.400-2.200-3.200.4-.900-3.100-2.800-1.600 1.300-3-1.300-3 2.800-1.600.900-3.100 3.200.4Z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>מייצג רשום ברשות המסים</li></ul>
   </div>
 </div></section>
 
@@ -1231,7 +1254,8 @@ footer>div:not(.fine):not(.ft-c){line-height:1.75}
 </main>
 
 <section class="final"><h2>יש לכם שאלה על מס? תשאלו.</h2><p class="sub">שיחה של 20 דקות, בלי התחייבות.</p><p><span class="opn"></span></p>
-  <div class="ctas"><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a><a class="btn b-line" href="tel:0584673711">058-467-3711</a></div></section>
+  <div class="ctas"><a class="btn b-ink" href="https://wa.me/972584673711?text=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener">לכתוב לי בוואטסאפ</a><a class="btn b-line" href="tel:0584673711">058-467-3711</a></div>
+  <ol class="nx rv"><li><span><b>כותבים בוואטסאפ</b>שורה אחת מספיקה</span></li><li><span><b>דניאל חוזר אליכם</b>בתוך יום עבודה</span></li><li><span><b>שיחת היכרות</b>20 דקות, בלי עלות</span></li></ol></section>
 <div class="wm" aria-hidden="true"><span>מ</span><span>א</span><span>ז</span><span>ן</span></div>
 <footer>
   <nav class="ft-n" aria-label="ניווט בסוף הדף"><a href="#check">בדיקה מהירה</a><a href="#calc">מחשבון מס</a><a href="#form">טופס 106</a><a href="#svc">מה אני עושה</a><a href="#process">איך עובדים</a><a href="#cases">תיקים לדוגמה</a><a href="#year">שנה אצלי</a><a href="#about">מי אני</a><a href="#faq">שאלות</a></nav>
