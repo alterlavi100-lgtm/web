@@ -22,8 +22,8 @@
   (function(){const tr=$('#csT');if(!tr)return;const cs=$$('.cs-c',tr),ds=$('#csD'),pv=$('#csP'),nx=$('#csN');cs.forEach(()=>ds.appendChild(document.createElement('i')));let cur=-1,raf=0;
     const upd=()=>{raf=0;const m=tr.getBoundingClientRect(),c=m.left+m.width/2;let k=0,best=1e9;cs.forEach((x,i)=>{const q=x.getBoundingClientRect(),dd=Math.abs(q.left+q.width/2-c);if(dd<best){best=dd;k=i;}});if(k===cur)return;cur=k;
       cs.forEach((x,i)=>x.classList.toggle('cur',i===k));[...ds.children].forEach((x,i)=>x.classList.toggle('on',i===k));pv.disabled=k===0;nx.disabled=k===cs.length-1;};
-    const go=i=>{const x=cs[Math.max(0,Math.min(cs.length-1,i))],m=tr.getBoundingClientRect(),q=x.getBoundingClientRect();tr.scrollBy({left:q.left+q.width/2-(m.left+m.width/2),behavior:RM?'auto':'smooth'});};
-    tr.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+    let want=0,st=0;const go=i=>{want=Math.max(0,Math.min(cs.length-1,i));tr.dataset.used=1;const x=cs[want],m=tr.getBoundingClientRect(),q=x.getBoundingClientRect();tr.scrollBy({left:q.left+q.width/2-(m.left+m.width/2),behavior:RM?'auto':'smooth'});};
+    tr.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});pv.addEventListener('click',()=>go(want-1));nx.addEventListener('click',()=>go(want+1));tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{want=cur;},180);},{passive:true});
     cs.forEach((x,i)=>x.addEventListener('click',()=>{if(i!==cur)go(i);}));upd();addEventListener('resize',upd);})();
   /* a year in four stops */
   (function(){const c=$('#yrC');if(!c)return;const D=[

@@ -1,2 +1,0 @@
-(function(){const o=$('#opn');if(!o)return;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value,d=g('weekday'),m=(+g('hour')%24)*60+ +g('minute');
-  const open=['Sun','Mon','Tue','Wed','Thu'].includes(d)&&m>=510&&m<1080;o.classList.toggle('is',open);o.textContent=open?'פתוח עכשיו':'סגור עכשיו. אפשר להשאיר הודעה בוואטסאפ';}catch(_){o.remove();}})();

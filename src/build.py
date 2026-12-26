@@ -12,7 +12,7 @@ def rep(a,b,n=1):
 # fonts
 rep('family=Rubik:wght@500;700;800;900&display=swap','family=Rubik:wght@500;700;800;900&family=Playpen+Sans+Hebrew:wght@500&display=swap')
 # css
-rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
+rep('@media (prefers-reduced-motion:reduce){*,*::before',open('/home/claude/v2/add.css',encoding='utf8').read()+open('/home/claude/v2/look.css',encoding='utf8').read()+open('/home/claude/v2/fx.css',encoding='utf8').read()+open('/home/claude/v2/r5.css',encoding='utf8').read()+open('/home/claude/v2/r6.css',encoding='utf8').read()+open('/home/claude/v2/r7.css',encoding='utf8').read()+'\n@media (prefers-reduced-motion:reduce){*,*::before')
 # header pill + menus
 PILL='<a class="hw" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a>'
 i=s.index('<button class="a11y-b"');j=s.index('</button>',i)+9;A11=s[i:j];s=s[:i]+s[j:]
@@ -35,10 +35,10 @@ FT='<footer>\n  <nav class="ft-n" aria-label="ניווט בסוף הדף">'+''.j
 rep('<footer>',FT)
 # bottom bar
 ic=lambda p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'
-DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#cases">'+ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>')+'תיקים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
+DOCK='<nav class="dock" id="dock" aria-label="ניווט מהיר"><a href="#top" class="on">'+ic('<path d="M4 11l8-7 8 7"/><path d="M6 9.500V20h12V9.500"/>')+'ראשי</a><a href="#calc">'+ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>')+'מחשבון</a><a href="#svc">'+ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')+'שירותים</a><a href="#faq">'+ic('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.400 2.500c-.7.3-1 .8-1 1.500"/><path d="M12 16.800h.01"/>')+'שאלות</a><a class="wa" href="'+wa('היי דניאל, אשמח לקבוע פגישת היכרות.')+'" target="_blank" rel="noopener">'+CHAT+'וואטסאפ</a></nav>'
 i=s.index('<nav class="dock" id="dock"');j=s.index('</nav>',i)+6;s=s[:i]+DOCK+s[j:]
 # js
-rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+open('/home/claude/v2/r5.js',encoding='utf8').read()+open('/home/claude/v2/r6.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
+rep('if(!HAS)return;\ngsap.registerPlugin',open('/home/claude/v2/add.js',encoding='utf8').read()+open('/home/claude/v2/fx.js',encoding='utf8').read()+open('/home/claude/v2/r5.js',encoding='utf8').read()+open('/home/claude/v2/r6.js',encoding='utf8').read()+open('/home/claude/v2/r7.js',encoding='utf8').read()+'\nif(!HAS)return;\ngsap.registerPlugin')
 rep("$$('main .sub, .ck-how","$$('main .sub, .fm-n, .cs small, .ck-how")
 rep("gsap.fromTo(rw[0],{x:-140},{x:140","gsap.fromTo(rw[0],{x:0},{x:0")
 rep("gsap.fromTo(rw[1],{x:140},{x:-140","gsap.fromTo(rw[1],{x:0},{x:0")
@@ -70,6 +70,14 @@ import json,html
 qs=re.findall(r'<div class="qa[^"]*"><button aria-expanded="[a-z]+">([^<]+)<span class="pm"></span></button><div class="ans"><div><p>([^<]+)</p>',s)
 assert len(qs)==6,len(qs)
 rep('</head>','<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]},ensure_ascii=False)+'</script>\n</head>')
+# v7
+rep('<section class="hero" id="hero"><div class="wrap hg">','<section class="hero" id="hero"><div class="hsp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap hg">')
+rep('<div class="ck-send" id="ckSend">','<div class="ck-pv" aria-hidden="true"><div class="ck-pvh"><i>ד</i><b>דניאל אלון · רו״ח</b><small>ההודעה שלכם</small></div><div class="ck-pvb"><p id="ckPvT">ההודעה תיכתב כאן, לפי מה שתסמנו.</p></div></div>\n    <div class="ck-send" id="ckSend">')
+rep("$('#ckWa').href='https://wa.me/972584673711?text='+encodeURIComponent('היי דניאל, סימנתי באתר:\\n'+on.map(l=>'• '+l.textContent.trim()).join('\\n'));","$('#ckWa').href='https://wa.me/972584673711?text='+encodeURIComponent('היי דניאל, סימנתי באתר:\\n'+on.map(l=>'• '+l.textContent.trim()).join('\\n'));const pv=$('#ckPvT');if(pv){pv.textContent=on.length?'היי דניאל, סימנתי באתר:\\n'+on.map(l=>'• '+l.textContent.trim()).join('\\n'):'ההודעה תיכתב כאן, לפי מה שתסמנו.';pv.classList.toggle('has',on.length>0);pv.classList.remove('bump');void pv.offsetWidth;pv.classList.add('bump');}")
+rep('<span>טופס 106, קבלות, תלושים. מהנייד, בלי לסרוק.</span></div></li>','<span>טופס 106, קבלות, תלושים. מהנייד, בלי לסרוק.</span><small class="hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>גללו למטה</small></div></li>')
+rep('<p class="sub">שיחה של 20 דקות, בלי התחייבות.</p>','<p class="sub">שיחה של 20 דקות, בלי התחייבות.</p><p><span class="opn"></span></p>')
+# v8: share image
+rep('<meta name="theme-color"','<meta property="og:image" content="https://web-git-maazan-v2-alterlavi100-2079.vercel.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"')
 # palette: old yellow / navy literals
 for a,b in [('rgba(255,216,74','rgba(134,239,180'),('#ffe24a','#86efb4'),('%23ffd84a','%2386efb4'),('#d4b106','#1faa6b'),('content="#0b0f1e"','content="#06100b"'),('#0c1020','#08130d')]:
     s=s.replace(a,b)
