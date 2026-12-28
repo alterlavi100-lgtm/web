@@ -2,10 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<script>if(!/(\/|\.html)$/.test(location.pathname))history.replaceState(null,"",location.pathname+"/"+location.search+location.hash)</script>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>דוד וטל, בריכות שחייה</title>
+<title>דוד וטל, בריכות שחייה</title><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.fetch){const N=navigator.connection||{};let sl=N.saveData||N.effectiveType&&N.effectiveType!=='4g'||N.downlink&&N.downlink<9;try{sl=sl||localStorage.getItem('pool-net')==='s'}catch(_){}window.__slow=sl?1:0;const u=`gen/open-${innerWidth>=900?'w':'p'}${sl?'s':''}.mp4`,c=new AbortController;window.__pf={u,c,p:fetch(u,{signal:c.signal,priority:'high'})};window.__pf.p.catch(()=>{});document.write(`<link rel="preload" as="image" fetchpriority="high" href="img/hero-${innerWidth>=900?'wide':'phone'}.webp">`)}</script>
 <meta name="claude:search" content="טיוטת אתר לדוד וטל, בריכות שחייה: תכנון בריכה בתמונות מכל זווית, שלבי בנייה בגלילה, עבודות וסרטון.">
 <meta name="description" content="אתר לדוגמה של חברת בריכות שחייה פרטיות. תכנון בריכה בתלת־ממד, לפני ואחרי, סוגי בריכות, תהליך הבנייה, תנאי תשלום, אחריות ושאלות נפוצות.">
 
@@ -1976,6 +1976,8 @@ main>.wrap,main>.sec.wrap{max-width:none;padding-inline:max(20px,calc((100% - va
 /* שום דבר גדול לא נושם או מטשטש ברקע */
 .studio::before{animation:none!important}#services .ai>button img.lv.op,.lv.op{animation:none!important}.dy-v img,.bbs{will-change:auto}
 @media (min-width:900px){.hero .heroT.wrap{max-width:var(--wr)!important}}
+</style><style>/* מחשב או טלפון עמוס: מה שרץ בלולאה נח בזמן הגלילה וממשיך כשעוצרים */
+html.lite.scrolling .bbs,html.lite.scrolling .bbs *,html.lite.scrolling .dc-h::after,html.lite.scrolling .bp-hint::after,html.lite.scrolling .tnk::before,html.lite.scrolling .wa-b *,html.lite.scrolling .gsh,html.lite.scrolling .gsh *,html.lite.scrolling .studio::before{animation-play-state:paused!important}
 </style><style>.dtF{width:150px;height:auto;filter:drop-shadow(0 0 16px rgba(190,240,250,.35))}.rev .who,.leadR{display:none!important}.rev::before,.rev::after,.rev blockquote::before{display:none!important}.dtL{height:52px;width:auto;display:block;margin-block:-6px;filter:drop-shadow(0 0 10px rgba(190,240,250,.35))}.hd.sc .dtL{height:46px}.inS .dtI{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(66vw,320px);height:auto;filter:drop-shadow(0 0 40px rgba(225,250,255,.85)) drop-shadow(0 0 12px rgba(255,255,255,.7))}
 .rate,.hero .rate,#rvs,.rev blockquote,.rev #revWho,#work .sub,.leadC .st,#bnav{display:none!important}</style></head>
 <body class="lock">
@@ -2024,7 +2026,7 @@ function sqFrame(m,i,rows){return{im:m,get complete(){return m.complete},get nat
 /* צילום אחד מתחת למים: עשר תמונות של חושך ותאורה שנדלקת, ואז הבועות */
 window.__inLoad=(()=>{window.__inF=on?set('uw',6,1):[];/* הגלישה סביב הבריכה: צילום רציף אחד, מחצר חשוכה למוארת */window.__gA=on?set('gl',5):[];/* קודם מה שרואים ראשון, ורק אחריו ההמשך */if(on){const g=window.__gA;window.__inF.done=()=>g.load();setTimeout(()=>g.load(),2600)}});
 /* הפתיח: סרטון קצר אחד שהטלפון מנגן בשבב הווידאו שלו. מתחיל להיטען מיד */
-const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('disableremoteplayback','');v.preload='auto';v.src=u;v.load();return v};window.__inV=()=>on?film(`gen/open-${d}.mp4`):null;window.__iv=window.__inV()}
+const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('disableremoteplayback','');v.preload='auto';/* הסרטון יורד כולו לזיכרון ורק אז מתנגן, כך שהוא לא יכול לקפוא באמצע */v.__src=u;const ab=new AbortController;v.__stop=()=>{ab.abort();if(v.__u){URL.revokeObjectURL(v.__u);v.__u=0}};const pf=window.__pf;window.__pf=null;if(pf&&pf.u===u)ab.signal.addEventListener('abort',()=>pf.c.abort());v.__ready=(pf&&pf.u===u?pf.p:fetch(u,{signal:ab.signal,priority:'high'})).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=v.__u=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));v.load();/* כמה זמן לקח: בביקור הבא בוחרים מראש את הגודל שמתאים לרשת */const m=performance.now();if(!v.__late)try{localStorage.setItem('pool-net',window.__slow?(m<900?'f':'s'):(m>2600?'s':'f'))}catch(_){}});v.__ready.catch(()=>{});return v};window.__inV=()=>on?film(`gen/open-${d}${window.__slow?'s':''}.mp4`):null;window.__iv=window.__inV()}
 </script><script></script><script></script>
     
 
@@ -2050,7 +2052,7 @@ const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInlin
   <div class="strip" id="strip" tabindex="0" aria-label="תמונות של בריכות">
     <figure class="pan" style="margin:0"><img src="img/hero-2.webp" alt="בריכה בחצר ביום" loading="lazy">
       <button class="tag tag-w" type="button" data-open data-kind="classic">בריכה קלאסית<i>+</i></button></figure>
-    <figure class="pan" id="heroPan" style="margin:0"><img id="heroImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="בריכה מוארת בחצר, בלילה"><img class="hoff" id="heroOff" alt="" aria-hidden="true"><script>{const o=document.getElementById("heroOff"),h=document.getElementById("heroImg");let k;const put=()=>{const w=innerWidth>=900;if(w===k)return;k=w;h.src=w?"img/hero-wide.webp":"img/hero-phone.webp";setTimeout(()=>document.querySelectorAll('#strip .pan:not(#heroPan)>img').forEach((e,i)=>{e.src=`img/hero-${i+2}${w?'w':''}.webp`}),0)};put();addEventListener("resize",put)}</script>
+    <figure class="pan" id="heroPan" style="margin:0"><img id="heroImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="בריכה מוארת בחצר, בלילה"><img class="hoff" id="heroOff" alt="" aria-hidden="true"><script>{const o=document.getElementById("heroOff"),h=document.getElementById("heroImg");let k;const put=()=>{const w=innerWidth>=900;if(w===k)return;k=w;h.src=w?"img/hero-wide.webp":"img/hero-phone.webp";{const ot=()=>document.querySelectorAll('#strip .pan:not(#heroPan)>img').forEach((e,i)=>{e.src=`img/hero-${i+2}${w?'w':''}.webp`});window.__introDone?ot():addEventListener('intro-done',()=>setTimeout(ot,300),{once:true})}};put();addEventListener("resize",put)}</script>
       <button class="tag" type="button" data-open data-kind="inf">בריכת גלישה<i>+</i></button></figure>
     <figure class="pan" style="margin:0"><img src="img/hero-3.webp" alt="בריכה עם ג׳קוזי בערב" loading="lazy">
       <button class="tag tag-l" type="button" data-open data-kind="spa">בריכה עם ג׳קוזי<i>+</i></button></figure>
@@ -2494,18 +2496,19 @@ function heroIn(){document.querySelectorAll('.hero .rv').forEach(x=>x.classList.
 function playFilm(a,first){const el=$('intro'),cv=$('inC'),lg=el.querySelector('.logoI'),p=$('heroPan'),im=$('heroImg'),H=document.documentElement;let st=0,ended=false,tm=[];const at=(f,t)=>tm.push(setTimeout(f,t));
   const o=p.querySelector('.glC');o&&o.remove();a.className='glC top';a.setAttribute('aria-hidden','true');a.style.objectPosition=getComputedStyle(im).objectPosition;$('heroOff').after(a);cv.style.display='none';el.classList.add('on');H.classList.add('filmOn');
   const end=()=>{if(ended)return;ended=true;tm.forEach(clearTimeout);H.classList.remove('filmOn');el.remove();$('strip').dispatchEvent(new Event('scroll'));document.body.classList.remove('lock');if(!window.__introDone){window.__introDone=1;dispatchEvent(new Event('intro-done'))}};
-  const gone=()=>{a.style.opacity=0;setTimeout(()=>{a.pause();a.remove();a.removeAttribute('src');a.load()},480)};
+  const gone=()=>{a.style.opacity=0;setTimeout(()=>{a.pause();a.remove();a.__stop&&a.__stop();a.removeAttribute('src');a.load()},480)};
   /* הסרטון לא יכול להתנגן (חיסכון בסוללה או דפדפן ישן): אותו פתיח, מצויר תמונה אחרי תמונה */
   const spare=()=>{if(st>1)return;st=9;tm.forEach(clearTimeout);H.classList.remove('filmOn');a.remove();cv.style.display='';window.__noFilm=1;playIntro('spare')};
   const reveal=()=>{if(st!==2)return;st=3;window.heroLit&&heroLit(1);const h=$('heroOff');if(h)h.style.animationDelay='5s';if(window.gsap&&!still)gsap.set('.hd .wrap>*,.hintrow>*,.cta .btn',{opacity:0});a.classList.remove('top');H.classList.remove('filmOn');heroIn();setTimeout(end,60)};
-  const run=()=>{if(st!==1)return;st=2;const R=2350;el.style.background='transparent';at(()=>lg.classList.add('lit'),540);
+  const run=()=>{if(st!==1)return;st=2;const R=2350,t0=performance.now(),c0=a.currentTime;/* המחשב עמוס והסרטון מפגר: לא ממשיכים לגמגם, עוברים לבית */const lag=()=>{if(st!==2||!a.isConnected)return;if((performance.now()-t0)/1000-(a.currentTime-c0)>.4){reveal();gone();return}setTimeout(lag,150)};setTimeout(lag,300);el.style.background='transparent';at(()=>lg.classList.add('lit'),540);
     lg.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(0,-26px,0) scale(1.06)'}],{delay:R-700,duration:420,easing:'ease-in',fill:'forwards'});
     at(reveal,R+430);a.addEventListener('ended',gone,{once:true});setTimeout(()=>{if(a.isConnected&&!a.ended){st===2&&reveal();gone()}},7500)};
   /* קוראים לניגון מיד: באייפון הטעינה מתחילה רק אחרי הקריאה הזאת */
   /* מי שמתחיל לגלול או לוחץ לא מחכה: עוברים מיד לאתר */
-  const home=()=>{st=8;H.classList.remove('filmOn');a.pause();a.remove();window.heroLit&&heroLit(1);el.style.transition='opacity .3s';el.style.opacity=0;heroIn();setTimeout(end,280)};window.__skip=()=>{if(st===1)home();else if(st===2){reveal();gone()}};
-  a.addEventListener('playing',run,{once:true});a.addEventListener('error',spare,{once:true});st=1;const q=a.play();q&&q.catch(e=>{if(e&&e.name!=='AbortError')spare()});
-  at(()=>{if(st===1){/* רשת איטית מאוד: עוברים ישר לבית */st=8;H.classList.remove('filmOn');a.remove();window.heroLit&&heroLit(1);el.style.transition='opacity .5s';el.style.opacity=0;setTimeout(heroIn,200);setTimeout(end,540)}},2800)}
+  const home=()=>{if(st===8||st===3)return;st=8;tm.forEach(clearTimeout);a.__stop&&a.__stop();H.classList.remove('filmOn');a.pause();a.remove();window.heroLit&&heroLit(1);el.style.transition='opacity .3s';el.style.opacity=0;heroIn();setTimeout(end,280)};window.__skip=()=>{if(st===1)home();else if(st===2){reveal();gone()}};
+  a.addEventListener('playing',run,{once:true});/* דפדפן שלא מנגן מהזיכרון מקבל את הקובץ הרגיל */const alt=()=>{if(st!==1)return;if(a.__src&&!a.__d){a.__d=1;a.src=a.__src;const q=a.play();q&&q.catch(e=>{if(e&&e.name!=='AbortError')home()})}else home()};a.addEventListener('error',()=>{if(!a.__d)alt();else home()});st=1;const go=()=>{if(st!==1)return;const q=a.play();q&&q.catch(e=>{if(e&&e.name==='NotSupportedError')alt();else if(e&&e.name!=='AbortError')home()})};a.__ready?a.__ready.then(go,home):go();
+  /* לא מחכים לרשת: אם הסרטון עוד לא ירד, עוברים לבית ברגע שתמונת הבית מוכנה */
+  const late=()=>{if(st!==1)return;if(im.complete&&im.naturalWidth>1||performance.now()>6000)home();else setTimeout(late,80)};at(()=>{try{a.src||localStorage.setItem('pool-net','s')}catch(_){}late()},window.__slow?3200:2400)}
 function playIntro(first){window.heroArm&&heroArm();if(!first){window.__noFilm=0;scrollTo(0,0);document.body.classList.add('lock');document.body.appendChild($('introT').content.cloneNode(true))}
   centreHero();const V=window.__iv||(window.__inV&&__inV());window.__iv=null;if(V&&!window.__noFilm)return playFilm(V,first);if(!window.__inF)__inLoad();
   /* הפתיח: מתחת למים בחושך, התאורה נדלקת, בועות ממלאות את המסך, וכשהן מתפזרות כבר נמצאים מול תמונת הבית עצמה. אין טיסה ואין החלפת תמונות */
@@ -3970,6 +3973,17 @@ b.addEventListener('click',()=>waSend(quoteText(),null,()=>{}))})();
 {const F=$('faqL');if(F){const set=()=>F.classList.toggle('has',!!F.querySelector('.fq.open'));new MutationObserver(set).observe(F,{subtree:true,attributes:true,attributeFilter:['class']});set()}}
 /* אדווה בנקודת המגע */
 addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.tcta,.fct button,#services .ai>button,.gwF button,.gwN button,#tabs button,.kp-t button,.py-c button,.pth-l a,.ntB,.yt-ch button,.yt-w,.yt-s');if(!b)return;const r=b.getBoundingClientRect(),s=getComputedStyle(b);if(s.position==='static')b.style.position='relative';if(s.overflow==='visible')b.style.overflow='hidden';const d=Math.min(260,Math.max(90,r.width*.9)),k=r.width/(b.offsetWidth||r.width);for(let i=0;i<2;i++){const w=document.createElement('i');w.className='rip2';w.style.cssText=`left:${(e.clientX-r.left)/k}px;top:${(e.clientY-r.top)/k}px;width:${d*(1-i*.35)}px;height:${d*(1-i*.35)}px`;b.appendChild(w);setTimeout(()=>w.remove(),950)}},{passive:true})})();
+
+/* מחשב או טלפון עמוס: האתר מודד בעצמו את הגלילה. אם היא לא חלקה, התנועות שברקע נחות בזמן הגלילה וממשיכות כשעוצרים. שום דבר לא נעלם */
+(()=>{const H=document.documentElement,K='pool-lite';let on=false,to=0;const arm=()=>{on=true;window.__lite=1;H.classList.add('lite')},lite=()=>{arm();try{localStorage.setItem(K,Date.now())}catch(_){}};
+try{const t=+localStorage.getItem(K);if(t&&Date.now()-t<6048e5)arm()}catch(_){}
+if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)arm();
+let l=0,run=false,n=0,bad=0,w=0;
+const f=t=>{if(on)return;if(performance.now()-window.__sc>160||document.hidden){run=false;return}const d=t-l;l=t;if(d<600){n++;if(d>34)bad++}if(n>=50){if(bad/n>.15){if(++w>1)return lite()}else w=0;n=bad=0}requestAnimationFrame(f)};
+addEventListener('scroll',()=>{if(on){if(!to)H.classList.add('scrolling');clearTimeout(to);to=setTimeout(()=>{to=0;H.classList.remove('scrolling')},180);return}if(run||!window.__introDone)return;run=true;requestAnimationFrame(t=>{l=t;requestAnimationFrame(f)})},{passive:true})})();
+/* תמונות מתחת למסך הראשון יורדות אחרי הפתיח, אחת אחרי השנייה, ומוכנות לפני שמגיעים */
+(()=>{const go=()=>{const L=[...document.querySelectorAll('main img[loading=lazy]')].filter(i=>!i.complete&&!i.closest('dialog,#strip'));const nx=()=>{const i=L.shift();if(!i)return;if(i.complete)return nx();const d=()=>setTimeout(nx,60);i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});i.loading='eager'};nx();nx()};
+window.__introDone?setTimeout(go,900):addEventListener('intro-done',()=>setTimeout(go,900),{once:true})})();
 
 /* חלקים רחוקים מהמסך לא מצוירים בכלל. קודם מודדים את הגובה המדויק של כל חלק, כך שהעמוד לא קופץ */
 (()=>{if(!(window.CSS&&CSS.supports('content-visibility','auto')))return;const L=[...document.querySelectorAll('main>section,main>div,footer')].filter(e=>e.id!=='build'&&!e.classList.contains('hero')&&!e.hidden);let w=0,t=0;
