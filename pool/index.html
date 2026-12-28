@@ -1909,13 +1909,20 @@ html body #qtS.btn{background:linear-gradient(180deg,#5cf09a,#25D366)!important;
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .hd{background:#08161c!important;transition:none!important}.tbar{background:#0b1c23!important}
 .md,.ars{background:rgba(5,16,21,.86)!important}}
+/* בטלפון: כל כותרת נכנסת כיחידה אחת, וכל הכניסות קצרות */
+@media (max-width:899px){.split.rv{transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}.split.rv:not(.in){opacity:0;transform:translateY(18px)}.rv{transition-duration:.45s,.55s;transition-delay:calc(var(--d,0ms)*.4)}}
+/* בטלפון: תנועה אחת עדינה בכל חלק, לא עשר ביחד. מה שלא נראה לא זז */
+.nv:not(.on)::before,.nv:not(.on)::after,.zz .hoff,.zz em,.zz .shn::before,.zz .shn::after{animation-play-state:paused!important}
+@media (max-width:899px){.bbs i:nth-child(n+5){display:none!important}.lit2::after{animation:none!important;transition:opacity .4s!important;clip-path:none!important}.ledB{animation:none!important}.shn::before{animation:none!important}.wk img,.gwI img{will-change:auto!important}}
 </style><style>.dtF{width:150px;height:auto;filter:drop-shadow(0 0 16px rgba(190,240,250,.35))}.rev .who,.leadR{display:none!important}.rev::before,.rev::after,.rev blockquote::before{display:none!important}.dtL{height:52px;width:auto;display:block;margin-block:-6px;filter:drop-shadow(0 0 10px rgba(190,240,250,.35))}.hd.sc .dtL{height:46px}.inS .dtI{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(66vw,320px);height:auto;filter:drop-shadow(0 0 40px rgba(225,250,255,.85)) drop-shadow(0 0 12px rgba(255,255,255,.7))}
 .rate,.hero .rate,#rvs,.rev blockquote,.rev #revWho,#work .sub,.leadC .st,#bnav{display:none!important}</style></head>
 <body class="lock">
 
 
 <template id="introT"><div class="intro inS" id="intro" aria-hidden="true" style="background:#04121a"><canvas id="inC"></canvas><div class="logoI"><img class="dtI" src="img/logo.webp" alt=""></div></div></template>
-<script>/* ---------- מחסן תמונות ----------
+<script>/* מתי גללו לאחרונה: מה שזז לבד מחכה עד שהגלילה נגמרת */
+window.__sc=-1e4;addEventListener('scroll',()=>{window.__sc=performance.now()},{passive:true});
+/* ---------- מחסן תמונות ----------
    כל התמונות של הרצף נשמרות דחוסות, והפתיחה שלהן נעשית ברקע ולא על חשבון הגלילה. בזיכרון נשארות פתוחות רק התמונות שליד המקום שבו עומדים */
 window.FrameBank=(()=>{let wk=null,id=0;const wait={},CB=!!window.createImageBitmap,IMG=b=>new Promise((y,n)=>{const m=new Image(),u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);y(m)};m.onerror=n;m.src=u}),here=b=>CB?createImageBitmap(b).catch(()=>IMG(b)):IMG(b);
 const dead=()=>{wk=0;for(const k in wait){const q=wait[k];delete wait[k];here(q.b).then(q.y,q.n)}};
@@ -2095,9 +2102,9 @@ const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInlin
   <h2 class="rv split">העבודות שלנו</h2><div class="rate rv in2"></div></div>
   <div class="car rv">
     <div class="track" id="track" tabindex="0" aria-label="עבודות">
-      <figure class="wk"><img src="img/work-1.webp" alt="בריכה בגוון טורקיז, מסגרת אבן" loading="lazy"><figcaption><span><small>מסגרת אבן</small><b>בריכה בגוון טורקיז</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
-      <figure class="wk"><img src="img/work-2.webp" alt="בריכה כחולה, מפל וריצוף אבן" loading="lazy"><figcaption><span><small>מפל וריצוף אבן</small><b>בריכה כחולה</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
-      <figure class="wk"><img src="img/work-3.webp" alt="בריכה בחצר פרטית, דק עץ" loading="lazy"><figcaption><span><small>דק עץ</small><b>בריכה בחצר פרטית</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
+      <figure class="wk"><img src="img/g/27m.webp" alt="בריכה בגוון טורקיז, מסגרת אבן" loading="lazy"><figcaption><span><small>מסגרת אבן</small><b>בריכה בגוון טורקיז</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
+      <figure class="wk"><img src="img/g/24m.webp" alt="בריכה כחולה, מפל וריצוף אבן" loading="lazy"><figcaption><span><small>מפל וריצוף אבן</small><b>בריכה כחולה</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
+      <figure class="wk"><img src="img/g/33m.webp" alt="בריכה בחצר פרטית, דק עץ" loading="lazy"><figcaption><span><small>דק עץ</small><b>בריכה בחצר פרטית</b></span><button class="go" type="button" data-open aria-label="לתכנן כזאת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></button></figcaption></figure>
     </div>
     <button class="nav p" type="button" id="prev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <button class="nav n" type="button" id="next" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -2138,7 +2145,7 @@ const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInlin
 <script>
 /* ---------- איך בריכה נבנית: שבע תמונות מאותה מצלמה בדיוק, והגלילה מעבירה משלב לשלב ----------
    כל שלב נחשף מלמטה למעלה בקו גלי, כמו מים שעולים. כשיהיו צילומים אמיתיים מחליפים את הקבצים, והקוד נשאר. */
-(()=>{const sec=document.getElementById('build'),box=document.getElementById('bpBox'),cg=document.getElementById('bpGl'),cl=document.getElementById('bpLn'),caps=[...document.getElementById('bpCaps').children],pips=[...document.getElementById('bpPips').children],g=cl.getContext('2d');
+(()=>{const sec=document.getElementById('build'),box=document.getElementById('bpBox'),cg=document.getElementById('bpGl'),cl=document.getElementById('bpLn'),caps=[...document.getElementById('bpCaps').children],pips=[...document.getElementById('bpPips').children],g=cl.getContext('2d',{alpha:false});
 if(cg)cg.remove();
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,IM=Array.from({length:10},(_,i)=>`gen/bs-${String(i+1).padStart(2,'0')}.webp`);window.__bpIM=IM;
 const VH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh1'))*100||innerHeight;
@@ -2179,7 +2186,7 @@ const hb=document.getElementById('bpHint'),ht=document.getElementById('bpHintT')
 function hint(p){const rt=ST-scrollY,inn=rt<innerHeight*.45&&rt+SH>innerHeight*.9,s=still||!inn||p>.95?'':p<.12?'a':hIdle?'b':'';if(s===hs)return;hs=s;if(s)ht.textContent=s==='a'?'גללו למטה כדי לראות את הבנייה':'המשיכו לגלול';hb.classList.toggle('on',!!s);hb.tabIndex=s?0:-1}
 addEventListener('scroll',()=>{if(!vis)return;hIdle=false;hint(goal);clearTimeout(hT);hT=setTimeout(()=>{hIdle=true;hint(goal)},1900)},{passive:true});
 hb.addEventListener('click',()=>{const r=sec.getBoundingClientRect(),t=r.height-innerHeight,n=CUT.map(v=>v+SPAN+.02).find(v=>v>goal+.03)||1;scrollTo({top:r.top+scrollY+Math.min(1,n)*t,behavior:'smooth'})});
-function size(){const r=box.getBoundingClientRect();if(!r.width)return;W=box.clientWidth;H=box.clientHeight;DPR=Math.min(devicePixelRatio||1,W>600?1.5:2);cl.width=Math.round(W*DPR);cl.height=Math.round(H*DPR);draw(cur)}
+function size(){const r=box.getBoundingClientRect();if(!r.width)return;W=box.clientWidth;H=box.clientHeight;DPR=Math.min(devicePixelRatio||1,1.5);cl.width=Math.round(W*DPR);cl.height=Math.round(H*DPR);draw(cur)}
 let ST=0,SH=1,VV=innerHeight;const meas=()=>{const r=sec.getBoundingClientRect();ST=r.top+scrollY;SH=r.height;VV=VH()};
 const read=()=>{const t=SH-VV;goal=still?1:c01((scrollY-ST)/Math.max(1,t-40))};
 let lastT=0;function tick(n){raf=0;if(!vis)return;read();const dt=Math.min(.05,(n-lastT)/1000||.016);lastT=n;cur+=(goal-cur)*(1-Math.exp(-dt*13));if(Math.abs(goal-cur)<.0005)cur=goal;if(HQ)HQ.focus(Math.min(SQ.n-1,Math.round(seqAt(goal))));draw(cur);if(cur!==goal)raf=requestAnimationFrame(tick)}
@@ -2503,7 +2510,7 @@ function pager(st,ps,i,onGo,tap,area=st){let g=null,raf=0,moved=false,quiet=0,bu
 
 /* ---------- שכבת התנועה: כותרות שעולות מילה אחרי מילה, תמונות שנפתחות ונעות בגלילה, פס רץ, אדווה ---------- */
 (()=>{
-  document.querySelectorAll('.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';w.innerHTML='<span></span>';w.firstChild.textContent=t;w.firstChild.style.setProperty('--i',i++);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
+  document.querySelectorAll(innerWidth<900?'.noSplit':'.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';w.innerHTML='<span></span>';w.firstChild.textContent=t;w.firstChild.style.setProperty('--i',i++);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
   const words=['בריכות','ג׳קוזי','סאונות','דקים','תאורה','חימום','ריצוף','גינון','תל מונד'];
   const glyph='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M22 17.7A4.3 4.3 0 0 1 22 26.3A4.3 4.3 0 0 1 22 17.7"/><path d="M12.5 27.5A11 11 0 1 1 27.5 31.5"/><path d="M35.8 10.4A18 18 0 1 1 10.4 8.2"/></svg>';
   $('marq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}${glyph}</span>`).join('');
@@ -3794,7 +3801,7 @@ const S={},get=k=>S[k]||(S[k]={b:new FrameBank({files:[0,1,2,3,4].map(q=>`gen/pk
 let k='classic',old=null,fade=1,pos=MID,goal=MID,vel=0,night=0,nGoal=0,drag=null,raf=0,idle=true,vis=false,W=0,H=0,t0=0,last=0;
 const cover=(m,a)=>{const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,s=Math.max(W/mw,H/mh),w=mw*s,h=mh*s;g.globalAlpha=a;g.drawImage(m,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1};
 const layer=(key,a)=>{const s=get(key),i=Math.floor(pos),q=pos-i,m=s.b.near(i);if(!m)return false;cover(m,a);const n=i+1<N&&s.b.get(i+1);if(q>.02&&n&&s.b.get(i))cover(n,a*q);if(night>.01&&s.n&&s.n.ok)cover(s.n,a*night);return true};
-function draw(n){raf=0;get(k).b.focus(Math.round(Math.max(0,Math.min(N-1,goal))));const dt=Math.min(.05,(n-last)/1000||.016);last=n;let live=false;
+function draw(n){raf=0;if(idle&&!drag&&fade>=1&&!nGoal&&night<.01&&vis&&st.classList.contains('ph')&&performance.now()-window.__sc<160){t0+=Math.min(64,n-last);last=n;kick();return}get(k).b.focus(Math.round(Math.max(0,Math.min(N-1,goal))));const dt=Math.min(.05,(n-last)/1000||.016);last=n;let live=false;
  if(!drag){if(idle&&!still&&vis&&!nGoal){goal=MID+8*Math.sin((n-t0)/2600);live=true}else{goal+=vel*dt*60;vel*=.92;if(Math.abs(vel)<.004){vel=0;goal=Math.round(goal)}}goal=Math.max(0,Math.min(N-1,goal))}
  pos+=(goal-pos)*Math.min(1,dt*(drag?22:9));if(Math.abs(goal-pos)>.004||vel)live=true;else pos=goal;
  night+=(nGoal-night)*Math.min(1,dt*5);if(Math.abs(nGoal-night)>.01)live=true;else night=nGoal;if(fade<1){fade=Math.min(1,fade+dt/.38);live=true}
