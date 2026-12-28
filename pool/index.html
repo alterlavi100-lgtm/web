@@ -88,8 +88,25 @@ button,input{font:inherit;color:inherit}
 .intro.gl .logoI{visibility:hidden}
 #wallC{background:#061820}
 </style>
-<template id="introT"><div class="intro inS" id="intro" aria-hidden="true"><canvas id="inC"></canvas><div class="logoI"><img class="dtI" src="img/logo.webp" alt=""></div></div></template>
-<script>/* מתי משהו באמת נראה: נמדד מול המסך עצמו, מעל הסרגל התחתון. כך אנימציה לא מתחילה לפני שמגיעים אליה, גם כשהאתר פתוח בתוך אפליקציה */
+<template id="introT"><div class="intro inS" id="intro" aria-hidden="true" style="background:#04121a"><canvas id="inC"></canvas><div class="logoI"><img class="dtI" src="img/logo.webp" alt=""></div></div></template>
+<script>/* ---------- מחסן תמונות ----------
+   כל התמונות של הרצף נשמרות דחוסות, והפתיחה שלהן נעשית ברקע ולא על חשבון הגלילה. בזיכרון נשארות פתוחות רק התמונות שליד המקום שבו עומדים */
+window.FrameBank=(()=>{let wk=null,id=0;const wait={},CB=!!window.createImageBitmap,IMG=b=>new Promise((y,n)=>{const m=new Image(),u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);y(m)};m.onerror=n;m.src=u}),here=b=>CB?createImageBitmap(b).catch(()=>IMG(b)):IMG(b);
+const dead=()=>{wk=0;for(const k in wait){const q=wait[k];delete wait[k];here(q.b).then(q.y,q.n)}};
+const crew=()=>{if(wk!==null)return wk;if(!CB)return wk=0;try{wk=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const{i,b}=e.data;try{const o=await createImageBitmap(b);postMessage({i,o},[o])}catch(x){postMessage({i})}}'],{type:'text/javascript'})));wk.onmessage=e=>{const q=wait[e.data.i];if(!q)return;delete wait[e.data.i];e.data.o?q.y(e.data.o):here(q.b).then(q.y,q.n)};wk.onerror=dead}catch(_){wk=0}return wk};
+const open=b=>new Promise((y,n)=>{const w=crew();if(!w)return here(b).then(y,n);const i=++id;wait[i]={b,y,n};w.postMessage({i,b})});
+/* files: כתובות החבילות. per: תמונות בחבילה. keep: כמה תמונות לכל צד נשארות פתוחות */
+return class{constructor({files,n,per=8,keep=8,onready}){Object.assign(this,{files,n,per,keep,onready});this.b=[];this.f=new Map;this.got=0;this.at=-1;this.busy=0;this.on=true;this.j={}}
+load(order,par=3){if(this.q)return;this.q=order||this.files.map((_,i)=>i);const next=()=>{const s=this.q.shift();if(s===undefined)return;fetch(this.files[s]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>{const L=new Uint32Array(a,0,this.per);let o=this.per*4;for(let i=0;i<this.per&&L[i];i++){this.b[s*this.per+i]=new Blob([new Uint8Array(a,o,L[i])],{type:'image/webp'});o+=L[i]}this.got++;this.pump()}).catch(()=>{}).then(next)};for(let i=0;i<par;i++)next()}
+focus(i){if(i===this.at)return;this.at=i;for(const[k,m]of this.f)if(Math.abs(k-i)>this.keep+3){m.close&&m.close();this.f.delete(k)}this.pump()}
+drop(){this.on=false;for(const m of this.f.values())m.close&&m.close();this.f.clear()}
+wake(){this.on=true;this.pump()}
+/* תמיד פותחים קודם את התמונה הקרובה ביותר, שתיים בכל פעם */
+pump(){while(this.on&&this.at>=0&&this.busy<2){let s=-1;for(let d=0;d<=this.keep&&s<0;d++)for(const k of[this.at+d,this.at-d])if(this.b[k]&&!this.f.has(k)&&!this.j[k]){s=k;break}if(s<0)return;this.busy++;this.j[s]=1;open(this.b[s]).then(m=>{if(!this.on||Math.abs(s-this.at)>this.keep+3)m.close&&m.close();else{this.f.set(s,m);this.onready&&this.onready(s)}},()=>{this.b[s]=null}).then(()=>{delete this.j[s];this.busy--;this.pump()})}}
+get(i){return this.f.get(i)||null}
+/* תמונה קרובה שכבר פתוחה */
+near(i,r=99){for(let d=0;d<=r;d++){const m=this.f.get(i-d)||this.f.get(i+d);if(m)return m}return null}}})();
+</script><script>/* מתי משהו באמת נראה: נמדד מול המסך עצמו, מעל הסרגל התחתון. כך אנימציה לא מתחילה לפני שמגיעים אליה, גם כשהאתר פתוח בתוך אפליקציה */
 (()=>{const all=new Set;let q=0;const navH=()=>innerWidth<900?68:0;
 class V{constructor(cb,o={}){this.cb=cb;const m=(o.rootMargin||'0px').trim().split(/\s+/),g=i=>m[i]!==undefined?m[i]:m[i-2]!==undefined?m[i-2]:m[0];this.mt=g(0);this.mb=g(2);const t=o.threshold;this.th=(Array.isArray(t)?t:[t||0]).slice().sort((a,b)=>a-b);this.els=new Map;all.add(this)}
 px(v){return v.endsWith('%')?parseFloat(v)/100*innerHeight:parseFloat(v)||0}
@@ -97,8 +114,8 @@ observe(e){if(e){this.els.set(e,-1);all.add(this);ask()}}unobserve(e){this.els.d
 run(){const mb=this.px(this.mb),mt=this.px(this.mt),far=mb>innerHeight*.4,T=far?-mt:0,B=far?innerHeight+mb:innerHeight-navH()-Math.max(-mb,this.th[0]>.2?0:innerHeight*.09),out=[];
 for(const[e,k]of this.els){const r=e.getBoundingClientRect(),h=Math.min(r.bottom,B)-Math.max(r.top,T),w=Math.min(r.right,innerWidth)-Math.max(r.left,0),on=(r.width||r.height)&&h>=0&&w>=0&&!(r.height&&h<=0),ra=on?(r.height?Math.min(1,h/Math.max(1,Math.min(r.height,B-T)))*(r.width?Math.min(1,w/Math.min(r.width,innerWidth)):1):1):0;let n=0;if(on)for(const t of this.th)if(ra>=t-.001)n++;if(n!==k){this.els.set(e,n);out.push({target:e,isIntersecting:n>0,intersectionRatio:ra,boundingClientRect:r,time:performance.now()})}}
 if(out.length)try{this.cb(out,this)}catch(x){setTimeout(()=>{throw x})}}}
-const go=()=>{q=0;for(const o of[...all])if(o.els.size)o.run()},ask=()=>{if(!q)q=requestAnimationFrame(go)};
-for(const n of['scroll','resize','load','touchend'])addEventListener(n,ask,{passive:true,capture:true});setInterval(()=>{if(!document.hidden)ask()},260);window.IntersectionObserver=V})();
+let lt=0;const go=()=>{q=0;lt=performance.now();for(const o of[...all])if(o.els.size)o.run()},/* לא יותר משמונה פעמים בשנייה: זה מספיק כדי שדברים יופיעו בזמן, ולא מכביד על הגלילה */ask=()=>{if(!q)q=setTimeout(go,Math.max(0,120-(performance.now()-lt)))};
+for(const n of['scroll','resize','load','touchend'])addEventListener(n,ask,{passive:true,capture:true});setInterval(()=>{if(!document.hidden)ask()},500);window.__io0=window.IntersectionObserver;window.IntersectionObserver=V})();
 document.body.appendChild(document.getElementById("introT").content.cloneNode(true));
 /* שמונה פריימים בכל קובץ, ארבעה בשורה */
 function sqFrame(m,i,rows){return{im:m,get complete(){return m.complete},get naturalWidth(){return m.naturalWidth/4},get naturalHeight(){return m.naturalHeight/rows},draw(g,x,y,w,h){const a=m.naturalWidth/4,b=m.naturalHeight/rows;g.drawImage(m,(i%4)*a+.5,(i>>2)*b+.5,a-1,b-1,x,y,w,h)}}}
@@ -110,7 +127,9 @@ function sqFrame(m,i,rows){return{im:m,get complete(){return m.complete},get nat
   for(let i=0;i<8;i++){const o=sqFrame(m,i,2);o.draw=(g,x,y,w,h)=>{prep(s);prep(s+1);if(i>1)drop(s-1);const a=m.naturalWidth/4,b=m.naturalHeight/2;g.drawImage(q.b||m,(i%4)*a+.5,(i>>2)*b+.5,a-1,b-1,x,y,w,h)};f.push(o)}}
  f.load=()=>L.forEach((q,s)=>{if(q.on)return;q.on=1;const u=`gen/sq/${d}${k}-${s}.webp`,plain=()=>{q.f=null;q.m.src=u};if(!window.createImageBitmap||!window.fetch)return plain();q.ab=new AbortController;fetch(u,{signal:q.ab.signal,priority:k==='uw'?'high':'auto'}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{q.f=b;q.m.src=q.u=URL.createObjectURL(b)}).catch(()=>{if(!q.ab.signal.aborted)plain()})});f.stop=()=>L.forEach(q=>{if(!q.m.naturalWidth){q.ab&&q.ab.abort();q.m.src=''}});f.free=()=>L.forEach((q,s)=>drop(s));if(go)f.load();return f};
 /* צילום אחד מתחת למים: עשר תמונות של חושך ותאורה שנדלקת, ואז הבועות */
-(window.__inLoad=()=>{window.__inF=on?set('uw',6,1):[];/* הגלישה סביב הבריכה: צילום רציף אחד, מחצר חשוכה למוארת */window.__gA=on?set('gl',5):[];/* קודם מה שרואים ראשון, ורק אחריו ההמשך */if(on){const g=window.__gA;window.__inF.done=()=>g.load();setTimeout(()=>g.load(),2600)}})()}
+window.__inLoad=(()=>{window.__inF=on?set('uw',6,1):[];/* הגלישה סביב הבריכה: צילום רציף אחד, מחצר חשוכה למוארת */window.__gA=on?set('gl',5):[];/* קודם מה שרואים ראשון, ורק אחריו ההמשך */if(on){const g=window.__gA;window.__inF.done=()=>g.load();setTimeout(()=>g.load(),2600)}});
+/* הפתיח: שני סרטונים קצרים שהטלפון מנגן בשבב הווידאו שלו. מתחילים להיטען מיד */
+const film=u=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('disableremoteplayback','');v.preload='auto';v.src=u;v.load();return v};window.__inV=()=>on?[film(`gen/in-${d}.mp4`),film(`gen/gl-${d}.mp4`)]:null;window.__iv=window.__inV()}
 </script><script></script><script></script>
     
 
@@ -631,42 +650,48 @@ const c01=v=>v<0?0:v>1?1:v,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const CUT=[.09,.19,.29,.39,.49,.59,.69,.79,.89],SPAN=.05,CAP=[0,.115,.215,.315,.415,.515,.615,.715,.815,.915,1];
 let W=0,H=0,DPR=1,imgs=null,ok=[];
 /* מצב סרטון: אם על התיבה כתוב data-seq="תחילית|כמה|סיומת", הגלילה מריצה פריימים של צילום רציף אחד במקום להחליף תמונות */
-const sq=(box.dataset.seq||'').split('|'),SQ=sq.length===3&&+sq[1]>1?{pre:sq[0],n:+sq[1],ext:sq[2],f:[],ok:[],got:0}:null;
+const sq=(box.dataset.seq||'').split('|'),SQ=sq.length===3&&+sq[1]>1?{pre:sq[0],n:+sq[1],ext:sq[2]}:null;
 /* איפה בגלילה מתחיל כל אחד מעשרת הקטעים. הכיתובים מתחלפים יחד איתם */
 const PA=[0,.036,.128,.219,.311,.402,.494,.585,.677,.772,.84,.975],QA=[0,0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1];if(SQ){CAP.splice(0,11,0,.036,.128,.219,.311,.402,.494,.585,.677,.84,1);CUT.splice(0,9,...PA.slice(1,10).map(v=>v+.03))}
-function seqAt(p){let i=0;while(i<10&&p>=PA[i+1])i++;const q=QA[i]+(QA[i+1]-QA[i])*c01((p-PA[i])/(PA[i+1]-PA[i]));seqAt.q=q;let k=Math.floor(q*(SQ.n-1)+1e-6);if(SQ.ok[k])return k;for(let d=1;d<SQ.n;d++){if(SQ.ok[k-d])return k-d;if(SQ.ok[k+d])return k+d}return -1}
-/* ארבעה פריימים בכל קובץ, שניים בשורה. קודם נטענים קבצים מפוזרים לאורך כל הבנייה, ואז כל השאר */
-function seqLoad(){TOP.onload=()=>draw(cur);TOP.src=SQ.pre+'top'+SQ.ext;const n=Math.ceil(SQ.n/4),order=[];for(const st of[8,4,2,1])for(let i=0;i<n;i+=st)if(!order.includes(i))order.push(i);if(order[1]!==n-1)order.splice(order.indexOf(n-1),1),order.splice(1,0,n-1);
-  let at=0;const next=()=>{if(at>=n)return;const s=order[at++],m=new Image();m.decoding='async';m.onload=()=>{for(let i=s*4;i<Math.min(SQ.n,s*4+4);i++){SQ.f[i]={im:m,x:i%2*720,y:(i>>1&1)*976};SQ.ok[i]=true;SQ.got++}if(vis)draw(cur);next()};m.onerror=next;m.src=SQ.pre+String(s+1).padStart(2,'0')+SQ.ext};for(let j=0;j<4;j++)next()}
+/* המקום המדויק בסרטון הבנייה, עם שבר בין תמונה לתמונה */
+function seqAt(p){let i=0;while(i<10&&p>=PA[i+1])i++;return(QA[i]+(QA[i+1]-QA[i])*c01((p-PA[i])/(PA[i+1]-PA[i])))*(SQ.n-1)}
+/* שתי שכבות: תמונות קטנות של כל הבנייה שתמיד מוכנות, ותמונות חדות שנפתחות ברקע רק ליד המקום שבו עומדים */
+let HQ=null,LQ=null;function seqLoad(){TOP.onload=()=>draw(cur);TOP.src=SQ.pre+'top'+SQ.ext;const again=()=>{if(vis)draw(cur)};
+  LQ=new FrameBank({files:['gen/pk/bl-0.bin'],n:34,per:34,keep:34,onready:again});LQ.focus(0);LQ.load(null,1);
+  HQ=new FrameBank({files:Array.from({length:Math.ceil(SQ.n/8)},(_,i)=>`gen/pk/bd-${i}.bin`),n:SQ.n,keep:8,onready:k=>{if(Math.abs(k-seqAt(cur))<2)again()}});setTimeout(()=>HQ.load(null,3),300)}
+/* מצייר את המקום x. מחזיר אם היה מה לצייר */
+function seqDraw(x,rest){const i=Math.min(SQ.n-1,Math.floor(x+1e-4)),f=rest?0:x-i,m=HQ&&HQ.get(i);if(m){seqP(m);const n=f>.04&&HQ.get(i+1);if(n){g.globalAlpha=f;seqP(n);g.globalAlpha=1}return true}
+  const y=x/4,j=Math.min(33,Math.floor(y)),l=LQ&&(LQ.get(j)||LQ.near(j,3));if(!l)return false;seqP(l);const r=y-j,o=r>.04&&LQ.get(Math.min(33,j+1));if(o){g.globalAlpha=r;seqP(o);g.globalAlpha=1}return true}
 function cover(im,z){const k=Math.max(W/im.naturalWidth,H/im.naturalHeight)*z,w=im.naturalWidth*k,h=im.naturalHeight*k;g.drawImage(im,(W-w)/2,(H-h)*.5,w,h)}
 /* הפריימים של הצילום מתחילים מתחת לעצים (0.2375 מהגובה). העצים והשמיים הם רצועה אחת קבועה */
-const TOP=new Image();function seqP(im,top){const k=Math.max(W/720,H/1280)*1.02,w=720*k,h=1280*k,x=(W-w)/2,y=(H-h)/2;top?g.drawImage(im,x,y,w,h*.2875):g.drawImage(im.im,im.x+.5,im.y+.5,719,975,x,y+h*.2375,w,h*.7625)}
+const TOP=new Image();function seqP(im,top){const k=Math.max(W/720,H/1280)*1.02,w=720*k,h=1280*k,x=(W-w)/2,y=(H-h)/2;top?g.drawImage(im,x,y,w,h*.2875):g.drawImage(im,x,y+h*.2375,w,h*.7625)}
 function wave(y,t){g.beginPath();g.moveTo(0,H);g.lineTo(0,y);const n=24;for(let i=0;i<=n;i++){const x=W*i/n;g.lineTo(x,y+Math.sin(i*.9+t*5)*H*.012+Math.sin(i*.37-t*3)*H*.008)}g.lineTo(W,H);g.closePath()}
 function draw(p){if(!W)return;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
   let k=0;while(k<CUT.length&&p>=CUT[k]+SPAN)k++;const f=k<CUT.length?io(c01((p-CUT[k])/SPAN)):0;
   /* תנועה איטית פנימה לאורך כל הגלילה, כדי שהתמונה לא תעמוד */
-  const z=1.02+.07*p,sk=SQ?seqAt(p):-1;
-  if(sk>=0){seqP(SQ.f[sk]);const fr=cur===goal?0:seqAt.q*(SQ.n-1)-sk;/* בעמידה מציגים פריים אחד נקי */if(fr>.03&&fr<1&&SQ.ok[sk+1]){g.globalAlpha=fr;seqP(SQ.f[sk+1]);g.globalAlpha=1}if(TOP.naturalWidth)seqP(TOP,1)}else if(ok[k])cover(imgs[k],z);else{g.fillStyle='#0D2028';g.fillRect(0,0,W,H)}
-  if(sk<0&&f>0&&ok[k+1]){const y=H*(1.04-f*1.08);g.save();wave(y,p*9);g.clip();cover(imgs[k+1],z);g.restore();
+  const z=1.02+.07*p,on=SQ&&seqDraw(seqAt(p),cur===goal);
+  if(on){if(TOP.naturalWidth)seqP(TOP,1)}else if(ok[k])cover(imgs[k],z);else{g.fillStyle='#0D2028';g.fillRect(0,0,W,H)}
+  if(!on&&f>0&&ok[k+1]){const y=H*(1.04-f*1.08);g.save();wave(y,p*9);g.clip();cover(imgs[k+1],z);g.restore();
     /* קו המים שעולה */
     g.save();g.beginPath();const n=24;for(let i=0;i<=n;i++){const x=W*i/n,yy=y+Math.sin(i*.9+p*45)*H*.012+Math.sin(i*.37-p*27)*H*.008;i?g.lineTo(x,yy):g.moveTo(x,yy)}g.lineWidth=2.5;g.strokeStyle='rgba(190,245,250,.9)';g.shadowColor='rgba(110,225,238,.9)';g.shadowBlur=18;g.stroke();g.restore()}
-  hint(p);let c=0;while(c<9&&p>=CAP[c+1])c++;if(c!==lastCap){lastCap=c;caps.forEach((e,i)=>{e.className=i===c?'on':i<c?'past':'';e.setAttribute('aria-hidden',i!==c)})}pips.forEach((e,i)=>e.style.setProperty('--k',c01((p-CAP[i])/(CAP[i+1]-CAP[i])).toFixed(3)))}
+  hint(p);let c=0;while(c<9&&p>=CAP[c+1])c++;if(c!==lastCap){lastCap=c;caps.forEach((e,i)=>{e.className=i===c?'on':i<c?'past':'';e.setAttribute('aria-hidden',i!==c)})}for(let i=0;i<pips.length;i++){const v=c01((p-CAP[i])/(CAP[i+1]-CAP[i])).toFixed(2);if(v!==pk[i]){pk[i]=v;pips[i].style.setProperty('--k',v)}}}
 /* ---- ציור לפי הגלילה ---- */
-let cur=still?1:0,goal=cur,raf=0,vis=false,lastCap=-1;
+const pk=[];let cur=still?1:0,goal=cur,raf=0,vis=false,lastCap=-1;
 /* הסבר: גוללים כדי לבנות. נעלם כשמתחילים, וחוזר אם עצרו באמצע */
 const hb=document.getElementById('bpHint'),ht=document.getElementById('bpHintT');let hIdle=false,hT=0,hs='';
-function hint(p){const r=sec.getBoundingClientRect(),inn=r.top<innerHeight*.45&&r.bottom>innerHeight*.9,s=still||!inn||p>.95?'':p<.12?'a':hIdle?'b':'';if(s===hs)return;hs=s;if(s)ht.textContent=s==='a'?'גללו למטה כדי לראות את הבנייה':'המשיכו לגלול';hb.classList.toggle('on',!!s);hb.tabIndex=s?0:-1}
+function hint(p){const rt=ST-scrollY,inn=rt<innerHeight*.45&&rt+SH>innerHeight*.9,s=still||!inn||p>.95?'':p<.12?'a':hIdle?'b':'';if(s===hs)return;hs=s;if(s)ht.textContent=s==='a'?'גללו למטה כדי לראות את הבנייה':'המשיכו לגלול';hb.classList.toggle('on',!!s);hb.tabIndex=s?0:-1}
 addEventListener('scroll',()=>{if(!vis)return;hIdle=false;hint(goal);clearTimeout(hT);hT=setTimeout(()=>{hIdle=true;hint(goal)},1900)},{passive:true});
 hb.addEventListener('click',()=>{const r=sec.getBoundingClientRect(),t=r.height-innerHeight,n=CUT.map(v=>v+SPAN+.02).find(v=>v>goal+.03)||1;scrollTo({top:r.top+scrollY+Math.min(1,n)*(t+innerHeight*.36)-innerHeight*.42,behavior:'smooth'})});
 function size(){const r=box.getBoundingClientRect();if(!r.width)return;W=box.clientWidth;H=box.clientHeight;DPR=Math.min(devicePixelRatio||1,W>600?1.5:2);cl.width=Math.round(W*DPR);cl.height=Math.round(H*DPR);draw(cur)}
-const read=()=>{const r=sec.getBoundingClientRect(),v=VH(),t=r.height-v;goal=still?1:c01((-r.top+v*.42)/(t+v*.36))};
-function tick(){raf=0;if(!vis)return;cur+=(goal-cur)*.16;if(Math.abs(goal-cur)<.0006)cur=goal;draw(cur);if(cur!==goal)raf=requestAnimationFrame(tick)}
-const wake=()=>{read();if(!raf&&vis&&goal!==cur)raf=requestAnimationFrame(tick)};
+let ST=0,SH=1,VV=innerHeight;const meas=()=>{const r=sec.getBoundingClientRect();ST=r.top+scrollY;SH=r.height;VV=VH()};
+const read=()=>{const t=SH-VV;goal=still?1:c01((scrollY-ST+VV*.42)/(t+VV*.36))};
+let lastT=0;function tick(n){raf=0;if(!vis)return;read();const dt=Math.min(.05,(n-lastT)/1000||.016);lastT=n;cur+=(goal-cur)*(1-Math.exp(-dt*13));if(Math.abs(goal-cur)<.0005)cur=goal;if(HQ)HQ.focus(Math.min(SQ.n-1,Math.round(seqAt(goal))));draw(cur);if(cur!==goal)raf=requestAnimationFrame(tick)}
+const wake=()=>{if(!vis||raf)return;read();if(goal!==cur){lastT=0;raf=requestAnimationFrame(tick)}};new ResizeObserver(()=>{meas();wake()}).observe(document.body);addEventListener('fit37',()=>{meas();wake()});
 addEventListener('scroll',wake,{passive:true});new ResizeObserver(size).observe(box);
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){read();if(Math.abs(goal-cur)>.5)cur=goal;draw(cur);wake()}}).observe(sec);
-const load=()=>{if(imgs)return;if(SQ)seqLoad();imgs=IM.map((u,i)=>{const m=new Image();m.decoding='async';m.onload=()=>{ok[i]=true;draw(cur)};m.src=u;return m})};
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){meas();read();if(Math.abs(goal-cur)>.5)cur=goal;if(HQ){HQ.focus(Math.round(seqAt(goal)));HQ.wake()}draw(cur);wake()}else if(HQ)HQ.drop()}).observe(sec);
+const load=()=>{if(imgs)return;if(SQ){seqLoad();imgs=[];return}imgs=IM.map((u,i)=>{const m=new Image();m.decoding='async';m.onload=()=>{ok[i]=true;draw(cur)};m.src=u;return m})};
 new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();load()}},{rootMargin:'160% 0px'}).observe(sec);
-size();window.__bp={draw:p=>{cur=goal=p;draw(p)},rdy:()=>ok.filter(Boolean).length===IM.length,seq:()=>SQ?SQ.got:-1}})();
+meas();size();window.__bp={draw:p=>{cur=goal=p;HQ&&HQ.focus(Math.round(seqAt(p)));draw(p)},rdy:()=>!!(LQ&&LQ.get(0)),seq:()=>HQ?HQ.got*8:0,hq:()=>HQ&&HQ.f.size}})();
 </script>
 
 <section class="sec wrap keep" id="keep">
@@ -1071,8 +1096,25 @@ function heroIn(){document.querySelectorAll('.hero .rv').forEach(x=>x.classList.
     gsap.fromTo('.hd .wrap>*',{y:-30,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out',stagger:.08,overwrite:true,onComplete(){gsap.set('.hd .wrap>*',done)}});
     gsap.fromTo('.tag',{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,ease:'back.out(2)',delay:1.15,overwrite:true,onComplete(){gsap.set('.tag',done)}});
     gsap.fromTo('.hintrow>*',{y:12,opacity:0},{y:0,opacity:1,duration:.6,stagger:.08,delay:.9,overwrite:true,onComplete(){gsap.set('.hintrow>*',done)}})}}
-function playIntro(first){window.heroArm&&heroArm();if(!first){scrollTo(0,0);document.body.classList.add('lock');document.body.appendChild($('introT').content.cloneNode(true))}
-  centreHero();if(!window.__inF)__inLoad();
+/* הפתיח כסרטון: מתחת למים בחושך, האור נדלק, הבועות עולות, ומאחוריהן כבר מתנגנת הגלישה סביב הבריכה. כל התנועות רצות מחוץ לחישובים של העמוד */
+function playFilm(V,first){const el=$('intro'),cv=$('inC'),lg=el.querySelector('.logoI'),[a,b]=V,p=$('heroPan'),im=$('heroImg'),E='cubic-bezier(.4,0,.3,1)';let st=0,ended=false,tm=[];const at=(f,t)=>tm.push(setTimeout(f,t));
+  a.className='inV';b.className='glC';b.setAttribute('aria-hidden','true');cv.replaceWith(a);const o=p.querySelector('.glC');o&&o.remove();$('heroOff').after(b);b.style.objectPosition=getComputedStyle(im).objectPosition;b.style.opacity=0;el.classList.add('on');
+  const end=()=>{if(ended)return;ended=true;tm.forEach(clearTimeout);el.remove();a.removeAttribute('src');a.load();$('strip').dispatchEvent(new Event('scroll'));document.body.classList.remove('lock');if(!window.__introDone){window.__introDone=1;dispatchEvent(new Event('intro-done'))}};
+  const gone=()=>{b.style.opacity=0;setTimeout(()=>{b.remove();b.removeAttribute('src');b.load()},520)};
+  const hide=()=>{if(window.gsap&&!still)gsap.set('.hd .wrap>*,.hintrow>*,.cta .btn',{opacity:0})};
+  /* הסרטון לא יכול להתנגן (חיסכון בסוללה או דפדפן ישן): הפתיח מצויר תמונה אחרי תמונה כמו קודם */
+  const spare=()=>{if(st>1)return;st=9;tm.forEach(clearTimeout);b.remove();a.replaceWith(cv);window.__noFilm=1;playIntro('spare')};
+  const reveal=()=>{if(st!==2)return;st=3;window.heroLit&&heroLit(1);hide();const g=b.readyState>2;if(g){b.style.transition='none';b.style.opacity=1;const h=$('heroOff');if(h)h.style.animationDelay='5s';b.addEventListener('ended',gone,{once:true});setTimeout(()=>{if(b.isConnected&&!b.ended&&b.paused)gone()},4500)}else b.remove();
+    el.style.pointerEvents='none';el.style.background='transparent';const m=a.animate([{transform:'none',opacity:1},{opacity:1,offset:.12},{transform:'translate3d(0,-14%,0) scale(1.3)',opacity:0}],{duration:700,easing:E,fill:'forwards'});m.onfinish=end;setTimeout(end,900);setTimeout(heroIn,g?620:420)};
+  const run=()=>{if(st!==1)return;st=2;/* הלוגו נדלק יחד עם הבריכה, ונעלם בתוך הבועות */
+    at(()=>lg.classList.add('lit'),560);lg.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(0,-26px,0) scale(1.06)'}],{delay:1650,duration:420,easing:'ease-in',fill:'forwards'});
+    at(()=>{if(im.complete&&im.naturalWidth>1||b.readyState>2){const q=b.play();q&&q.catch(()=>{})}},Math.max(0,(a.duration||2.35)*1000-160));
+    a.addEventListener('ended',reveal,{once:true});at(reveal,(a.duration||2.35)*1000+700)};
+  const go=()=>{if(st)return;st=1;a.addEventListener('playing',run,{once:true});const q=a.play();q&&q.then(()=>run(),spare)};
+  if(a.readyState>=4)go();else{a.addEventListener('canplaythrough',go,{once:true});a.addEventListener('canplay',()=>at(go,350),{once:true})}a.addEventListener('error',spare,{once:true});
+  at(()=>{if(!st){/* רשת איטית מאוד: עוברים ישר לבית */st=8;b.remove();hide();window.heroLit&&heroLit(1);el.style.transition='opacity .6s';el.style.opacity=0;setTimeout(heroIn,200);setTimeout(end,640)}},4200)}
+function playIntro(first){window.heroArm&&heroArm();if(!first){window.__noFilm=0;scrollTo(0,0);document.body.classList.add('lock');document.body.appendChild($('introT').content.cloneNode(true))}
+  centreHero();const V=window.__iv||(window.__inV&&__inV());window.__iv=null;if(V&&!window.__noFilm)return playFilm(V,first);if(!window.__inF)__inLoad();
   /* הפתיח: מתחת למים בחושך, התאורה נדלקת, בועות ממלאות את המסך, וכשהן מתפזרות כבר נמצאים מול תמונת הבית עצמה. אין טיסה ואין החלפת תמונות */
   const el=$('intro'),cv=$('inC'),g=cv.getContext('2d'),F=window.__inF||[],lg=el.querySelector('.logoI');let ended=false,raf=0;
   const end=()=>{if(ended)return;ended=true;cancelAnimationFrame(raf);el.remove();cv.width=cv.height=1;F.free&&F.free();window.__inF=window.__inFrame=null;/* הזיכרון של תמונות הפתיח משתחרר */$('strip').dispatchEvent(new Event('scroll'));document.body.classList.remove('lock');if(!window.__introDone){window.__introDone=1;dispatchEvent(new Event('intro-done'))}};
@@ -1152,7 +1194,7 @@ function pager(st,ps,i,onGo,tap,area=st){let g=null,raf=0,moved=false,quiet=0,bu
     par.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;p.style.setProperty('--py',((r.top+r.height/2-vh/2)*-.07).toFixed(1)+'px')});
     const st=$('strip').getBoundingClientRect(),mid=st.left+st.width/2;
     pans.forEach(p=>{const r=p.getBoundingClientRect(),k=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/st.width));p.style.transform=''})}
-  const req=()=>{if(!tick){tick=1;requestAnimationFrame(frame)}};
+  /* בטלפון התמונות לא זזות בחישוב מול הגלילה. זה מה שגרם להן לרעוד */const calm=matchMedia('(pointer:coarse)').matches;const req=()=>{if(!tick&&!calm){tick=1;requestAnimationFrame(frame)}};
   addEventListener('scroll',req,{passive:true});
   $('strip').addEventListener('scroll',req,{passive:true});frame();
   /* מספרים שנספרים */
@@ -1327,7 +1369,7 @@ function syncPg(){const v=presetOf();$('pvType').querySelectorAll('button').forE
   $('pvDims').textContent=sizeTxt()}
 function tab(t){$('pvTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));pv.querySelectorAll('.pvPane').forEach(p=>p.hidden=p.dataset.p!==t)}
 function hint(ms){const h=$('pvHint');h.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.add('off'),ms)}
-let waitN=0;function start(){if(!hooks.photo){/* התלת־ממד עוד נטען: מחכים לו, ורק אם הוא לא מגיע מודיעים */
+let waitN=0;function start(){if(!hooks.photo){window.need3D&&need3D();/* התלת־ממד עוד נטען: מחכים לו, ורק אם הוא לא מגיע מודיעים */
     if(++waitN>75){waitN=0;fail('התלת־ממד לא נטען במכשיר הזה, ולכן אי אפשר להציב את הבריכה על התמונה.');return}
     const sm=ars.querySelector('small');if(sm&&waitN===3)sm.textContent='רגע, טוענים את הבריכה…';setTimeout(start,200);return}
   waitN=0;closeS();if(!pv.classList.contains('on')){was=$('md').classList.contains('on')?$('mstage'):$('stage');pv.classList.add('on');document.body.classList.add('lock');layout();hooks.mount($('pvStage'))}
@@ -1511,7 +1553,7 @@ let vis=false;const end=()=>{const y=offY();gsap.set(B,{opacity:1,scale:1});gsap
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(file)return;if(vis){if(still)return end();if(!tl)build();tl.play();clearInterval(bt);bt=setInterval(()=>{bi^=1;bo.forEach((b,i)=>b.setAttribute('display',i===bi?'inline':'none'))},140)}else{tl&&tl.pause();clearInterval(bt)}},{threshold:.35}).observe($('waS'));
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw&&tl&&!file){rw=innerWidth;const t=tl.time();build().time(t);if(vis)tl.play()}});
 /* הטלפון מסתובב קלות עם הגלילה ועם האצבע */
-if(!still){let rx=0,ry=0;const R=$('waRot'),f=()=>{if(!vis)return;const r=$('waS').getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;gsap.to(R,{rotationY:-13+k*20+rx,rotationX:6-k*14+ry,duration:.7,ease:'power2.out',overwrite:'auto'})};addEventListener('scroll',f,{passive:true});$('ask').addEventListener('pointermove',e=>{rx=(e.clientX/innerWidth-.5)*16;ry=-(e.clientY/innerHeight-.5)*10;f()});gsap.set(R,{rotationY:-13,rotationX:6})}
+if(!still){let rx=0,ry=0;const R=$('waRot'),f=()=>{if(!vis)return;const r=$('waS').getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;gsap.to(R,{rotationY:-13+k*20+rx,rotationX:6-k*14+ry,duration:.7,ease:'power2.out',overwrite:'auto'})};if(!matchMedia('(pointer:coarse)').matches)addEventListener('scroll',f,{passive:true});$('ask').addEventListener('pointermove',e=>{rx=(e.clientX/innerWidth-.5)*16;ry=-(e.clientY/innerHeight-.5)*10;f()});gsap.set(R,{rotationY:-13,rotationX:6})}
 $('akP').addEventListener('click',()=>$('akI').click());
 const txt=()=>`היי, נכנסת פה בריכה?${where?'\nזה '+({'גינה':'בגינה','חצר צדדית':'בחצר צדדית','גג':'על הגג'})[where]+'.':''}`;
 $('akI').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;file=f;if(tl)tl.kill();clearInterval(bt);box.classList.add('has');img.src=URL.createObjectURL(f);gsap.set('#waM',{y:0});gsap.set('#waRot',{z:0});gsap.fromTo(B.slice(0,2),{opacity:0,scale:.5},{opacity:1,scale:1,duration:.5,stagger:.25,ease:'back.out(1.8)'});tk.forEach(t=>t.setAttribute('class','wa-t'));$('waO').textContent='ככה זה יישלח';$('akP').lastElementChild.textContent='תמונה אחרת';$('akN').textContent='איפה זה? ככה נענה מהר יותר.';e.target.value=''});
@@ -1551,8 +1593,7 @@ const typeName=()=>'בריכה '+STYLES[C.style];
 /* ---- הדף ---- */
 async function quoteDraw(){const W=1240;let PH_=930;const INK='#E7F6F8',MUT='#93B7BB',LN='#154553',AM='#6DD7E3',PAP='#081318';
   try{await Promise.all(['900 80px Heebo','700 40px Heebo','500 34px Heebo','400 30px Heebo'].map(f=>document.fonts.load(f,'אבג 123')))}catch(_){}
-  let pic=null,mine=false;for(let i=0;i<60&&!hooks.render3;i++)await new Promise(r=>setTimeout(r,150));
-  const my=window.__myYard;try{if(!my){const m=new Image();m.src=`gen/cb/${presetOf()}-${C.color}-${C.deck}.webp`;await m.decode().then(()=>{pic=m},()=>{})}if(pic);else if(my&&window.__cutShot){pic=window.__cutShot;mine=true}else if(my&&hooks.shot){pic=hooks.shot(my.img,my.cal,Math.min(1500,my.img.naturalWidth));mine=true}else if(hooks.render3)pic=hooks.render3(1240,930,{rot:.62,el:.6,zoom:1.06,bg:'sky',t:3})}catch(e){console.error(e)}
+  let pic=null,mine=false;const my=window.__myYard;try{if(!my){const m=new Image();m.src=`gen/cb/${presetOf()}-${C.color}-${C.deck}.webp`;await m.decode().then(()=>{pic=m},()=>{})}if(pic);else if(my&&window.__cutShot){pic=window.__cutShot;mine=true}else if(my&&hooks.shot){pic=hooks.shot(my.img,my.cal,Math.min(1500,my.img.naturalWidth));mine=true}else if(hooks.render3)pic=hooks.render3(1240,930,{rot:.62,el:.6,zoom:1.06,bg:'sky',t:3})}catch(e){console.error(e)}
   if(mine)PH_=Math.round(Math.min(1260,Math.max(930,W*pic.height/pic.width)));
   const rows=[['סוג',KINDS[C.kind]==='עוד לא הוחלט'?'נחליט יחד בפגישה':'בריכת '+KINDS[C.kind]],['גוון',FINC[C.color][0],FINC[C.color][1]],['ריצוף',DECKC[C.deck][0],DECKC[C.deck][1]],['תוספות',EXTRA.filter(e=>C.ex[e[0]]).map(e=>e[1]).join(', ')||'בלי תוספות']];
   if(F.ans.where&&F.ans.where!=='לא צוין')rows.push(['איפה',F.ans.where]);if(F.ans.when)rows.push(['מתי',F.ans.when]);
@@ -1640,11 +1681,11 @@ $('qtFull').addEventListener('click',e=>{if(!e.target.closest('img'))$('qtFull')
  /* תמונת הצוות: נפתחת עם הגלילה מקטנה ומעוגלת לגודל מלא */
  const f=document.querySelector('.about figure');if(f){let cur=0,goal=0,raf=0;const set=v=>{const k=1-v;f.style.clipPath=v>.999?'none':`inset(${(9*k).toFixed(2)}% ${(8*k).toFixed(2)}% ${(9*k).toFixed(2)}% ${(8*k).toFixed(2)}% round ${(30+34*k).toFixed(1)}px)`};
   const tick=()=>{cur+=(goal-cur)*.14;if(Math.abs(goal-cur)<.002)cur=goal;set(cur);raf=cur===goal?0:requestAnimationFrame(tick)};
-  const on=()=>{const r=f.getBoundingClientRect(),h=innerHeight;goal=Math.max(goal,Math.min(1,Math.max(0,(h*.95-r.top)/(h*.6))));if(!raf&&goal!==cur)raf=requestAnimationFrame(tick);if(goal>=1)removeEventListener('scroll',on)};set(0);addEventListener('scroll',on,{passive:true});on()}
+  const on=()=>{const r=f.getBoundingClientRect(),h=innerHeight;goal=Math.max(goal,Math.min(1,Math.max(0,(h*.95-r.top)/(h*.6))));if(!raf&&goal!==cur)raf=requestAnimationFrame(tick);if(goal>=1)removeEventListener('scroll',on)};if(matchMedia('(pointer:coarse)').matches){/* בטלפון: פתיחה אחת חלקה כשמגיעים, בלי חישוב בכל תזוזה */f.style.clipPath='inset(9% 8% 9% 8% round 64px)';f.style.transition='clip-path 1s cubic-bezier(.2,.8,.2,1)';seen([f],.25,()=>{f.style.clipPath='inset(0% 0% 0% 0% round 30px)'})}else{set(0);addEventListener('scroll',on,{passive:true});on()}}
 })();
 /* האפקט הישן שעיוות את תמונת הבית הוסר: היה מותאם לתמונות אחרות, כיווץ את התמונה ועיקם חלונות ושמשייה */
 </script>
-<script type="module">
+<script type="text/plain" id="g3src">
 /* ---------- הבריכה בתלת־ממד: נבנית לפי המידות והבחירות, בחצר בגודל אמיתי ----------
    המים: שבירת הדוגמה לפי גובה הגל, קאוסטיקה לפי כיוון השמש, בליעת צבע לפי עומק והשתקפות פרנל.
    הרעיונות לשבירה, להצללת הפינות ולהיסט הקאוסטיקה: WebGL Water של Evan Wallace (רישיון MIT).
@@ -2035,6 +2076,9 @@ hooks.shot=(img,cal,w)=>{const h=Math.round(w*img.naturalHeight/img.naturalWidth
 await br();fit();build();
 /* אם חלון התכנון נפתח לפני שהתלת־ממד נטען, המודל עובר אליו עכשיו */
 if($('md').classList.contains('on'))hooks.mount($('mstage'));
+</script><script>/* המודל התלת־ממדי נחוץ רק למי שמצלם את החצר או מבקש לסובב בתוך התכנון. עד אז הוא לא נטען בכלל, כדי שהגלילה תישאר קלה */
+(()=>{let on=false;const go=()=>{if(on)return;on=true;window.__g3now=1;const s=document.createElement('script');s.type='module';s.textContent=document.getElementById('g3src').textContent;document.body.appendChild(s)};window.need3D=go;
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-yard],.arb,#baGo,.mphB'))go()},true)})();
 </script>
 <style>
 /* ---------- פרטים קטנים ---------- */
@@ -2489,15 +2533,15 @@ body.lock .dock{transform:translateY(190%)}
 (()=>{const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* פס התקדמות, כותרת, פס צף */
 const hd=document.querySelector('.hd'),dock=$('dock'),hero=document.querySelector('.strip'),ft=document.getElementById('leadF'),/* רק כפתור כתום אחד על המסך בכל רגע */ctas=[...document.querySelectorAll('.hero .go,.yard .btn,.stcta .btn[data-open],#akP')];let t=0;
-const onS=()=>{t=0;const h=document.documentElement,max=h.scrollHeight-innerHeight;hd.style.setProperty('--sp',max>0?Math.min(1,scrollY/max):0);hd.classList.toggle('sc',scrollY>24);
-  const past=hero?hero.getBoundingClientRect().bottom<60:scrollY>600,end=ft?ft.getBoundingClientRect().top<innerHeight-40:false;const sg=document.getElementById('stage'),sr=sg?sg.getBoundingClientRect():null,inSt=sr&&sr.top<innerHeight-120&&sr.bottom>innerHeight-200;const cp=document.getElementById('bst'),cr=cp?cp.getBoundingClientRect():null,inBa=cr&&cr.top<innerHeight+innerHeight*.75&&cr.bottom>innerHeight-150;const lf=document.getElementById('leadF'),lr=lf?lf.getBoundingClientRect():null,inL=lr&&lr.top<innerHeight&&lr.bottom>0;const two=inL||ctas.some(b=>{const r=b.getBoundingClientRect();return r.height&&r.top<innerHeight-20&&r.bottom>70});{const y=scrollY,o=window.__ly||0;if(y<o-5)window.dockUp=true;else if(y>o+5)window.dockUp=false;window.__ly=y}dock.classList.toggle('on',(innerWidth>=900||!!window.dockUp)&&past&&!end&&!inSt&&!inBa&&!two)};
-addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(onS)},{passive:true});onS();
+const onS=()=>{t=0;const max=document.documentElement.scrollHeight-innerHeight,sp=max>0?Math.min(1,scrollY/max):0,sc=scrollY>24;
+  const past=hero?hero.getBoundingClientRect().bottom<60:scrollY>600,end=ft?ft.getBoundingClientRect().top<innerHeight-40:false;const sg=document.getElementById('stage'),sr=sg?sg.getBoundingClientRect():null,inSt=sr&&sr.top<innerHeight-120&&sr.bottom>innerHeight-200;const cp=document.getElementById('bst'),cr=cp?cp.getBoundingClientRect():null,inBa=cr&&cr.top<innerHeight+innerHeight*.75&&cr.bottom>innerHeight-150;const lf=document.getElementById('leadF'),lr=lf?lf.getBoundingClientRect():null,inL=lr&&lr.top<innerHeight&&lr.bottom>0;const two=inL||ctas.some(b=>{const r=b.getBoundingClientRect();return r.height&&r.top<innerHeight-20&&r.bottom>70});{const y=scrollY,o=window.__ly||0;if(y<o-5)window.dockUp=true;else if(y>o+5)window.dockUp=false;window.__ly=y}dock.classList.toggle('on',(innerWidth>=900||!!window.dockUp)&&past&&!end&&!inSt&&!inBa&&!two);hd.style.setProperty('--sp',sp);hd.classList.toggle('sc',sc)};
+addEventListener('scroll',()=>{if(!t)t=setTimeout(onS,90)},{passive:true});onS();
 
 /* צבע שורת המצב של הטלפון עוקב אחרי האזור שמתחתיו */
 let tm=document.querySelector('meta[name="theme-color"]');if(!tm){tm=document.createElement('meta');tm.name='theme-color';document.head.appendChild(tm)}
 const darkEls=[],bgc=()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),deepc=()=>getComputedStyle(document.documentElement).getPropertyValue('--deep').trim();
 let lastC='';const tint=()=>{const on=darkEls.some(e=>{const r=e.getBoundingClientRect();return r.top<=0&&r.bottom>0});const c=on?deepc():bgc();if(c!==lastC){lastC=c;tm.content=c}};
-addEventListener('scroll',tint,{passive:true});tint();
+tint();
 document.querySelectorAll('img').forEach(i=>{i.decoding='async';i.draggable=false});
 /* רווח קשיח לפני המילה האחרונה בפסקאות, שלא תישאר מילה בודדת בשורה */
 document.querySelectorAll('.fa p,.about p,.ai p').forEach(p=>{if(p.children.length)return;const t=p.textContent.trim(),k=t.lastIndexOf(' ');if(k>20)p.textContent=t.slice(0,k)+'\u00A0'+t.slice(k+1)});
@@ -2822,7 +2866,7 @@ new IntersectionObserver(e=>r.classList.toggle('off',!e[0].isIntersecting)).obse
 document.querySelectorAll('#services .ai>button').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5;e.style.transform=`perspective(900px) rotateY(${(x*5).toFixed(2)}deg) rotateX(${(-y*5).toFixed(2)}deg)`;e.style.transition='transform .12s'});e.addEventListener('pointerleave',()=>{e.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';e.style.transform=''})})})();
 
 /* מתג האור בדגם התלת־ממדי */
-(()=>{const b=document.getElementById('ntB');if(!b)return;b.addEventListener('click',()=>{if(!hooks.night)return;const on=b.getAttribute('aria-pressed')!=='true';hooks.night(on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'לכבות את האור':'להדליק את האור';document.getElementById('studio').classList.toggle('night',on)})})();
+(()=>{const b=document.getElementById('ntB');if(!b)return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';hooks.night&&hooks.night(on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'לכבות את האור':'להדליק את האור';document.getElementById('studio').classList.toggle('night',on)})})();
 /* המלצה אחת ליד הטופס: סימני אמון צריכים להיות ליד הטופס ולא רק למעלה */
 (()=>{try{const e=document.querySelector('#leadR span');if(e&&REV&&REV[0])e.textContent='"'+REV[0][1].split('.')[0]+'." '+REV[0][0]}catch(_){}})();
 
@@ -3576,8 +3620,8 @@ html.introOn,html.introOn body{overflow:hidden!important;overscroll-behavior:non
  /* הפריטים הכלולים מסתמנים אחד אחד כשהחלק נכנס למסך */
  if(!still){const base=[...L.querySelectorAll('li.base')];base.forEach(b=>b.classList.remove('in'));new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();base.forEach((b,i)=>setTimeout(()=>b.classList.add('in'),150+i*130))},{threshold:.3}).observe(L)}}}
 /* ---- מד עומק ---- */
-{const d=$('dep');if(d){const b=d.querySelector('b'),R=document.documentElement;let tk=0,mt=0;
- const up=()=>{tk=0;const max=R.scrollHeight-innerHeight,y=scrollY,k=max>0?cl(y/max,0,1):0;R.style.setProperty('--dp',k.toFixed(3));b.textContent=(k*1.5).toFixed(1)+' מ׳';d.classList.toggle('on',y>innerHeight*.7&&k<.985);d.classList.add('mv');clearTimeout(mt);mt=setTimeout(()=>d.classList.remove('mv'),900)};
+{const d=$('dep');if(d&&innerWidth>=900){const b=d.querySelector('b'),R=document.documentElement;let tk=0,mt=0,lk='';
+ const up=()=>{tk=0;const max=R.scrollHeight-innerHeight,y=scrollY,k=max>0?cl(y/max,0,1):0;const q=k.toFixed(3);if(q!==lk){lk=q;d.style.setProperty('--dp',q);b.textContent=(k*1.5).toFixed(1)+' מ׳'}d.classList.toggle('on',y>innerHeight*.7&&k<.985);d.classList.add('mv');clearTimeout(mt);mt=setTimeout(()=>d.classList.remove('mv'),900)};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});up()}}
 })();
 </script>
@@ -3693,31 +3737,30 @@ html body #md .btn.wa{padding:0 20px!important;margin:0!important;min-height:54p
 (()=>{const st=document.getElementById('stage'),tabs=document.getElementById('tabs');if(!st||!tabs)return;const sec=document.getElementById('studio'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=40,MID=20,ctD=document.getElementById('ctD'),nb=document.getElementById('ntB');
 const cv=document.createElement('canvas');cv.id='phC';cv.setAttribute('role','img');cv.setAttribute('aria-label','בריכה בחצר, מכל הכיוונים. גררו לצדדים כדי להסתובב סביבה.');st.appendChild(cv);const g=cv.getContext('2d');
 const dots=document.createElement('div');dots.className='phD';dots.setAttribute('aria-hidden','true');dots.innerHTML='<i></i>'.repeat(9);st.appendChild(dots);
-const S={},im=u=>{const m=new Image();m.decoding='async';m.onload=()=>{m.ok=1;kick()};m.src=u;return m},two=i=>String(i+1).padStart(2,'0');
-const sheet=(k,q)=>{const s=get(k);if(s.q[q])return;const m=s.q[q]=im(`gen/sq/${k}-${q}.webp`),t=[];for(let i=0;i<8&&q*8+i<N;i++){const f=sqFrame(m,i,2);Object.defineProperty(f,'ok',{get:()=>m.ok});s.f[q*8+i]=f}};
-const get=k=>S[k]||(S[k]={f:[],q:[],n:null}),center=k=>sheet(k,MID>>3),all=k=>{center(k);for(const q of[1,3,0,4])sheet(k,q);for(const o in S)if(o!==k&&o!==old){const z=S[o];z.q.forEach((m,q)=>{if(q!==MID>>3){delete z.q[q];for(let i=0;i<8;i++)delete z.f[q*8+i]}})}/* צורות שלא מוצגות משאירות רק את האמצע, כדי לחסוך זיכרון */const s=get(k);s.n||(s.n=im(`gen/sq/${k}-n.webp`))};
+const im=u=>{const m=new Image();m.decoding='async';m.onload=()=>{(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>{m.ok=1;kick()})};m.src=u;return m};
+/* כל צורה: חמישה קבצים של שמונה זוויות. נפתחות רק הזוויות שליד המקום שבו עומדים, ורק בצורה שמוצגת */
+const S={},get=k=>S[k]||(S[k]={b:new FrameBank({files:[0,1,2,3,4].map(q=>`gen/pk/${k}-${q}.bin`),n:N,keep:8,onready:()=>kick()}),n:null}),center=k=>{const s=get(k);if(!s.b.q){s.b.on=false;s.b.load([2,1,3,0,4],2)}},all=q=>{center(q);const s=get(q);s.b.on=true;s.b.focus(Math.round(Math.max(0,Math.min(N-1,goal))));s.b.pump();s.n||(s.n=im(`gen/sq/${q}-n.webp`));for(const o in S)if(o!==q&&o!==old)S[o].b.drop()};
 let k='classic',old=null,fade=1,pos=MID,goal=MID,vel=0,night=0,nGoal=0,drag=null,raf=0,idle=true,vis=false,W=0,H=0,t0=0,last=0;
-const cover=(m,a)=>{const s=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;g.globalAlpha=a;m.draw?m.draw(g,(W-w)/2,(H-h)/2,w,h):g.drawImage(m,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1};
-const near=(s,i)=>{for(let d=0;d<N;d++)for(const j of[i-d,i+d])if(s.f[j]&&s.f[j].ok)return s.f[j];return null};
-const layer=(key,a)=>{const s=get(key),i=Math.floor(pos),q=pos-i,m=near(s,i);if(!m)return false;cover(m,a);const n=s.f[i+1];if(q>.02&&n&&n.ok)cover(n,a*q);if(night>.01&&s.n&&s.n.ok)cover(s.n,a*night);return true};
-function draw(n){raf=0;const dt=Math.min(.05,(n-last)/1000||.016);last=n;let live=false;
+const cover=(m,a)=>{const mw=m.naturalWidth||m.width,mh=m.naturalHeight||m.height,s=Math.max(W/mw,H/mh),w=mw*s,h=mh*s;g.globalAlpha=a;g.drawImage(m,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1};
+const layer=(key,a)=>{const s=get(key),i=Math.floor(pos),q=pos-i,m=s.b.near(i);if(!m)return false;cover(m,a);const n=i+1<N&&s.b.get(i+1);if(q>.02&&n&&s.b.get(i))cover(n,a*q);if(night>.01&&s.n&&s.n.ok)cover(s.n,a*night);return true};
+function draw(n){raf=0;get(k).b.focus(Math.round(Math.max(0,Math.min(N-1,goal))));const dt=Math.min(.05,(n-last)/1000||.016);last=n;let live=false;
  if(!drag){if(idle&&!still&&vis&&!nGoal){goal=MID+8*Math.sin((n-t0)/2600);live=true}else{goal+=vel*dt*60;vel*=.92;if(Math.abs(vel)<.004){vel=0;goal=Math.round(goal)}}goal=Math.max(0,Math.min(N-1,goal))}
  pos+=(goal-pos)*Math.min(1,dt*(drag?22:9));if(Math.abs(goal-pos)>.004||vel)live=true;else pos=goal;
  night+=(nGoal-night)*Math.min(1,dt*5);if(Math.abs(nGoal-night)>.01)live=true;else night=nGoal;if(fade<1){fade=Math.min(1,fade+dt/.38);live=true}
- if(old&&fade<1)layer(old,1);if(layer(k,old&&fade<1?fade*fade*(3-2*fade):1)&&!st.classList.contains('ph')){st.classList.add('ph');sec.classList.add('phs');if(typeof hooks!=='undefined')hooks.off=true;size()}if(fade>=1)old=null;
+ if(old&&fade<1)layer(old,1);if(layer(k,old&&fade<1?fade*fade*(3-2*fade):1)&&!st.classList.contains('ph')){st.classList.add('ph');sec.classList.add('phs');if(typeof hooks!=='undefined')hooks.off=true;size()}if(fade>=1&&old){const o=old;old=null;if(o!==k)get(o).b.drop()}
  const d=Math.round(pos/(N-1)*8);[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===d));if((live||drag)&&(vis||fade<1))kick()}
 function kick(){if(!raf)raf=requestAnimationFrame(draw)}
 function size(){const D=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(st.clientWidth*D);H=cv.height=Math.round(st.clientHeight*D);kick()}
 new ResizeObserver(size).observe(st);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){t0=performance.now();kick()}},{threshold:.1}).observe(st);
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();center(k);all(k);setTimeout(()=>['ledge','spa','inf'].forEach(center),900)},{rootMargin:'120% 0px'}).observe(st);
-tabs.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===k)return;old=k;k=b.dataset.v;fade=0;all(k);kick()});
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();all(k);setTimeout(()=>['ledge','spa','inf'].forEach(center),900)},{rootMargin:'120% 0px'}).observe(st);
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===k)return;old=k;k=b.dataset.v;fade=get(k).b.got?0:1;all(k);fade=0;kick()});
 const dayBack=()=>{if(nGoal&&nb){nb.click()}};
 cv.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,p:goal,lx:e.clientX,lt:performance.now(),on:e.pointerType!=='touch'};idle=false;vel=0;goal=pos;drag.p=pos;try{cv.setPointerCapture(e.pointerId)}catch(_){}kick()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;/* מסתובב רק כשהאצבע זזה הצידה. תנועה למטה או למעלה היא גלילה של העמוד */if(!drag.on){const a=Math.abs(e.clientX-drag.x),b=Math.abs(e.clientY-drag.y);if(a<7||a<b*1.1)return;drag.on=true;drag.x=drag.lx=e.clientX;drag.lt=performance.now()}if(nGoal&&Math.abs(e.clientX-drag.x)>14){dayBack();drag.x=e.clientX;drag.p=pos}if(nGoal)return;const n=performance.now(),px=(N-1)/(cv.clientWidth*.95);goal=Math.max(0,Math.min(N-1,drag.p-(e.clientX-drag.x)*px));vel=-(e.clientX-drag.lx)*px/Math.max(1,(n-drag.lt)/16.7);drag.lx=e.clientX;drag.lt=n;kick()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null;vel=Math.max(-.16,Math.min(.16,vel));kick()});
 document.getElementById('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-rot]');if(!b)return;if(nGoal)dayBack();idle=false;vel=0;goal=Math.max(0,Math.min(N-1,Math.round(goal)+(+b.dataset.rot)*9));kick()});
 if(nb)nb.addEventListener('click',()=>{nGoal=nb.getAttribute('aria-pressed')==='true'?1:0;idle=false;vel=0;if(nGoal){goal=MID;all(k)}kick()});
-window.__ph={pos:()=>pos,go:i=>{idle=false;goal=i;kick()},ready:()=>get(k).f.filter(m=>m&&m.ok).length}})();
+window.__ph={pos:()=>pos,go:i=>{idle=false;goal=i;kick()},ready:()=>get(k).b.got*8}})();
 </script>
 <script>/* ---------- המתכנן המלא: צילום של בדיוק מה שנבחר. 4 צורות × 4 גוונים × 3 משטחים, כולם רונדרו מהדגם. במידות ובתוספות שמשנות את הדגם חוזרים לתלת־ממד ---------- */
 (()=>{const ms=$('mstage'),md=$('md');if(!ms||!md)return;const w=document.createElement('div');w.className='mph';w.innerHTML='<img alt=""><img alt=""><button type="button" class="mphB" aria-pressed="false"></button>';ms.appendChild(w);
@@ -3785,6 +3828,9 @@ const set=()=>document.documentElement.classList.toggle('scrollFix',document.bod
 const show=()=>{if(on)return;clearTimeout(t);t=setTimeout(()=>{on=true;c.classList.add('sent')},1300)};
 sec.addEventListener('pointerup',e=>{if(e.target.closest('#phC,#tabs,[data-rot],#ntB'))show()});sec.addEventListener('pointercancel',e=>{if(e.target.closest('#phC'))show()});
 b.addEventListener('click',()=>waSend(quoteText(),null,()=>{}))})();
+
+/* הנפשות שחוזרות על עצמן רצות רק בחלק שרואים */
+(()=>{const L=[...document.querySelectorAll('main>*,footer')];if(!window.__io0)return;const o=new __io0(es=>es.forEach(e=>e.target.classList.toggle('zz',!e.isIntersecting)),{rootMargin:'25% 0px'});L.forEach(e=>o.observe(e))})();
 </script><style>/* הצעה לשלוח בוואטסאפ מתוך המתכנן */
 #ctrl{position:relative}.waGo{position:absolute;left:50%;top:50%;height:42px;padding:0 13px;border:0;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap;font:700 13.5px/1 Heebo,sans-serif;color:#04251a;background:linear-gradient(180deg,#5cf09a,#25D366);box-shadow:0 10px 24px -10px rgba(37,211,102,.8),inset 0 1px 0 rgba(255,255,255,.6);transform:translate(-50%,-50%) scale(.5);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .2s,visibility 0s .3s;cursor:pointer;z-index:2}
 .waGo svg{width:17px;height:17px}#ctrl.sent .waGo{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition-delay:0s}#ctrl.sent>:not(.rb):not(.waGo){opacity:0;transition:opacity .2s}
@@ -3801,5 +3847,16 @@ html body #qtS.btn{background:linear-gradient(180deg,#5cf09a,#25D366)!important;
 
 @media (max-width:899px){.qt-nm{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:0}.qt-nm::before{content:"השם שלכם";font-size:14px;white-space:nowrap}.qt-nm input{margin:0;height:44px;flex:1;min-width:0}.qt-b{margin-top:10px}}
 @media (min-width:380px){.waGo{font-size:14.5px}#ctrl.sent .rb.r{transform:translateX(10px)}#ctrl.sent .rb:not(.r){transform:translateX(-10px)}#ctrl .rb{transition:transform .35s}}
+</style><style>/* הסרטון של הפתיח */
+.inS .inV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity;backface-visibility:hidden}
+.hero .pan video.glC{object-fit:cover;will-change:opacity}
+/* שלבי הבנייה: הרקע נעוץ יחד עם התמונה, ושום דבר לא נגלל מאחוריה. הדעיכה למעלה ולמטה היא צבע קבוע ולא מסכה על התמונה */
+.bp-in{z-index:0}.bp-in::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(transparent,#0A1820 84px)}
+#bpBox canvas{-webkit-mask-image:none!important;mask-image:none!important}
+#bpBox::after{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;background:linear-gradient(#0A1820,rgba(10,24,32,0) 13%,rgba(10,24,32,0) 80%,#0A1820)}
+.bp-hint{z-index:3}
+/* חלקים שלא על המסך: ההנפשות שלהם עומדות */
+.zz *,.zz::before,.zz::after,.zz *::before,.zz *::after{animation-play-state:paused!important}
+@media (pointer:coarse){.hero h1 em{animation-iteration-count:2!important}.ntB{animation-iteration-count:3!important}.studio::before{animation:none!important;filter:none!important}#phC,.l3c,.stage canvas{filter:none!important}}
 </style></body>
 </html>
