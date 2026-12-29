@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(v|p|f|lib|sites)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}

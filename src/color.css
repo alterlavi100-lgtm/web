@@ -1,0 +1,35 @@
+/* כל האתר: הצבעים של מומנטום: לבן ותכלת חיוור, כחול כהה, ואדום־ורוד רק להדגשה. הצבע עצמו מגיע מהתמונות */
+body{--night:#fff;background:#fff}
+#work,#mid,#build{--night:#fff;--card:#eef2fb;--cream:#14225f;--peach:#eef2fb;--ink:#14225f;--soft:#46517f}
+#nav.dk{color:#14225f}#nav.dk .wa{background:#14225f;color:#fff}#nav.sc.dk{background:#fff}#nav.sc.pc{background:#eef2fb;color:#14225f}#nav.sc.pc .wa{background:#14225f;color:#fff}
+.t{--tr:rgba(20,34,95,.14)}.in{background:#14225f;color:#fff}
+.t-kivun{--b:#d9264a;--f:#14225f;--h:#14225f}.t-momentum{--b:#14225f;--f:#fff}
+@media(hover:hover){.in:hover,.t-kivun .in:hover{background:#d9264a;color:#14225f}.t-kivun .in:hover{background:#fff}}
+.stp,.kw,.two label span b{color:#14225f}
+.ch button{background:#fff}.ch button[aria-pressed=true]{background:#14225f;color:#fff}
+.slot{background:#14225f;box-shadow:none}.rc{background:#fff;color:#14225f;box-shadow:0 14px 26px -8px rgba(0,0,0,.28)}.rc p{border-color:#b9c4e2}.big3 b{color:#14225f}.rc small{color:#46517f}
+.cv{background:#fff;color:#14225f}.cv h4{color:#46517f;border-color:#dfe4f3}.tb button,.qa button{background:#d9264a;color:#14225f}.tb button u{background:#8f1230}
+.hint button{background:#14225f;color:#fff}
+.pap{background:#fff;color:#14225f;box-shadow:0 10px 30px -10px rgba(0,0,0,.25)}.pap button{border-color:#dfe4f3}.pap s{background-image:linear-gradient(#fbc3cf,#fbc3cf)}.pap em{color:#14225f}.pap small{color:#46517f}
+.names .on{background:#14225f;color:#fff}
+.ac{background:#14225f;color:#fff}@media(hover:hover){.ac:not(.on):hover{background:#24367f}}
+.mini{box-shadow:0 40px 70px -40px rgba(0,0,0,.4)}.chat p{background:#e9ecf8}.chat .me{background:#14225f}#how li u{background:rgba(20,34,95,.16)}
+.nmf input{box-shadow:inset 0 0 0 2px rgba(20,34,95,.14)}.nmf input::placeholder{color:#56608a}.chips button[aria-pressed=true]{background:#14225f;color:#fff}.send:hover{background:#14225f;color:#fff}
+.pv{box-shadow:0 50px 80px -44px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+footer .big .nose{fill:#fff}
+
+:root{--ink:#14225f;--wine:#14225f;--tawny:#d9264a;--ac:#d9264a;--bg:#fafbff;color-scheme:light}
+#intro .nose{fill:#ee3759}#intro{background:#14225f}
+#nav{color:#14225f}#nav .wa{color:#fff}#nav.sc{background:#fff}
+#hero{background:radial-gradient(46% 60% at 8% 26%,#c3d5f1 0,rgba(195,213,241,0) 100%),radial-gradient(40% 52% at 96% 60%,#fbd3db 0,rgba(251,211,219,0) 100%),radial-gradient(60% 50% at 52% 108%,#a6c1e9 0,rgba(166,193,233,0) 100%),#fafbff}
+.card3{box-shadow:0 26px 50px -22px rgba(20,34,95,.55),0 0 0 1px rgba(20,34,95,.07)}
+.mk use[href="#cur"]{fill:#ee3759}
+.t{--h:#ee3759!important}.t-kivun{--b:#a6c1e9;--f:#14225f;--h:#14225f!important}.t-momentum{--b:#14225f;--f:#fff}.t-adar{--b:#fde1e7;--f:#14225f}.t-helio,.t-engel{--b:#e3ebfa}
+@media(hover:hover){.in:hover,.t-kivun .in:hover{background:#d9264a;color:#fff}}
+.tb button,.qa button{color:#fff}.qa button{background:#fff;color:#14225f}
+.pap em{color:#bd1b3c}.big3 b{color:#d9264a}
+.send{color:#fff}
+.ac.on{background:#a6c1e9;color:#14225f}
+footer{background:#14225f;color:#dfe6f7;border-radius:44px 44px 0 0}footer b,footer a{color:#fff}footer .big{fill:#a6c1e9}footer .big .nose{fill:#ee3759}
+.mb{background:#fff}.x{background:#d9264a;color:#fff}.ld{color:#a6c1e9}
+.ph{border-color:#0e1847;background:#0e1847}.pv{box-shadow:0 50px 80px -44px rgba(20,34,95,.5),0 0 0 1px rgba(20,34,95,.1)}.mini{box-shadow:0 40px 70px -40px rgba(20,34,95,.5)}

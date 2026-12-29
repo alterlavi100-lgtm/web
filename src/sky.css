@@ -1,0 +1,12 @@
+.t-helio{grid-column:span 7}.t-bariach{grid-column:span 5}
+#build{scroll-margin-top:0}
+/* השמיים הם הגבול */
+#sky{height:min(118vh,1060px);margin-top:18px;border-radius:44px;position:relative;overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(#0b1338 0,#14225f 20%,#2f4c9f 44%,#6f97dc 66%,#b4cdf3 82%,#fbdfe5 100%);cursor:crosshair}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.say{position:absolute;inset:15% 0 auto;text-align:center;z-index:4;pointer-events:none}.say h2{font-size:min(8.400vw,17vh,136px)}.say .l{display:block!important}.say p{font-size:clamp(19px,1.600vw,24px);font-weight:600;line-height:1.45;margin:18px auto 24px;max-width:23em;text-shadow:0 1px 14px rgba(20,34,95,.55)}.say .btn{background:#fff;color:#14225f;pointer-events:auto}.say .btn:hover{background:#d9264a;color:#fff;transform:translateY(-3px)}
+.cl{position:absolute;height:auto;will-change:transform;pointer-events:none;object-fit:contain;animation:drift var(--t) ease-in-out infinite alternate}@keyframes drift{from{translate:calc(var(--d)*-1) 0}to{translate:var(--d) 0}}
+.k1{width:34%;left:-7%;top:37%;opacity:.5;z-index:2;--t:26s;--d:36px}.k2{width:26%;right:-4%;top:30%;opacity:.42;z-index:2;--t:31s;--d:-30px}
+.k3{width:66%;left:-15%;bottom:-11%;z-index:6;--t:19s;--d:26px}.k4{width:70%;right:-20%;bottom:-13%;z-index:6;--t:23s;--d:-28px}.k5{width:44%;left:33%;bottom:-13%;z-index:7;--t:17s;--d:22px}
+.kts{position:absolute;inset:0;z-index:3}.kt{position:absolute;left:0;top:0;padding:0;will-change:transform;border-radius:14px;overflow:hidden;box-shadow:0 26px 46px -18px rgba(6,12,45,.75),0 0 0 4px #fff}.kt img{pointer-events:none}
+.pln{position:absolute;left:0;top:0;width:58px;z-index:5;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(6,12,45,.35))}
+@media(max-width:900px){.t-helio,.t-bariach{grid-column:auto}#sky{border-radius:30px;height:min(104svh,820px);margin-top:12px}.say{inset:9% 18px auto}.say h2{font-size:13vw;white-space:nowrap}.say p{font-size:18px;margin:12px auto 18px}.k1{width:70%;left:-25%;top:46%}.k2{width:60%;right:-22%;top:40%}.k3{width:125%;left:-45%;bottom:-6%}.k4{width:130%;right:-55%;bottom:-7%}.k5{width:95%;left:8%;bottom:-7%}.kt{border-radius:10px;box-shadow:0 18px 30px -12px rgba(6,12,45,.75),0 0 0 3px #fff}}
